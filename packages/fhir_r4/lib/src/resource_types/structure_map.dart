@@ -228,7 +228,7 @@ class StructureMap extends CanonicalResource {
   factory StructureMap.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMap.fromJson(json);
     } else {
@@ -888,7 +888,7 @@ class StructureMapStructure extends BackboneElement {
   factory StructureMapStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapStructure.fromJson(json);
     } else {
@@ -1251,7 +1251,7 @@ class StructureMapGroup extends BackboneElement {
   factory StructureMapGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapGroup.fromJson(json);
     } else {
@@ -1635,7 +1635,7 @@ class StructureMapInput extends BackboneElement {
   factory StructureMapInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapInput.fromJson(json);
     } else {
@@ -2001,7 +2001,7 @@ class StructureMapRule extends BackboneElement {
   factory StructureMapRule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapRule.fromJson(json);
     } else {
@@ -2297,7 +2297,7 @@ class StructureMapSource extends BackboneElement {
   /// Primary constructor for
   /// [StructureMapSource]
 
-  const StructureMapSource({
+  StructureMapSource({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2363,57 +2363,60 @@ class StructureMapSource extends BackboneElement {
     this.check,
     this.logMessage,
     super.disallowExtensions,
-  })  : defaultValueX = defaultValueX ??
-            defaultValueBase64Binary ??
-            defaultValueBoolean ??
-            defaultValueCanonical ??
-            defaultValueCode ??
-            defaultValueDate ??
-            defaultValueDateTime ??
-            defaultValueDecimal ??
-            defaultValueId ??
-            defaultValueInstant ??
-            defaultValueInteger ??
-            defaultValueMarkdown ??
-            defaultValueOid ??
-            defaultValuePositiveInt ??
-            defaultValueString ??
-            defaultValueTime ??
-            defaultValueUnsignedInt ??
-            defaultValueUri ??
-            defaultValueUrl ??
-            defaultValueUuid ??
-            defaultValueAddress ??
-            defaultValueAge ??
-            defaultValueAnnotation ??
-            defaultValueAttachment ??
-            defaultValueCodeableConcept ??
-            defaultValueCoding ??
-            defaultValueContactPoint ??
-            defaultValueCount ??
-            defaultValueDistance ??
-            defaultValueDuration ??
-            defaultValueHumanName ??
-            defaultValueIdentifier ??
-            defaultValueMoney ??
-            defaultValuePeriod ??
-            defaultValueQuantity ??
-            defaultValueRange ??
-            defaultValueRatio ??
-            defaultValueReference ??
-            defaultValueSampledData ??
-            defaultValueSignature ??
-            defaultValueTiming ??
-            defaultValueContactDetail ??
-            defaultValueContributor ??
-            defaultValueDataRequirement ??
-            defaultValueExpression ??
-            defaultValueParameterDefinition ??
-            defaultValueRelatedArtifact ??
-            defaultValueTriggerDefinition ??
-            defaultValueUsageContext ??
-            defaultValueDosage ??
-            defaultValueMeta,
+  })  : defaultValueX = singleChoice<DefaultValueXStructureMapSource>(
+            'StructureMapSource.defaultValue[x]', [
+          defaultValueX,
+          defaultValueBase64Binary,
+          defaultValueBoolean,
+          defaultValueCanonical,
+          defaultValueCode,
+          defaultValueDate,
+          defaultValueDateTime,
+          defaultValueDecimal,
+          defaultValueId,
+          defaultValueInstant,
+          defaultValueInteger,
+          defaultValueMarkdown,
+          defaultValueOid,
+          defaultValuePositiveInt,
+          defaultValueString,
+          defaultValueTime,
+          defaultValueUnsignedInt,
+          defaultValueUri,
+          defaultValueUrl,
+          defaultValueUuid,
+          defaultValueAddress,
+          defaultValueAge,
+          defaultValueAnnotation,
+          defaultValueAttachment,
+          defaultValueCodeableConcept,
+          defaultValueCoding,
+          defaultValueContactPoint,
+          defaultValueCount,
+          defaultValueDistance,
+          defaultValueDuration,
+          defaultValueHumanName,
+          defaultValueIdentifier,
+          defaultValueMoney,
+          defaultValuePeriod,
+          defaultValueQuantity,
+          defaultValueRange,
+          defaultValueRatio,
+          defaultValueReference,
+          defaultValueSampledData,
+          defaultValueSignature,
+          defaultValueTiming,
+          defaultValueContactDetail,
+          defaultValueContributor,
+          defaultValueDataRequirement,
+          defaultValueExpression,
+          defaultValueParameterDefinition,
+          defaultValueRelatedArtifact,
+          defaultValueTriggerDefinition,
+          defaultValueUsageContext,
+          defaultValueDosage,
+          defaultValueMeta
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2579,7 +2582,7 @@ class StructureMapSource extends BackboneElement {
   factory StructureMapSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapSource.fromJson(json);
     } else {
@@ -3465,7 +3468,7 @@ class StructureMapTarget extends BackboneElement {
   factory StructureMapTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapTarget.fromJson(json);
     } else {
@@ -3878,7 +3881,7 @@ class StructureMapParameter extends BackboneElement {
   factory StructureMapParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapParameter.fromJson(json);
     } else {
@@ -4196,7 +4199,7 @@ class StructureMapDependent extends BackboneElement {
   factory StructureMapDependent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapDependent.fromJson(json);
     } else {

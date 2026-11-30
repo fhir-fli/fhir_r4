@@ -11,7 +11,7 @@ class EventDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [EventDefinition]
 
-  const EventDefinition({
+  EventDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -50,7 +50,9 @@ class EventDefinition extends CanonicalResource {
     this.endorser,
     this.relatedArtifact,
     required this.trigger,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXEventDefinition>(
+            'EventDefinition.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R4ResourceType.EventDefinition,
         );
@@ -303,7 +305,7 @@ class EventDefinition extends CanonicalResource {
   factory EventDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EventDefinition.fromJson(json);
     } else {

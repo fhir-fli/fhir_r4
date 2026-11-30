@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CareTeam,
         CareTeamParticipant,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -256,7 +258,7 @@ class CareTeamBuilder extends DomainResourceBuilder {
   factory CareTeamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamBuilder.fromJson(json);
     } else {
@@ -1361,7 +1363,7 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
   factory CareTeamParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamParticipantBuilder.fromJson(json);
     } else {

@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show MedicationStatement, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        MedicationStatement,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -63,9 +69,12 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
     this.reasonReference,
     this.note,
     this.dosage,
-  })  : medicationX =
-            medicationX ?? medicationCodeableConcept ?? medicationReference,
-        effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : medicationX = singleChoice<MedicationXMedicationStatementBuilder>(
+            'MedicationStatementBuilder.medication[x]',
+            [medicationX, medicationCodeableConcept, medicationReference]),
+        effectiveX = singleChoice<EffectiveXMedicationStatementBuilder>(
+            'MedicationStatementBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           objectPath: 'MedicationStatement',
           resourceType: R4ResourceType.MedicationStatement,
@@ -322,7 +331,7 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
   factory MedicationStatementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatementBuilder.fromJson(json);
     } else {
@@ -1410,14 +1419,16 @@ class MedicationStatementBuilder extends DomainResourceBuilder {
       status: status ?? this.status,
       statusReason: statusReason ?? this.statusReason,
       category: category ?? this.category,
-      medicationX: medicationX ??
-          medicationCodeableConcept ??
-          medicationReference ??
+      medicationX: singleChoice<MedicationXMedicationStatementBuilder>(
+              'MedicationStatementBuilder.medication[x]',
+              [medicationX, medicationCodeableConcept, medicationReference]) ??
           this.medicationX,
       subject: subject ?? this.subject,
       context: context ?? this.context,
-      effectiveX:
-          effectiveX ?? effectiveDateTime ?? effectivePeriod ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXMedicationStatementBuilder>(
+              'MedicationStatementBuilder.effective[x]',
+              [effectiveX, effectiveDateTime, effectivePeriod]) ??
+          this.effectiveX,
       dateAsserted: dateAsserted ?? this.dateAsserted,
       informationSource: informationSource ?? this.informationSource,
       derivedFrom: derivedFrom ?? this.derivedFrom,

@@ -21,7 +21,7 @@ class TriggerDefinition extends DataType
   /// Primary constructor for
   /// [TriggerDefinition]
 
-  const TriggerDefinition({
+  TriggerDefinition({
     super.id,
     super.extension_,
     required this.type,
@@ -34,11 +34,14 @@ class TriggerDefinition extends DataType
     this.data,
     this.condition,
     super.disallowExtensions,
-  }) : timingX = timingX ??
-            timingTiming ??
-            timingReference ??
-            timingDate ??
-            timingDateTime;
+  }) : timingX = singleChoice<TimingXTriggerDefinition>(
+            'TriggerDefinition.timing[x]', [
+          timingX,
+          timingTiming,
+          timingReference,
+          timingDate,
+          timingDateTime
+        ]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory TriggerDefinition.fromJson(
@@ -121,7 +124,7 @@ class TriggerDefinition extends DataType
   factory TriggerDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TriggerDefinition.fromJson(json);
     } else {

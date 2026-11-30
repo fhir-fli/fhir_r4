@@ -272,7 +272,7 @@ class SearchParameter extends CanonicalResource {
   factory SearchParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameter.fromJson(json);
     } else {
@@ -1077,7 +1077,7 @@ class SearchParameterComponent extends BackboneElement {
   factory SearchParameterComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterComponent.fromJson(json);
     } else {

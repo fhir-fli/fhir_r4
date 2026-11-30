@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         Practitioner,
         PractitionerQualification,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -231,7 +233,7 @@ class PractitionerBuilder extends DomainResourceBuilder {
   factory PractitionerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerBuilder.fromJson(json);
     } else {
@@ -1243,7 +1245,7 @@ class PractitionerQualificationBuilder extends BackboneElementBuilder {
   factory PractitionerQualificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerQualificationBuilder.fromJson(json);
     } else {

@@ -160,7 +160,7 @@ class VisionPrescription extends DomainResource {
   factory VisionPrescription.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescription.fromJson(json);
     } else {
@@ -720,7 +720,7 @@ class VisionPrescriptionLensSpecification extends BackboneElement {
   factory VisionPrescriptionLensSpecification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescriptionLensSpecification.fromJson(json);
     } else {
@@ -1248,7 +1248,7 @@ class VisionPrescriptionPrism extends BackboneElement {
   factory VisionPrescriptionPrism.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescriptionPrism.fromJson(json);
     } else {

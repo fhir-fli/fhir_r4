@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:fhir_r4/fhir_r4.dart' show Period, yamlMapToJson, yamlToJson;
+import 'package:fhir_r4/fhir_r4.dart'
+    show Period, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -147,7 +148,7 @@ class PeriodBuilder extends DataTypeBuilder
   factory PeriodBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PeriodBuilder.fromJson(json);
     } else {

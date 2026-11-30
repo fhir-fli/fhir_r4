@@ -166,7 +166,7 @@ class Schedule extends DomainResource {
   factory Schedule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Schedule.fromJson(json);
     } else {

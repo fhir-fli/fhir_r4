@@ -11,7 +11,7 @@ class Patient extends DomainResource {
   /// Primary constructor for
   /// [Patient]
 
-  const Patient({
+  Patient({
     super.id,
     super.meta,
     super.implicitRules,
@@ -40,9 +40,11 @@ class Patient extends DomainResource {
     this.generalPractitioner,
     this.managingOrganization,
     this.link,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
-        multipleBirthX =
-            multipleBirthX ?? multipleBirthBoolean ?? multipleBirthInteger,
+  })  : deceasedX = singleChoice<DeceasedXPatient>('Patient.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
+        multipleBirthX = singleChoice<MultipleBirthXPatient>(
+            'Patient.multipleBirth[x]',
+            [multipleBirthX, multipleBirthBoolean, multipleBirthInteger]),
         super(
           resourceType: R4ResourceType.Patient,
         );
@@ -233,7 +235,7 @@ class Patient extends DomainResource {
   factory Patient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Patient.fromJson(json);
     } else {
@@ -964,7 +966,7 @@ class PatientContact extends BackboneElement {
   factory PatientContact.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientContact.fromJson(json);
     } else {
@@ -1365,7 +1367,7 @@ class PatientCommunication extends BackboneElement {
   factory PatientCommunication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientCommunication.fromJson(json);
     } else {
@@ -1667,7 +1669,7 @@ class PatientLink extends BackboneElement {
   factory PatientLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientLink.fromJson(json);
     } else {

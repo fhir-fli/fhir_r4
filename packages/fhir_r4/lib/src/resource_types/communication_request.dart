@@ -12,7 +12,7 @@ class CommunicationRequest extends DomainResource {
   /// Primary constructor for
   /// [CommunicationRequest]
 
-  const CommunicationRequest({
+  CommunicationRequest({
     super.id,
     super.meta,
     super.implicitRules,
@@ -45,7 +45,9 @@ class CommunicationRequest extends DomainResource {
     this.reasonCode,
     this.reasonReference,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
+  })  : occurrenceX = singleChoice<OccurrenceXCommunicationRequest>(
+            'CommunicationRequest.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
         super(
           resourceType: R4ResourceType.CommunicationRequest,
         );
@@ -268,7 +270,7 @@ class CommunicationRequest extends DomainResource {
   factory CommunicationRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationRequest.fromJson(json);
     } else {
@@ -1061,7 +1063,7 @@ class CommunicationRequestPayload extends BackboneElement {
   factory CommunicationRequestPayload.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationRequestPayload.fromJson(json);
     } else {

@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         SpecimenDefinitionContainer,
         SpecimenDefinitionHandling,
         SpecimenDefinitionTypeTested,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -189,7 +191,7 @@ class SpecimenDefinitionBuilder extends DomainResourceBuilder {
   factory SpecimenDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionBuilder.fromJson(json);
     } else {
@@ -1034,7 +1036,7 @@ class SpecimenDefinitionTypeTestedBuilder extends BackboneElementBuilder {
   factory SpecimenDefinitionTypeTestedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionTypeTestedBuilder.fromJson(json);
     } else {
@@ -1659,7 +1661,9 @@ class SpecimenDefinitionContainerBuilder extends BackboneElementBuilder {
     this.preparation,
     super.disallowExtensions,
   })  : minimumVolumeX =
-            minimumVolumeX ?? minimumVolumeQuantity ?? minimumVolumeString,
+            singleChoice<MinimumVolumeXSpecimenDefinitionContainerBuilder>(
+                'SpecimenDefinitionContainerBuilder.minimumVolume[x]',
+                [minimumVolumeX, minimumVolumeQuantity, minimumVolumeString]),
         super(
           objectPath: 'SpecimenDefinition.typeTested.container',
         );
@@ -1789,7 +1793,7 @@ class SpecimenDefinitionContainerBuilder extends BackboneElementBuilder {
   factory SpecimenDefinitionContainerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionContainerBuilder.fromJson(json);
     } else {
@@ -2339,10 +2343,14 @@ class SpecimenDefinitionContainerBuilder extends BackboneElementBuilder {
       cap: cap ?? this.cap,
       description: description ?? this.description,
       capacity: capacity ?? this.capacity,
-      minimumVolumeX: minimumVolumeX ??
-          minimumVolumeQuantity ??
-          minimumVolumeString ??
-          this.minimumVolumeX,
+      minimumVolumeX:
+          singleChoice<MinimumVolumeXSpecimenDefinitionContainerBuilder>(
+                  'SpecimenDefinitionContainerBuilder.minimumVolume[x]', [
+                minimumVolumeX,
+                minimumVolumeQuantity,
+                minimumVolumeString
+              ]) ??
+              this.minimumVolumeX,
       additive: additive ?? this.additive,
       preparation: preparation ?? this.preparation,
     )..objectPath = newObjectPath;
@@ -2456,7 +2464,9 @@ class SpecimenDefinitionAdditiveBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? additiveCodeableConcept,
     ReferenceBuilder? additiveReference,
     super.disallowExtensions,
-  })  : additiveX = additiveX ?? additiveCodeableConcept ?? additiveReference,
+  })  : additiveX = singleChoice<AdditiveXSpecimenDefinitionAdditiveBuilder>(
+            'SpecimenDefinitionAdditiveBuilder.additive[x]',
+            [additiveX, additiveCodeableConcept, additiveReference]),
         super(
           objectPath: 'SpecimenDefinition.typeTested.container.additive',
         );
@@ -2542,7 +2552,7 @@ class SpecimenDefinitionAdditiveBuilder extends BackboneElementBuilder {
   factory SpecimenDefinitionAdditiveBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionAdditiveBuilder.fromJson(json);
     } else {
@@ -2869,9 +2879,9 @@ class SpecimenDefinitionAdditiveBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      additiveX: additiveX ??
-          additiveCodeableConcept ??
-          additiveReference ??
+      additiveX: singleChoice<AdditiveXSpecimenDefinitionAdditiveBuilder>(
+              'SpecimenDefinitionAdditiveBuilder.additive[x]',
+              [additiveX, additiveCodeableConcept, additiveReference]) ??
           this.additiveX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3041,7 +3051,7 @@ class SpecimenDefinitionHandlingBuilder extends BackboneElementBuilder {
   factory SpecimenDefinitionHandlingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionHandlingBuilder.fromJson(json);
     } else {

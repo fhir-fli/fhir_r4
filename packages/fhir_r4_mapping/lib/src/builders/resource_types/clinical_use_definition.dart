@@ -10,6 +10,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ClinicalUseDefinitionUndesirableEffect,
         ClinicalUseDefinitionWarning,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -239,7 +241,7 @@ class ClinicalUseDefinitionBuilder extends DomainResourceBuilder {
   factory ClinicalUseDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionBuilder.fromJson(json);
     } else {
@@ -1249,7 +1251,7 @@ class ClinicalUseDefinitionContraindicationBuilder
   factory ClinicalUseDefinitionContraindicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionContraindicationBuilder.fromJson(json);
     } else {
@@ -1825,7 +1827,7 @@ class ClinicalUseDefinitionOtherTherapyBuilder extends BackboneElementBuilder {
   factory ClinicalUseDefinitionOtherTherapyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionOtherTherapyBuilder.fromJson(json);
     } else {
@@ -2193,7 +2195,10 @@ class ClinicalUseDefinitionIndicationBuilder extends BackboneElementBuilder {
     this.undesirableEffect,
     this.otherTherapy,
     super.disallowExtensions,
-  })  : durationX = durationX ?? durationRange ?? durationString,
+  })  : durationX =
+            singleChoice<DurationXClinicalUseDefinitionIndicationBuilder>(
+                'ClinicalUseDefinitionIndicationBuilder.duration[x]',
+                [durationX, durationRange, durationString]),
         super(
           objectPath: 'ClinicalUseDefinition.indication',
         );
@@ -2325,7 +2330,7 @@ class ClinicalUseDefinitionIndicationBuilder extends BackboneElementBuilder {
   factory ClinicalUseDefinitionIndicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionIndicationBuilder.fromJson(json);
     } else {
@@ -2841,7 +2846,10 @@ class ClinicalUseDefinitionIndicationBuilder extends BackboneElementBuilder {
       diseaseStatus: diseaseStatus ?? this.diseaseStatus,
       comorbidity: comorbidity ?? this.comorbidity,
       intendedEffect: intendedEffect ?? this.intendedEffect,
-      durationX: durationX ?? durationRange ?? durationString ?? this.durationX,
+      durationX: singleChoice<DurationXClinicalUseDefinitionIndicationBuilder>(
+              'ClinicalUseDefinitionIndicationBuilder.duration[x]',
+              [durationX, durationRange, durationString]) ??
+          this.durationX,
       undesirableEffect: undesirableEffect ?? this.undesirableEffect,
       otherTherapy: otherTherapy ?? this.otherTherapy,
     )..objectPath = newObjectPath;
@@ -3062,7 +3070,7 @@ class ClinicalUseDefinitionInteractionBuilder extends BackboneElementBuilder {
   factory ClinicalUseDefinitionInteractionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionInteractionBuilder.fromJson(json);
     } else {
@@ -3540,7 +3548,9 @@ class ClinicalUseDefinitionInteractantBuilder extends BackboneElementBuilder {
     ReferenceBuilder? itemReference,
     CodeableConceptBuilder? itemCodeableConcept,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemReference ?? itemCodeableConcept,
+  })  : itemX = singleChoice<ItemXClinicalUseDefinitionInteractantBuilder>(
+            'ClinicalUseDefinitionInteractantBuilder.item[x]',
+            [itemX, itemReference, itemCodeableConcept]),
         super(
           objectPath: 'ClinicalUseDefinition.interaction.interactant',
         );
@@ -3626,7 +3636,7 @@ class ClinicalUseDefinitionInteractantBuilder extends BackboneElementBuilder {
   factory ClinicalUseDefinitionInteractantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionInteractantBuilder.fromJson(json);
     } else {
@@ -3951,7 +3961,10 @@ class ClinicalUseDefinitionInteractantBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemReference ?? itemCodeableConcept ?? this.itemX,
+      itemX: singleChoice<ItemXClinicalUseDefinitionInteractantBuilder>(
+              'ClinicalUseDefinitionInteractantBuilder.item[x]',
+              [itemX, itemReference, itemCodeableConcept]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4114,7 +4127,7 @@ class ClinicalUseDefinitionUndesirableEffectBuilder
   factory ClinicalUseDefinitionUndesirableEffectBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionUndesirableEffectBuilder.fromJson(json);
     } else {
@@ -4597,7 +4610,7 @@ class ClinicalUseDefinitionWarningBuilder extends BackboneElementBuilder {
   factory ClinicalUseDefinitionWarningBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalUseDefinitionWarningBuilder.fromJson(json);
     } else {

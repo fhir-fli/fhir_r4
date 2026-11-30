@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CatalogEntry,
         CatalogEntryRelatedEntry,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -253,7 +255,7 @@ class CatalogEntryBuilder extends DomainResourceBuilder {
   factory CatalogEntryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CatalogEntryBuilder.fromJson(json);
     } else {
@@ -1348,7 +1350,7 @@ class CatalogEntryRelatedEntryBuilder extends BackboneElementBuilder {
   factory CatalogEntryRelatedEntryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CatalogEntryRelatedEntryBuilder.fromJson(json);
     } else {

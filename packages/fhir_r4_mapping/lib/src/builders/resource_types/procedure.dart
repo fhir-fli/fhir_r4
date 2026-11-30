@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ProcedureFocalDevice,
         ProcedurePerformer,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -60,12 +62,15 @@ class ProcedureBuilder extends DomainResourceBuilder {
     this.focalDevice,
     this.usedReference,
     this.usedCode,
-  })  : performedX = performedX ??
-            performedDateTime ??
-            performedPeriod ??
-            performedString ??
-            performedAge ??
-            performedRange,
+  })  : performedX = singleChoice<PerformedXProcedureBuilder>(
+            'ProcedureBuilder.performed[x]', [
+          performedX,
+          performedDateTime,
+          performedPeriod,
+          performedString,
+          performedAge,
+          performedRange
+        ]),
         super(
           objectPath: 'Procedure',
           resourceType: R4ResourceType.Procedure,
@@ -411,7 +416,7 @@ class ProcedureBuilder extends DomainResourceBuilder {
   factory ProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedureBuilder.fromJson(json);
     } else {
@@ -1934,12 +1939,15 @@ class ProcedureBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      performedX: performedX ??
-          performedDateTime ??
-          performedPeriod ??
-          performedString ??
-          performedAge ??
-          performedRange ??
+      performedX: singleChoice<PerformedXProcedureBuilder>(
+              'ProcedureBuilder.performed[x]', [
+            performedX,
+            performedDateTime,
+            performedPeriod,
+            performedString,
+            performedAge,
+            performedRange
+          ]) ??
           this.performedX,
       recorder: recorder ?? this.recorder,
       asserter: asserter ?? this.asserter,
@@ -2310,7 +2318,7 @@ class ProcedurePerformerBuilder extends BackboneElementBuilder {
   factory ProcedurePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedurePerformerBuilder.fromJson(json);
     } else {
@@ -2790,7 +2798,7 @@ class ProcedureFocalDeviceBuilder extends BackboneElementBuilder {
   factory ProcedureFocalDeviceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedureFocalDeviceBuilder.fromJson(json);
     } else {

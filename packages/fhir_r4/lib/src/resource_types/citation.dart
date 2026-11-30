@@ -313,7 +313,7 @@ class Citation extends DomainResource {
   factory Citation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Citation.fromJson(json);
     } else {
@@ -1234,7 +1234,7 @@ class CitationSummary extends BackboneElement {
   factory CitationSummary.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationSummary.fromJson(json);
     } else {
@@ -1534,7 +1534,7 @@ class CitationClassification extends BackboneElement {
   factory CitationClassification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationClassification.fromJson(json);
     } else {
@@ -1840,7 +1840,7 @@ class CitationStatusDate extends BackboneElement {
   factory CitationStatusDate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationStatusDate.fromJson(json);
     } else {
@@ -2167,7 +2167,7 @@ class CitationRelatesTo extends BackboneElement {
   factory CitationRelatesTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationRelatesTo.fromJson(json);
     } else {
@@ -2614,7 +2614,7 @@ class CitationCitedArtifact extends BackboneElement {
   factory CitationCitedArtifact.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationCitedArtifact.fromJson(json);
     } else {
@@ -3166,7 +3166,7 @@ class CitationVersion extends BackboneElement {
   factory CitationVersion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationVersion.fromJson(json);
     } else {
@@ -3470,7 +3470,7 @@ class CitationStatusDate1 extends BackboneElement {
   factory CitationStatusDate1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationStatusDate1.fromJson(json);
     } else {
@@ -3793,7 +3793,7 @@ class CitationTitle extends BackboneElement {
   factory CitationTitle.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationTitle.fromJson(json);
     } else {
@@ -4122,7 +4122,7 @@ class CitationAbstract extends BackboneElement {
   factory CitationAbstract.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationAbstract.fromJson(json);
     } else {
@@ -4464,7 +4464,7 @@ class CitationPart extends BackboneElement {
   factory CitationPart.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPart.fromJson(json);
     } else {
@@ -4795,7 +4795,7 @@ class CitationRelatesTo1 extends BackboneElement {
   factory CitationRelatesTo1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationRelatesTo1.fromJson(json);
     } else {
@@ -5199,7 +5199,7 @@ class CitationPublicationForm extends BackboneElement {
   factory CitationPublicationForm.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPublicationForm.fromJson(json);
     } else {
@@ -5692,7 +5692,7 @@ class CitationPublishedIn extends BackboneElement {
   factory CitationPublishedIn.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPublishedIn.fromJson(json);
     } else {
@@ -6062,7 +6062,7 @@ class CitationPeriodicRelease extends BackboneElement {
   factory CitationPeriodicRelease.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPeriodicRelease.fromJson(json);
     } else {
@@ -6425,7 +6425,7 @@ class CitationDateOfPublication extends BackboneElement {
   factory CitationDateOfPublication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationDateOfPublication.fromJson(json);
     } else {
@@ -6802,7 +6802,7 @@ class CitationWebLocation extends BackboneElement {
   factory CitationWebLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationWebLocation.fromJson(json);
     } else {
@@ -7110,7 +7110,7 @@ class CitationClassification1 extends BackboneElement {
   factory CitationClassification1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationClassification1.fromJson(json);
     } else {
@@ -7447,7 +7447,7 @@ class CitationWhoClassified extends BackboneElement {
   factory CitationWhoClassified.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationWhoClassified.fromJson(json);
     } else {
@@ -7816,7 +7816,7 @@ class CitationContributorship extends BackboneElement {
   factory CitationContributorship.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationContributorship.fromJson(json);
     } else {
@@ -8208,7 +8208,7 @@ class CitationEntry extends BackboneElement {
   factory CitationEntry.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationEntry.fromJson(json);
     } else {
@@ -8708,7 +8708,7 @@ class CitationAffiliationInfo extends BackboneElement {
   factory CitationAffiliationInfo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationAffiliationInfo.fromJson(json);
     } else {
@@ -9027,7 +9027,7 @@ class CitationContributionInstance extends BackboneElement {
   factory CitationContributionInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationContributionInstance.fromJson(json);
     } else {
@@ -9339,7 +9339,7 @@ class CitationSummary1 extends BackboneElement {
   factory CitationSummary1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationSummary1.fromJson(json);
     } else {

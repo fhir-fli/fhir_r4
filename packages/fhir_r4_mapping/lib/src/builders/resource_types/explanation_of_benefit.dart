@@ -23,6 +23,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ExplanationOfBenefitSupportingInfo,
         ExplanationOfBenefitTotal,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -520,7 +522,7 @@ class ExplanationOfBenefitBuilder extends DomainResourceBuilder {
   factory ExplanationOfBenefitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitBuilder.fromJson(json);
     } else {
@@ -2777,7 +2779,7 @@ class ExplanationOfBenefitRelatedBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitRelatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitRelatedBuilder.fromJson(json);
     } else {
@@ -3256,7 +3258,7 @@ class ExplanationOfBenefitPayeeBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitPayeeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitPayeeBuilder.fromJson(json);
     } else {
@@ -3725,7 +3727,7 @@ class ExplanationOfBenefitCareTeamBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitCareTeamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitCareTeamBuilder.fromJson(json);
     } else {
@@ -4226,13 +4228,19 @@ class ExplanationOfBenefitSupportingInfoBuilder extends BackboneElementBuilder {
     ReferenceBuilder? valueReference,
     this.reason,
     super.disallowExtensions,
-  })  : timingX = timingX ?? timingDate ?? timingPeriod,
-        valueX = valueX ??
-            valueBoolean ??
-            valueString ??
-            valueQuantity ??
-            valueAttachment ??
-            valueReference,
+  })  : timingX =
+            singleChoice<TimingXExplanationOfBenefitSupportingInfoBuilder>(
+                'ExplanationOfBenefitSupportingInfoBuilder.timing[x]',
+                [timingX, timingDate, timingPeriod]),
+        valueX = singleChoice<ValueXExplanationOfBenefitSupportingInfoBuilder>(
+            'ExplanationOfBenefitSupportingInfoBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueString,
+          valueQuantity,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           objectPath: 'ExplanationOfBenefit.supportingInfo',
         );
@@ -4355,7 +4363,7 @@ class ExplanationOfBenefitSupportingInfoBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitSupportingInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSupportingInfoBuilder.fromJson(json);
     } else {
@@ -4990,13 +4998,19 @@ class ExplanationOfBenefitSupportingInfoBuilder extends BackboneElementBuilder {
       sequence: sequence ?? this.sequence,
       category: category ?? this.category,
       code: code ?? this.code,
-      timingX: timingX ?? timingDate ?? timingPeriod ?? this.timingX,
-      valueX: valueX ??
-          valueBoolean ??
-          valueString ??
-          valueQuantity ??
-          valueAttachment ??
-          valueReference ??
+      timingX: singleChoice<TimingXExplanationOfBenefitSupportingInfoBuilder>(
+              'ExplanationOfBenefitSupportingInfoBuilder.timing[x]',
+              [timingX, timingDate, timingPeriod]) ??
+          this.timingX,
+      valueX: singleChoice<ValueXExplanationOfBenefitSupportingInfoBuilder>(
+              'ExplanationOfBenefitSupportingInfoBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueString,
+            valueQuantity,
+            valueAttachment,
+            valueReference
+          ]) ??
           this.valueX,
       reason: reason ?? this.reason,
     )..objectPath = newObjectPath;
@@ -5102,7 +5116,9 @@ class ExplanationOfBenefitDiagnosisBuilder extends BackboneElementBuilder {
     this.packageCode,
     super.disallowExtensions,
   })  : diagnosisX =
-            diagnosisX ?? diagnosisCodeableConcept ?? diagnosisReference,
+            singleChoice<DiagnosisXExplanationOfBenefitDiagnosisBuilder>(
+                'ExplanationOfBenefitDiagnosisBuilder.diagnosis[x]',
+                [diagnosisX, diagnosisCodeableConcept, diagnosisReference]),
         super(
           objectPath: 'ExplanationOfBenefit.diagnosis',
         );
@@ -5217,7 +5233,7 @@ class ExplanationOfBenefitDiagnosisBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDiagnosisBuilder.fromJson(json);
     } else {
@@ -5677,9 +5693,9 @@ class ExplanationOfBenefitDiagnosisBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       sequence: sequence ?? this.sequence,
-      diagnosisX: diagnosisX ??
-          diagnosisCodeableConcept ??
-          diagnosisReference ??
+      diagnosisX: singleChoice<DiagnosisXExplanationOfBenefitDiagnosisBuilder>(
+              'ExplanationOfBenefitDiagnosisBuilder.diagnosis[x]',
+              [diagnosisX, diagnosisCodeableConcept, diagnosisReference]) ??
           this.diagnosisX,
       type: type ?? this.type,
       onAdmission: onAdmission ?? this.onAdmission,
@@ -5782,7 +5798,9 @@ class ExplanationOfBenefitProcedureBuilder extends BackboneElementBuilder {
     this.udi,
     super.disallowExtensions,
   })  : procedureX =
-            procedureX ?? procedureCodeableConcept ?? procedureReference,
+            singleChoice<ProcedureXExplanationOfBenefitProcedureBuilder>(
+                'ExplanationOfBenefitProcedureBuilder.procedure[x]',
+                [procedureX, procedureCodeableConcept, procedureReference]),
         super(
           objectPath: 'ExplanationOfBenefit.procedure',
         );
@@ -5901,7 +5919,7 @@ class ExplanationOfBenefitProcedureBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitProcedureBuilder.fromJson(json);
     } else {
@@ -6380,9 +6398,9 @@ class ExplanationOfBenefitProcedureBuilder extends BackboneElementBuilder {
       sequence: sequence ?? this.sequence,
       type: type ?? this.type,
       date: date ?? this.date,
-      procedureX: procedureX ??
-          procedureCodeableConcept ??
-          procedureReference ??
+      procedureX: singleChoice<ProcedureXExplanationOfBenefitProcedureBuilder>(
+              'ExplanationOfBenefitProcedureBuilder.procedure[x]',
+              [procedureX, procedureCodeableConcept, procedureReference]) ??
           this.procedureX,
       udi: udi ?? this.udi,
     )..objectPath = newObjectPath;
@@ -6573,7 +6591,7 @@ class ExplanationOfBenefitInsuranceBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitInsuranceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitInsuranceBuilder.fromJson(json);
     } else {
@@ -7027,7 +7045,9 @@ class ExplanationOfBenefitAccidentBuilder extends BackboneElementBuilder {
     AddressBuilder? locationAddress,
     ReferenceBuilder? locationReference,
     super.disallowExtensions,
-  })  : locationX = locationX ?? locationAddress ?? locationReference,
+  })  : locationX = singleChoice<LocationXExplanationOfBenefitAccidentBuilder>(
+            'ExplanationOfBenefitAccidentBuilder.location[x]',
+            [locationX, locationAddress, locationReference]),
         super(
           objectPath: 'ExplanationOfBenefit.accident',
         );
@@ -7123,7 +7143,7 @@ class ExplanationOfBenefitAccidentBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitAccidentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAccidentBuilder.fromJson(json);
     } else {
@@ -7517,8 +7537,10 @@ class ExplanationOfBenefitAccidentBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       date: date ?? this.date,
       type: type ?? this.type,
-      locationX:
-          locationX ?? locationAddress ?? locationReference ?? this.locationX,
+      locationX: singleChoice<LocationXExplanationOfBenefitAccidentBuilder>(
+              'ExplanationOfBenefitAccidentBuilder.location[x]',
+              [locationX, locationAddress, locationReference]) ??
+          this.locationX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -7625,11 +7647,16 @@ class ExplanationOfBenefitItemBuilder extends BackboneElementBuilder {
     this.adjudication,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXExplanationOfBenefitItemBuilder>(
+            'ExplanationOfBenefitItemBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXExplanationOfBenefitItemBuilder>(
+            'ExplanationOfBenefitItemBuilder.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super(
           objectPath: 'ExplanationOfBenefit.item',
         );
@@ -7881,7 +7908,7 @@ class ExplanationOfBenefitItemBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitItemBuilder.fromJson(json);
     } else {
@@ -9248,11 +9275,17 @@ class ExplanationOfBenefitItemBuilder extends BackboneElementBuilder {
       productOrService: productOrService ?? this.productOrService,
       modifier: modifier ?? this.modifier,
       programCode: programCode ?? this.programCode,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
-      locationX: locationX ??
-          locationCodeableConcept ??
-          locationAddress ??
-          locationReference ??
+      servicedX: singleChoice<ServicedXExplanationOfBenefitItemBuilder>(
+              'ExplanationOfBenefitItemBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
+      locationX: singleChoice<LocationXExplanationOfBenefitItemBuilder>(
+              'ExplanationOfBenefitItemBuilder.location[x]', [
+            locationX,
+            locationCodeableConcept,
+            locationAddress,
+            locationReference
+          ]) ??
           this.locationX,
       quantity: quantity ?? this.quantity,
       unitPrice: unitPrice ?? this.unitPrice,
@@ -9568,7 +9601,7 @@ class ExplanationOfBenefitAdjudicationBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitAdjudicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAdjudicationBuilder.fromJson(json);
     } else {
@@ -10208,7 +10241,7 @@ class ExplanationOfBenefitDetailBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDetailBuilder.fromJson(json);
     } else {
@@ -11282,7 +11315,7 @@ class ExplanationOfBenefitSubDetailBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitSubDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSubDetailBuilder.fromJson(json);
     } else {
@@ -12155,11 +12188,16 @@ class ExplanationOfBenefitAddItemBuilder extends BackboneElementBuilder {
     this.adjudication,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXExplanationOfBenefitAddItemBuilder>(
+            'ExplanationOfBenefitAddItemBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXExplanationOfBenefitAddItemBuilder>(
+            'ExplanationOfBenefitAddItemBuilder.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super(
           objectPath: 'ExplanationOfBenefit.addItem',
         );
@@ -12375,7 +12413,7 @@ class ExplanationOfBenefitAddItemBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitAddItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAddItemBuilder.fromJson(json);
     } else {
@@ -13530,11 +13568,17 @@ class ExplanationOfBenefitAddItemBuilder extends BackboneElementBuilder {
       productOrService: productOrService ?? this.productOrService,
       modifier: modifier ?? this.modifier,
       programCode: programCode ?? this.programCode,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
-      locationX: locationX ??
-          locationCodeableConcept ??
-          locationAddress ??
-          locationReference ??
+      servicedX: singleChoice<ServicedXExplanationOfBenefitAddItemBuilder>(
+              'ExplanationOfBenefitAddItemBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
+      locationX: singleChoice<LocationXExplanationOfBenefitAddItemBuilder>(
+              'ExplanationOfBenefitAddItemBuilder.location[x]', [
+            locationX,
+            locationCodeableConcept,
+            locationAddress,
+            locationReference
+          ]) ??
           this.locationX,
       quantity: quantity ?? this.quantity,
       unitPrice: unitPrice ?? this.unitPrice,
@@ -13863,7 +13907,7 @@ class ExplanationOfBenefitDetail1Builder extends BackboneElementBuilder {
   factory ExplanationOfBenefitDetail1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDetail1Builder.fromJson(json);
     } else {
@@ -14692,7 +14736,7 @@ class ExplanationOfBenefitSubDetail1Builder extends BackboneElementBuilder {
   factory ExplanationOfBenefitSubDetail1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSubDetail1Builder.fromJson(json);
     } else {
@@ -15431,7 +15475,7 @@ class ExplanationOfBenefitTotalBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitTotalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitTotalBuilder.fromJson(json);
     } else {
@@ -15907,7 +15951,7 @@ class ExplanationOfBenefitPaymentBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitPaymentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitPaymentBuilder.fromJson(json);
     } else {
@@ -16513,7 +16557,7 @@ class ExplanationOfBenefitProcessNoteBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitProcessNoteBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitProcessNoteBuilder.fromJson(json);
     } else {
@@ -17115,7 +17159,7 @@ class ExplanationOfBenefitBenefitBalanceBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitBenefitBalanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitBenefitBalanceBuilder.fromJson(json);
     } else {
@@ -17727,9 +17771,12 @@ class ExplanationOfBenefitFinancialBuilder extends BackboneElementBuilder {
     FhirUnsignedIntBuilder? usedUnsignedInt,
     MoneyBuilder? usedMoney,
     super.disallowExtensions,
-  })  : allowedX =
-            allowedX ?? allowedUnsignedInt ?? allowedString ?? allowedMoney,
-        usedX = usedX ?? usedUnsignedInt ?? usedMoney,
+  })  : allowedX = singleChoice<AllowedXExplanationOfBenefitFinancialBuilder>(
+            'ExplanationOfBenefitFinancialBuilder.allowed[x]',
+            [allowedX, allowedUnsignedInt, allowedString, allowedMoney]),
+        usedX = singleChoice<UsedXExplanationOfBenefitFinancialBuilder>(
+            'ExplanationOfBenefitFinancialBuilder.used[x]',
+            [usedX, usedUnsignedInt, usedMoney]),
         super(
           objectPath: 'ExplanationOfBenefit.benefitBalance.financial',
         );
@@ -17831,7 +17878,7 @@ class ExplanationOfBenefitFinancialBuilder extends BackboneElementBuilder {
   factory ExplanationOfBenefitFinancialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitFinancialBuilder.fromJson(json);
     } else {
@@ -18306,12 +18353,14 @@ class ExplanationOfBenefitFinancialBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      allowedX: allowedX ??
-          allowedUnsignedInt ??
-          allowedString ??
-          allowedMoney ??
+      allowedX: singleChoice<AllowedXExplanationOfBenefitFinancialBuilder>(
+              'ExplanationOfBenefitFinancialBuilder.allowed[x]',
+              [allowedX, allowedUnsignedInt, allowedString, allowedMoney]) ??
           this.allowedX,
-      usedX: usedX ?? usedUnsignedInt ?? usedMoney ?? this.usedX,
+      usedX: singleChoice<UsedXExplanationOfBenefitFinancialBuilder>(
+              'ExplanationOfBenefitFinancialBuilder.used[x]',
+              [usedX, usedUnsignedInt, usedMoney]) ??
+          this.usedX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

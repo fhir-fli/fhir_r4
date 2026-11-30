@@ -176,7 +176,7 @@ class FhirGroup extends DomainResource {
   factory FhirGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirGroup.fromJson(json);
     } else {
@@ -725,7 +725,7 @@ class GroupCharacteristic extends BackboneElement {
   factory GroupCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupCharacteristic.fromJson(json);
     } else {
@@ -1105,7 +1105,7 @@ class GroupMember extends BackboneElement {
   factory GroupMember.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupMember.fromJson(json);
     } else {

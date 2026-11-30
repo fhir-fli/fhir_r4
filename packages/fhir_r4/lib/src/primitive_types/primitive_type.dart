@@ -169,7 +169,7 @@ abstract class PrimitiveType extends DataType {
   @override
   List<FhirBase> getChildrenByName(String name, [bool checkValid = false]) {
     if (name == 'id') {
-      return [id!];
+      return [if (id != null) id!];
     } else if (name == 'extension') {
       return allExtensions ?? <FhirExtension>[];
     }

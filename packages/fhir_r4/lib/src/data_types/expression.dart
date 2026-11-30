@@ -111,7 +111,7 @@ class FhirExpression extends DataType
   factory FhirExpression.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirExpression.fromJson(json);
     } else {

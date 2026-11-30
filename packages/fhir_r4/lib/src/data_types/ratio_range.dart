@@ -94,7 +94,7 @@ class RatioRange extends DataType
   factory RatioRange.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RatioRange.fromJson(json);
     } else {

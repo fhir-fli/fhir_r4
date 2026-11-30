@@ -12,7 +12,7 @@ class ActivityDefinition extends CanonicalResource {
   /// Primary constructor for
   /// [ActivityDefinition]
 
-  const ActivityDefinition({
+  ActivityDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -78,18 +78,26 @@ class ActivityDefinition extends CanonicalResource {
     this.observationResultRequirement,
     this.transform,
     this.dynamicValue,
-  })  : subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingTiming ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingRange ??
-            timingDuration,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : subjectX = singleChoice<SubjectXActivityDefinition>(
+            'ActivityDefinition.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXActivityDefinition>(
+            'ActivityDefinition.timing[x]', [
+          timingX,
+          timingTiming,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingRange,
+          timingDuration
+        ]),
+        productX = singleChoice<ProductXActivityDefinition>(
+            'ActivityDefinition.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           resourceType: R4ResourceType.ActivityDefinition,
         );
@@ -454,7 +462,7 @@ class ActivityDefinition extends CanonicalResource {
   factory ActivityDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinition.fromJson(json);
     } else {
@@ -1783,7 +1791,7 @@ class ActivityDefinitionParticipant extends BackboneElement {
   factory ActivityDefinitionParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionParticipant.fromJson(json);
     } else {
@@ -2087,7 +2095,7 @@ class ActivityDefinitionDynamicValue extends BackboneElement {
   factory ActivityDefinitionDynamicValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionDynamicValue.fromJson(json);
     } else {

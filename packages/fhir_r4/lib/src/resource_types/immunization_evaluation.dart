@@ -12,7 +12,7 @@ class ImmunizationEvaluation extends DomainResource {
   /// Primary constructor for
   /// [ImmunizationEvaluation]
 
-  const ImmunizationEvaluation({
+  ImmunizationEvaluation({
     super.id,
     super.meta,
     super.implicitRules,
@@ -38,9 +38,12 @@ class ImmunizationEvaluation extends DomainResource {
     SeriesDosesXImmunizationEvaluation? seriesDosesX,
     FhirPositiveInt? seriesDosesPositiveInt,
     FhirString? seriesDosesString,
-  })  : doseNumberX = doseNumberX ?? doseNumberPositiveInt ?? doseNumberString,
-        seriesDosesX =
-            seriesDosesX ?? seriesDosesPositiveInt ?? seriesDosesString,
+  })  : doseNumberX = singleChoice<DoseNumberXImmunizationEvaluation>(
+            'ImmunizationEvaluation.doseNumber[x]',
+            [doseNumberX, doseNumberPositiveInt, doseNumberString]),
+        seriesDosesX = singleChoice<SeriesDosesXImmunizationEvaluation>(
+            'ImmunizationEvaluation.seriesDoses[x]',
+            [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]),
         super(
           resourceType: R4ResourceType.ImmunizationEvaluation,
         );
@@ -204,7 +207,7 @@ class ImmunizationEvaluation extends DomainResource {
   factory ImmunizationEvaluation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationEvaluation.fromJson(json);
     } else {

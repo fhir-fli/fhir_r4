@@ -101,7 +101,7 @@ abstract class BackboneElement extends DataType {
   /// Convenience method to avoid the json Encoding/Decoding normally required
   /// to get data from a [String]
   static BackboneElement fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BackboneElement.fromJson(json);
     } else {

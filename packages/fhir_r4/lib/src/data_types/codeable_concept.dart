@@ -159,7 +159,7 @@ class CodeableConcept extends DataType
   factory CodeableConcept.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeableConcept.fromJson(json);
     } else {

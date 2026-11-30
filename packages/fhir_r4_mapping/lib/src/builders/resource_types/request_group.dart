@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         RequestGroupAction,
         RequestGroupCondition,
         RequestGroupRelatedAction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -294,7 +296,7 @@ class RequestGroupBuilder extends DomainResourceBuilder {
   factory RequestGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupBuilder.fromJson(json);
     } else {
@@ -1592,13 +1594,16 @@ class RequestGroupActionBuilder extends BackboneElementBuilder {
     this.resource,
     this.action,
     super.disallowExtensions,
-  })  : timingX = timingX ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
+  })  : timingX = singleChoice<TimingXRequestGroupActionBuilder>(
+            'RequestGroupActionBuilder.timing[x]', [
+          timingX,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingDuration,
+          timingRange,
+          timingTiming
+        ]),
         super(
           objectPath: 'RequestGroup.action',
         );
@@ -1821,7 +1826,7 @@ class RequestGroupActionBuilder extends BackboneElementBuilder {
   factory RequestGroupActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupActionBuilder.fromJson(json);
     } else {
@@ -2937,13 +2942,16 @@ class RequestGroupActionBuilder extends BackboneElementBuilder {
       documentation: documentation ?? this.documentation,
       condition: condition ?? this.condition,
       relatedAction: relatedAction ?? this.relatedAction,
-      timingX: timingX ??
-          timingDateTime ??
-          timingAge ??
-          timingPeriod ??
-          timingDuration ??
-          timingRange ??
-          timingTiming ??
+      timingX: singleChoice<TimingXRequestGroupActionBuilder>(
+              'RequestGroupActionBuilder.timing[x]', [
+            timingX,
+            timingDateTime,
+            timingAge,
+            timingPeriod,
+            timingDuration,
+            timingRange,
+            timingTiming
+          ]) ??
           this.timingX,
       participant: participant ?? this.participant,
       type: type ?? this.type,
@@ -3217,7 +3225,7 @@ class RequestGroupConditionBuilder extends BackboneElementBuilder {
   factory RequestGroupConditionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupConditionBuilder.fromJson(json);
     } else {
@@ -3594,7 +3602,9 @@ class RequestGroupRelatedActionBuilder extends BackboneElementBuilder {
     FhirDurationBuilder? offsetDuration,
     RangeBuilder? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXRequestGroupRelatedActionBuilder>(
+            'RequestGroupRelatedActionBuilder.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super(
           objectPath: 'RequestGroup.action.relatedAction',
         );
@@ -3693,7 +3703,7 @@ class RequestGroupRelatedActionBuilder extends BackboneElementBuilder {
   factory RequestGroupRelatedActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupRelatedActionBuilder.fromJson(json);
     } else {
@@ -4100,7 +4110,10 @@ class RequestGroupRelatedActionBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       actionId: actionId ?? this.actionId,
       relationship: relationship ?? this.relationship,
-      offsetX: offsetX ?? offsetDuration ?? offsetRange ?? this.offsetX,
+      offsetX: singleChoice<OffsetXRequestGroupRelatedActionBuilder>(
+              'RequestGroupRelatedActionBuilder.offset[x]',
+              [offsetX, offsetDuration, offsetRange]) ??
+          this.offsetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

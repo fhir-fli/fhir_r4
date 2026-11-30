@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         PatientContact,
         PatientLink,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -47,9 +49,12 @@ class PatientBuilder extends DomainResourceBuilder {
     this.generalPractitioner,
     this.managingOrganization,
     this.link,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
-        multipleBirthX =
-            multipleBirthX ?? multipleBirthBoolean ?? multipleBirthInteger,
+  })  : deceasedX = singleChoice<DeceasedXPatientBuilder>(
+            'PatientBuilder.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
+        multipleBirthX = singleChoice<MultipleBirthXPatientBuilder>(
+            'PatientBuilder.multipleBirth[x]',
+            [multipleBirthX, multipleBirthBoolean, multipleBirthInteger]),
         super(
           objectPath: 'Patient',
           resourceType: R4ResourceType.Patient,
@@ -294,7 +299,7 @@ class PatientBuilder extends DomainResourceBuilder {
   factory PatientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientBuilder.fromJson(json);
     } else {
@@ -1360,13 +1365,15 @@ class PatientBuilder extends DomainResourceBuilder {
       telecom: telecom ?? this.telecom,
       gender: gender ?? this.gender,
       birthDate: birthDate ?? this.birthDate,
-      deceasedX:
-          deceasedX ?? deceasedBoolean ?? deceasedDateTime ?? this.deceasedX,
+      deceasedX: singleChoice<DeceasedXPatientBuilder>(
+              'PatientBuilder.deceased[x]',
+              [deceasedX, deceasedBoolean, deceasedDateTime]) ??
+          this.deceasedX,
       address: address ?? this.address,
       maritalStatus: maritalStatus ?? this.maritalStatus,
-      multipleBirthX: multipleBirthX ??
-          multipleBirthBoolean ??
-          multipleBirthInteger ??
+      multipleBirthX: singleChoice<MultipleBirthXPatientBuilder>(
+              'PatientBuilder.multipleBirth[x]',
+              [multipleBirthX, multipleBirthBoolean, multipleBirthInteger]) ??
           this.multipleBirthX,
       photo: photo ?? this.photo,
       contact: contact ?? this.contact,
@@ -1689,7 +1696,7 @@ class PatientContactBuilder extends BackboneElementBuilder {
   factory PatientContactBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientContactBuilder.fromJson(json);
     } else {
@@ -2335,7 +2342,7 @@ class PatientCommunicationBuilder extends BackboneElementBuilder {
   factory PatientCommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientCommunicationBuilder.fromJson(json);
     } else {
@@ -2796,7 +2803,7 @@ class PatientLinkBuilder extends BackboneElementBuilder {
   factory PatientLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PatientLinkBuilder.fromJson(json);
     } else {

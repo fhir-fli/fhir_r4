@@ -275,7 +275,7 @@ class EvidenceVariable extends DomainResource {
   factory EvidenceVariable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariable.fromJson(json);
     } else {
@@ -1146,7 +1146,7 @@ class EvidenceVariableCharacteristic extends BackboneElement {
   factory EvidenceVariableCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCharacteristic.fromJson(json);
     } else {
@@ -1596,7 +1596,7 @@ class EvidenceVariableTimeFromStart extends BackboneElement {
   factory EvidenceVariableTimeFromStart.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableTimeFromStart.fromJson(json);
     } else {
@@ -1862,7 +1862,7 @@ class EvidenceVariableCategory extends BackboneElement {
   /// Primary constructor for
   /// [EvidenceVariableCategory]
 
-  const EvidenceVariableCategory({
+  EvidenceVariableCategory({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1872,7 +1872,9 @@ class EvidenceVariableCategory extends BackboneElement {
     Quantity? valueQuantity,
     Range? valueRange,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity ?? valueRange,
+  })  : valueX = singleChoice<ValueXEvidenceVariableCategory>(
+            'EvidenceVariableCategory.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity, valueRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1945,7 +1947,7 @@ class EvidenceVariableCategory extends BackboneElement {
   factory EvidenceVariableCategory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCategory.fromJson(json);
     } else {

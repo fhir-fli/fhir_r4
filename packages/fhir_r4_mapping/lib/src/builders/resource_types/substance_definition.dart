@@ -13,6 +13,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         SubstanceDefinitionRepresentation,
         SubstanceDefinitionSourceMaterial,
         SubstanceDefinitionStructure,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -328,7 +330,7 @@ class SubstanceDefinitionBuilder extends DomainResourceBuilder {
   factory SubstanceDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionBuilder.fromJson(json);
     } else {
@@ -1571,7 +1573,9 @@ class SubstanceDefinitionMoietyBuilder extends BackboneElementBuilder {
     FhirStringBuilder? amountString,
     this.measurementType,
     super.disallowExtensions,
-  })  : amountX = amountX ?? amountQuantity ?? amountString,
+  })  : amountX = singleChoice<AmountXSubstanceDefinitionMoietyBuilder>(
+            'SubstanceDefinitionMoietyBuilder.amount[x]',
+            [amountX, amountQuantity, amountString]),
         super(
           objectPath: 'SubstanceDefinition.moiety',
         );
@@ -1697,7 +1701,7 @@ class SubstanceDefinitionMoietyBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionMoietyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionMoietyBuilder.fromJson(json);
     } else {
@@ -2237,7 +2241,10 @@ class SubstanceDefinitionMoietyBuilder extends BackboneElementBuilder {
       stereochemistry: stereochemistry ?? this.stereochemistry,
       opticalActivity: opticalActivity ?? this.opticalActivity,
       molecularFormula: molecularFormula ?? this.molecularFormula,
-      amountX: amountX ?? amountQuantity ?? amountString ?? this.amountX,
+      amountX: singleChoice<AmountXSubstanceDefinitionMoietyBuilder>(
+              'SubstanceDefinitionMoietyBuilder.amount[x]',
+              [amountX, amountQuantity, amountString]) ??
+          this.amountX,
       measurementType: measurementType ?? this.measurementType,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2353,12 +2360,15 @@ class SubstanceDefinitionPropertyBuilder extends BackboneElementBuilder {
     FhirBooleanBuilder? valueBoolean,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXSubstanceDefinitionPropertyBuilder>(
+            'SubstanceDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super(
           objectPath: 'SubstanceDefinition.property',
         );
@@ -2453,7 +2463,7 @@ class SubstanceDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -2892,12 +2902,15 @@ class SubstanceDefinitionPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueDate ??
-          valueBoolean ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXSubstanceDefinitionPropertyBuilder>(
+              'SubstanceDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueDate,
+            valueBoolean,
+            valueAttachment
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3068,7 +3081,7 @@ class SubstanceDefinitionMolecularWeightBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionMolecularWeightBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionMolecularWeightBuilder.fromJson(json);
     } else {
@@ -3605,7 +3618,7 @@ class SubstanceDefinitionStructureBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionStructureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionStructureBuilder.fromJson(json);
     } else {
@@ -4314,7 +4327,7 @@ class SubstanceDefinitionRepresentationBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionRepresentationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionRepresentationBuilder.fromJson(json);
     } else {
@@ -4871,7 +4884,7 @@ class SubstanceDefinitionCodeBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionCodeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionCodeBuilder.fromJson(json);
     } else {
@@ -5535,7 +5548,7 @@ class SubstanceDefinitionNameBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionNameBuilder.fromJson(json);
     } else {
@@ -6364,7 +6377,7 @@ class SubstanceDefinitionOfficialBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionOfficialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionOfficialBuilder.fromJson(json);
     } else {
@@ -6780,10 +6793,16 @@ class SubstanceDefinitionRelationshipBuilder extends BackboneElementBuilder {
     this.comparator,
     this.source,
     super.disallowExtensions,
-  })  : substanceDefinitionX = substanceDefinitionX ??
-            substanceDefinitionReference ??
-            substanceDefinitionCodeableConcept,
-        amountX = amountX ?? amountQuantity ?? amountRatio ?? amountString,
+  })  : substanceDefinitionX = singleChoice<
+                SubstanceDefinitionXSubstanceDefinitionRelationshipBuilder>(
+            'SubstanceDefinitionRelationshipBuilder.substanceDefinition[x]', [
+          substanceDefinitionX,
+          substanceDefinitionReference,
+          substanceDefinitionCodeableConcept
+        ]),
+        amountX = singleChoice<AmountXSubstanceDefinitionRelationshipBuilder>(
+            'SubstanceDefinitionRelationshipBuilder.amount[x]',
+            [amountX, amountQuantity, amountRatio, amountString]),
         super(
           objectPath: 'SubstanceDefinition.relationship',
         );
@@ -6913,7 +6932,7 @@ class SubstanceDefinitionRelationshipBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionRelationshipBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionRelationshipBuilder.fromJson(json);
     } else {
@@ -7524,16 +7543,19 @@ class SubstanceDefinitionRelationshipBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      substanceDefinitionX: substanceDefinitionX ??
-          substanceDefinitionReference ??
-          substanceDefinitionCodeableConcept ??
+      substanceDefinitionX: singleChoice<
+                  SubstanceDefinitionXSubstanceDefinitionRelationshipBuilder>(
+              'SubstanceDefinitionRelationshipBuilder.substanceDefinition[x]', [
+            substanceDefinitionX,
+            substanceDefinitionReference,
+            substanceDefinitionCodeableConcept
+          ]) ??
           this.substanceDefinitionX,
       type: type ?? this.type,
       isDefining: isDefining ?? this.isDefining,
-      amountX: amountX ??
-          amountQuantity ??
-          amountRatio ??
-          amountString ??
+      amountX: singleChoice<AmountXSubstanceDefinitionRelationshipBuilder>(
+              'SubstanceDefinitionRelationshipBuilder.amount[x]',
+              [amountX, amountQuantity, amountRatio, amountString]) ??
           this.amountX,
       ratioHighLimitAmount: ratioHighLimitAmount ?? this.ratioHighLimitAmount,
       comparator: comparator ?? this.comparator,
@@ -7752,7 +7774,7 @@ class SubstanceDefinitionSourceMaterialBuilder extends BackboneElementBuilder {
   factory SubstanceDefinitionSourceMaterialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceDefinitionSourceMaterialBuilder.fromJson(json);
     } else {

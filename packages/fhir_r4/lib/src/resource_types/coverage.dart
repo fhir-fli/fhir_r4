@@ -220,7 +220,7 @@ class Coverage extends DomainResource {
   factory Coverage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Coverage.fromJson(json);
     } else {
@@ -898,7 +898,7 @@ class CoverageClass extends BackboneElement {
   factory CoverageClass.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageClass.fromJson(json);
     } else {
@@ -1227,7 +1227,7 @@ class CoverageCostToBeneficiary extends BackboneElement {
   factory CoverageCostToBeneficiary.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageCostToBeneficiary.fromJson(json);
     } else {
@@ -1564,7 +1564,7 @@ class CoverageException extends BackboneElement {
   factory CoverageException.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageException.fromJson(json);
     } else {

@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         BiologicallyDerivedProductProcessing,
         BiologicallyDerivedProductStorage,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -239,7 +241,7 @@ class BiologicallyDerivedProductBuilder extends DomainResourceBuilder {
   factory BiologicallyDerivedProductBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductBuilder.fromJson(json);
     } else {
@@ -1176,7 +1178,10 @@ class BiologicallyDerivedProductCollectionBuilder
     FhirDateTimeBuilder? collectedDateTime,
     PeriodBuilder? collectedPeriod,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
+  })  : collectedX =
+            singleChoice<CollectedXBiologicallyDerivedProductCollectionBuilder>(
+                'BiologicallyDerivedProductCollectionBuilder.collected[x]',
+                [collectedX, collectedDateTime, collectedPeriod]),
         super(
           objectPath: 'BiologicallyDerivedProduct.collection',
         );
@@ -1272,7 +1277,7 @@ class BiologicallyDerivedProductCollectionBuilder
   factory BiologicallyDerivedProductCollectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductCollectionBuilder.fromJson(json);
     } else {
@@ -1654,7 +1659,10 @@ class BiologicallyDerivedProductCollectionBuilder
       collector: collector ?? this.collector,
       source: source ?? this.source,
       collectedX:
-          collectedX ?? collectedDateTime ?? collectedPeriod ?? this.collectedX,
+          singleChoice<CollectedXBiologicallyDerivedProductCollectionBuilder>(
+                  'BiologicallyDerivedProductCollectionBuilder.collected[x]',
+                  [collectedX, collectedDateTime, collectedPeriod]) ??
+              this.collectedX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -1741,7 +1749,9 @@ class BiologicallyDerivedProductProcessingBuilder
     FhirDateTimeBuilder? timeDateTime,
     PeriodBuilder? timePeriod,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod,
+  })  : timeX = singleChoice<TimeXBiologicallyDerivedProductProcessingBuilder>(
+            'BiologicallyDerivedProductProcessingBuilder.time[x]',
+            [timeX, timeDateTime, timePeriod]),
         super(
           objectPath: 'BiologicallyDerivedProduct.processing',
         );
@@ -1843,7 +1853,7 @@ class BiologicallyDerivedProductProcessingBuilder
   factory BiologicallyDerivedProductProcessingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductProcessingBuilder.fromJson(json);
     } else {
@@ -2261,7 +2271,10 @@ class BiologicallyDerivedProductProcessingBuilder
       description: description ?? this.description,
       procedure: procedure ?? this.procedure,
       additive: additive ?? this.additive,
-      timeX: timeX ?? timeDateTime ?? timePeriod ?? this.timeX,
+      timeX: singleChoice<TimeXBiologicallyDerivedProductProcessingBuilder>(
+              'BiologicallyDerivedProductProcessingBuilder.time[x]',
+              [timeX, timeDateTime, timePeriod]) ??
+          this.timeX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -2352,7 +2365,10 @@ class BiologicallyDerivedProductManipulationBuilder
     FhirDateTimeBuilder? timeDateTime,
     PeriodBuilder? timePeriod,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod,
+  })  : timeX =
+            singleChoice<TimeXBiologicallyDerivedProductManipulationBuilder>(
+                'BiologicallyDerivedProductManipulationBuilder.time[x]',
+                [timeX, timeDateTime, timePeriod]),
         super(
           objectPath: 'BiologicallyDerivedProduct.manipulation',
         );
@@ -2442,7 +2458,7 @@ class BiologicallyDerivedProductManipulationBuilder
   factory BiologicallyDerivedProductManipulationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductManipulationBuilder.fromJson(json);
     } else {
@@ -2806,7 +2822,10 @@ class BiologicallyDerivedProductManipulationBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       description: description ?? this.description,
-      timeX: timeX ?? timeDateTime ?? timePeriod ?? this.timeX,
+      timeX: singleChoice<TimeXBiologicallyDerivedProductManipulationBuilder>(
+              'BiologicallyDerivedProductManipulationBuilder.time[x]',
+              [timeX, timeDateTime, timePeriod]) ??
+          this.timeX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -2981,7 +3000,7 @@ class BiologicallyDerivedProductStorageBuilder extends BackboneElementBuilder {
   factory BiologicallyDerivedProductStorageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductStorageBuilder.fromJson(json);
     } else {

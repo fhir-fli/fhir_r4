@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         HealthcareServiceEligibility,
         HealthcareServiceNotAvailable,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -366,7 +368,7 @@ class HealthcareServiceBuilder extends DomainResourceBuilder {
   factory HealthcareServiceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceBuilder.fromJson(json);
     } else {
@@ -1941,7 +1943,7 @@ class HealthcareServiceEligibilityBuilder extends BackboneElementBuilder {
   factory HealthcareServiceEligibilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceEligibilityBuilder.fromJson(json);
     } else {
@@ -2411,7 +2413,7 @@ class HealthcareServiceAvailableTimeBuilder extends BackboneElementBuilder {
   factory HealthcareServiceAvailableTimeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceAvailableTimeBuilder.fromJson(json);
     } else {
@@ -3011,7 +3013,7 @@ class HealthcareServiceNotAvailableBuilder extends BackboneElementBuilder {
   factory HealthcareServiceNotAvailableBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceNotAvailableBuilder.fromJson(json);
     } else {

@@ -9,6 +9,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         NutritionOrderSupplement,
         NutritionOrderTexture,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -288,7 +290,7 @@ class NutritionOrderBuilder extends DomainResourceBuilder {
   factory NutritionOrderBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderBuilder.fromJson(json);
     } else {
@@ -1696,7 +1698,7 @@ class NutritionOrderOralDietBuilder extends BackboneElementBuilder {
   factory NutritionOrderOralDietBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderOralDietBuilder.fromJson(json);
     } else {
@@ -2331,7 +2333,7 @@ class NutritionOrderNutrientBuilder extends BackboneElementBuilder {
   factory NutritionOrderNutrientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderNutrientBuilder.fromJson(json);
     } else {
@@ -2775,7 +2777,7 @@ class NutritionOrderTextureBuilder extends BackboneElementBuilder {
   factory NutritionOrderTextureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderTextureBuilder.fromJson(json);
     } else {
@@ -3246,7 +3248,7 @@ class NutritionOrderSupplementBuilder extends BackboneElementBuilder {
   factory NutritionOrderSupplementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderSupplementBuilder.fromJson(json);
     } else {
@@ -3880,7 +3882,7 @@ class NutritionOrderEnteralFormulaBuilder extends BackboneElementBuilder {
   factory NutritionOrderEnteralFormulaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderEnteralFormulaBuilder.fromJson(json);
     } else {
@@ -4539,7 +4541,9 @@ class NutritionOrderAdministrationBuilder extends BackboneElementBuilder {
     QuantityBuilder? rateQuantity,
     RatioBuilder? rateRatio,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateQuantity ?? rateRatio,
+  })  : rateX = singleChoice<RateXNutritionOrderAdministrationBuilder>(
+            'NutritionOrderAdministrationBuilder.rate[x]',
+            [rateX, rateQuantity, rateRatio]),
         super(
           objectPath: 'NutritionOrder.enteralFormula.administration',
         );
@@ -4635,7 +4639,7 @@ class NutritionOrderAdministrationBuilder extends BackboneElementBuilder {
   factory NutritionOrderAdministrationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionOrderAdministrationBuilder.fromJson(json);
     } else {
@@ -5016,7 +5020,10 @@ class NutritionOrderAdministrationBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       schedule: schedule ?? this.schedule,
       quantity: quantity ?? this.quantity,
-      rateX: rateX ?? rateQuantity ?? rateRatio ?? this.rateX,
+      rateX: singleChoice<RateXNutritionOrderAdministrationBuilder>(
+              'NutritionOrderAdministrationBuilder.rate[x]',
+              [rateX, rateQuantity, rateRatio]) ??
+          this.rateX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

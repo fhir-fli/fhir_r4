@@ -181,7 +181,7 @@ class NutritionProduct extends DomainResource {
   factory NutritionProduct.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProduct.fromJson(json);
     } else {
@@ -714,7 +714,7 @@ class NutritionProductNutrient extends BackboneElement {
   factory NutritionProductNutrient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductNutrient.fromJson(json);
     } else {
@@ -1017,7 +1017,7 @@ class NutritionProductIngredient extends BackboneElement {
   factory NutritionProductIngredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductIngredient.fromJson(json);
     } else {
@@ -1323,7 +1323,7 @@ class NutritionProductProductCharacteristic extends BackboneElement {
   factory NutritionProductProductCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductProductCharacteristic.fromJson(json);
     } else {
@@ -1689,7 +1689,7 @@ class NutritionProductInstance extends BackboneElement {
   factory NutritionProductInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductInstance.fromJson(json);
     } else {

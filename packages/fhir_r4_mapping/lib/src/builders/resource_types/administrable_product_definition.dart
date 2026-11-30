@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         AdministrableProductDefinitionTargetSpecies,
         AdministrableProductDefinitionWithdrawalPeriod,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -236,7 +238,7 @@ class AdministrableProductDefinitionBuilder extends DomainResourceBuilder {
   factory AdministrableProductDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionBuilder.fromJson(json);
     } else {
@@ -1148,12 +1150,16 @@ class AdministrableProductDefinitionPropertyBuilder
     AttachmentBuilder? valueAttachment,
     this.status,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX =
+            singleChoice<ValueXAdministrableProductDefinitionPropertyBuilder>(
+                'AdministrableProductDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super(
           objectPath: 'AdministrableProductDefinition.property',
         );
@@ -1254,7 +1260,7 @@ class AdministrableProductDefinitionPropertyBuilder
   factory AdministrableProductDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -1720,12 +1726,15 @@ class AdministrableProductDefinitionPropertyBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueDate ??
-          valueBoolean ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXAdministrableProductDefinitionPropertyBuilder>(
+              'AdministrableProductDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueDate,
+            valueBoolean,
+            valueAttachment
+          ]) ??
           this.valueX,
       status: status ?? this.status,
     )..objectPath = newObjectPath;
@@ -1940,7 +1949,7 @@ class AdministrableProductDefinitionRouteOfAdministrationBuilder
   factory AdministrableProductDefinitionRouteOfAdministrationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionRouteOfAdministrationBuilder
           .fromJson(json);
@@ -2578,7 +2587,7 @@ class AdministrableProductDefinitionTargetSpeciesBuilder
   factory AdministrableProductDefinitionTargetSpeciesBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionTargetSpeciesBuilder.fromJson(json);
     } else {
@@ -3050,7 +3059,7 @@ class AdministrableProductDefinitionWithdrawalPeriodBuilder
   factory AdministrableProductDefinitionWithdrawalPeriodBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdministrableProductDefinitionWithdrawalPeriodBuilder.fromJson(
         json,

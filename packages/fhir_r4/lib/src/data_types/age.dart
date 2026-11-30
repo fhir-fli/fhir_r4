@@ -116,7 +116,7 @@ class Age extends Quantity
   factory Age.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Age.fromJson(json);
     } else {

@@ -279,7 +279,7 @@ class CodeSystem extends CanonicalResource {
   factory CodeSystem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystem.fromJson(json);
     } else {
@@ -1102,7 +1102,7 @@ class CodeSystemFilter extends BackboneElement {
   factory CodeSystemFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemFilter.fromJson(json);
     } else {
@@ -1448,7 +1448,7 @@ class CodeSystemProperty extends BackboneElement {
   factory CodeSystemProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemProperty.fromJson(json);
     } else {
@@ -1821,7 +1821,7 @@ class CodeSystemConcept extends BackboneElement {
   factory CodeSystemConcept.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemConcept.fromJson(json);
     } else {
@@ -2210,7 +2210,7 @@ class CodeSystemDesignation extends BackboneElement {
   factory CodeSystemDesignation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemDesignation.fromJson(json);
     } else {
@@ -2534,7 +2534,7 @@ class CodeSystemProperty1 extends BackboneElement {
   factory CodeSystemProperty1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeSystemProperty1.fromJson(json);
     } else {

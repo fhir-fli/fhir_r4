@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MedicationDispensePerformer,
         MedicationDispenseSubstitution,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -57,11 +59,15 @@ class MedicationDispenseBuilder extends DomainResourceBuilder {
     this.substitution,
     this.detectedIssue,
     this.eventHistory,
-  })  : statusReasonX = statusReasonX ??
-            statusReasonCodeableConcept ??
-            statusReasonReference,
-        medicationX =
-            medicationX ?? medicationCodeableConcept ?? medicationReference,
+  })  : statusReasonX = singleChoice<StatusReasonXMedicationDispenseBuilder>(
+            'MedicationDispenseBuilder.statusReason[x]', [
+          statusReasonX,
+          statusReasonCodeableConcept,
+          statusReasonReference
+        ]),
+        medicationX = singleChoice<MedicationXMedicationDispenseBuilder>(
+            'MedicationDispenseBuilder.medication[x]',
+            [medicationX, medicationCodeableConcept, medicationReference]),
         super(
           objectPath: 'MedicationDispense',
           resourceType: R4ResourceType.MedicationDispense,
@@ -365,7 +371,7 @@ class MedicationDispenseBuilder extends DomainResourceBuilder {
   factory MedicationDispenseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispenseBuilder.fromJson(json);
     } else {
@@ -1660,14 +1666,17 @@ class MedicationDispenseBuilder extends DomainResourceBuilder {
       identifier: identifier ?? this.identifier,
       partOf: partOf ?? this.partOf,
       status: status ?? this.status,
-      statusReasonX: statusReasonX ??
-          statusReasonCodeableConcept ??
-          statusReasonReference ??
+      statusReasonX: singleChoice<StatusReasonXMedicationDispenseBuilder>(
+              'MedicationDispenseBuilder.statusReason[x]', [
+            statusReasonX,
+            statusReasonCodeableConcept,
+            statusReasonReference
+          ]) ??
           this.statusReasonX,
       category: category ?? this.category,
-      medicationX: medicationX ??
-          medicationCodeableConcept ??
-          medicationReference ??
+      medicationX: singleChoice<MedicationXMedicationDispenseBuilder>(
+              'MedicationDispenseBuilder.medication[x]',
+              [medicationX, medicationCodeableConcept, medicationReference]) ??
           this.medicationX,
       subject: subject ?? this.subject,
       context: context ?? this.context,
@@ -2012,7 +2021,7 @@ class MedicationDispensePerformerBuilder extends BackboneElementBuilder {
   factory MedicationDispensePerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispensePerformerBuilder.fromJson(json);
     } else {
@@ -2486,7 +2495,7 @@ class MedicationDispenseSubstitutionBuilder extends BackboneElementBuilder {
   factory MedicationDispenseSubstitutionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationDispenseSubstitutionBuilder.fromJson(json);
     } else {

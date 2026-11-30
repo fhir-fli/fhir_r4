@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:fhir_r4/fhir_r4.dart' show Element, FHIRException;
+import 'package:fhir_r4/fhir_r4.dart'
+    show Element, FHIRException, fhirJsonDecode;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -54,7 +55,7 @@ class ElementBuilder extends FhirBaseBuilder {
   /// Convenience method to avoid the json Encoding/Decoding normally required
   /// to get data from a [String]
   factory ElementBuilder.fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementBuilder.fromJson(json);
     } else {
@@ -251,7 +252,7 @@ class ElementBuilder extends FhirBaseBuilder {
     bool checkValid = false,
   ]) {
     if (name == 'id') {
-      return [id!];
+      return [if (id != null) id!];
     } else if (name == 'extension') {
       return extension_ ?? <FhirExtensionBuilder>[];
     }

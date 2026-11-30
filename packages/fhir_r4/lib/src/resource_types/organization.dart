@@ -182,7 +182,7 @@ class Organization extends DomainResource {
   factory Organization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Organization.fromJson(json);
     } else {
@@ -727,7 +727,7 @@ class OrganizationContact extends BackboneElement {
   factory OrganizationContact.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationContact.fromJson(json);
     } else {

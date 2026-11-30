@@ -251,7 +251,7 @@ class MedicationAdministration extends DomainResource {
   factory MedicationAdministration.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministration.fromJson(json);
     } else {
@@ -1005,7 +1005,7 @@ class MedicationAdministrationPerformer extends BackboneElement {
   factory MedicationAdministrationPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministrationPerformer.fromJson(json);
     } else {
@@ -1230,7 +1230,7 @@ class MedicationAdministrationDosage extends BackboneElement {
   /// Primary constructor for
   /// [MedicationAdministrationDosage]
 
-  const MedicationAdministrationDosage({
+  MedicationAdministrationDosage({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1243,7 +1243,9 @@ class MedicationAdministrationDosage extends BackboneElement {
     Ratio? rateRatio,
     Quantity? rateQuantity,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateRatio ?? rateQuantity,
+  })  : rateX = singleChoice<RateXMedicationAdministrationDosage>(
+            'MedicationAdministrationDosage.rate[x]',
+            [rateX, rateRatio, rateQuantity]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1335,7 +1337,7 @@ class MedicationAdministrationDosage extends BackboneElement {
   factory MedicationAdministrationDosage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministrationDosage.fromJson(json);
     } else {

@@ -33,7 +33,7 @@ class MedicationStatement extends DomainResource {
   /// Primary constructor for
   /// [MedicationStatement]
 
-  const MedicationStatement({
+  MedicationStatement({
     super.id,
     super.meta,
     super.implicitRules,
@@ -61,7 +61,9 @@ class MedicationStatement extends DomainResource {
     this.reasonReference,
     this.note,
     this.dosage,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXMedicationStatement>(
+            'MedicationStatement.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           resourceType: R4ResourceType.MedicationStatement,
         );
@@ -257,7 +259,7 @@ class MedicationStatement extends DomainResource {
   factory MedicationStatement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationStatement.fromJson(json);
     } else {

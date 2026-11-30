@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Annotation, yamlMapToJson, yamlToJson;
+    show Annotation, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -31,7 +31,9 @@ class AnnotationBuilder extends DataTypeBuilder
     this.text,
     super.disallowExtensions,
     super.objectPath = 'AnnotationBuilder',
-  }) : authorX = authorX ?? authorReference ?? authorString;
+  }) : authorX = singleChoice<AuthorXAnnotationBuilder>(
+            'AnnotationBuilder.author[x]',
+            [authorX, authorReference, authorString]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -114,7 +116,7 @@ class AnnotationBuilder extends DataTypeBuilder
   factory AnnotationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AnnotationBuilder.fromJson(json);
     } else {
@@ -482,7 +484,10 @@ class AnnotationBuilder extends DataTypeBuilder
     final newResult = AnnotationBuilder(
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
-      authorX: authorX ?? authorReference ?? authorString ?? this.authorX,
+      authorX: singleChoice<AuthorXAnnotationBuilder>(
+              'AnnotationBuilder.author[x]',
+              [authorX, authorReference, authorString]) ??
+          this.authorX,
       time: time ?? this.time,
       text: text ?? this.text,
     )..objectPath = newObjectPath;

@@ -136,7 +136,7 @@ class Period extends DataType
   factory Period.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Period.fromJson(json);
     } else {

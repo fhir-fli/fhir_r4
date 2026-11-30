@@ -11,6 +11,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ValueSetFilter,
         ValueSetInclude,
         ValueSetParameter,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -286,7 +288,7 @@ class ValueSetBuilder extends CanonicalResourceBuilder {
   factory ValueSetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetBuilder.fromJson(json);
     } else {
@@ -1615,7 +1617,7 @@ class ValueSetComposeBuilder extends BackboneElementBuilder {
   factory ValueSetComposeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetComposeBuilder.fromJson(json);
     } else {
@@ -2201,7 +2203,7 @@ class ValueSetIncludeBuilder extends BackboneElementBuilder {
   factory ValueSetIncludeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetIncludeBuilder.fromJson(json);
     } else {
@@ -2844,7 +2846,7 @@ class ValueSetConceptBuilder extends BackboneElementBuilder {
   factory ValueSetConceptBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetConceptBuilder.fromJson(json);
     } else {
@@ -3366,7 +3368,7 @@ class ValueSetDesignationBuilder extends BackboneElementBuilder {
   factory ValueSetDesignationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetDesignationBuilder.fromJson(json);
     } else {
@@ -3882,7 +3884,7 @@ class ValueSetFilterBuilder extends BackboneElementBuilder {
   factory ValueSetFilterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetFilterBuilder.fromJson(json);
     } else {
@@ -4442,7 +4444,7 @@ class ValueSetExpansionBuilder extends BackboneElementBuilder {
   factory ValueSetExpansionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetExpansionBuilder.fromJson(json);
     } else {
@@ -5025,14 +5027,17 @@ class ValueSetParameterBuilder extends BackboneElementBuilder {
     FhirCodeBuilder? valueCode,
     FhirDateTimeBuilder? valueDateTime,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueDecimal ??
-            valueUri ??
-            valueCode ??
-            valueDateTime,
+  })  : valueX = singleChoice<ValueXValueSetParameterBuilder>(
+            'ValueSetParameterBuilder.value[x]', [
+          valueX,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueDecimal,
+          valueUri,
+          valueCode,
+          valueDateTime
+        ]),
         super(
           objectPath: 'ValueSet.expansion.parameter',
         );
@@ -5127,7 +5132,7 @@ class ValueSetParameterBuilder extends BackboneElementBuilder {
   factory ValueSetParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetParameterBuilder.fromJson(json);
     } else {
@@ -5636,14 +5641,17 @@ class ValueSetParameterBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       name: name ?? this.name,
-      valueX: valueX ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueDecimal ??
-          valueUri ??
-          valueCode ??
-          valueDateTime ??
+      valueX: singleChoice<ValueXValueSetParameterBuilder>(
+              'ValueSetParameterBuilder.value[x]', [
+            valueX,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueDecimal,
+            valueUri,
+            valueCode,
+            valueDateTime
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -5853,7 +5861,7 @@ class ValueSetContainsBuilder extends BackboneElementBuilder {
   factory ValueSetContainsBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetContainsBuilder.fromJson(json);
     } else {

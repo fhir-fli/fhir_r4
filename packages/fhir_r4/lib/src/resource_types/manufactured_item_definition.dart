@@ -159,7 +159,7 @@ class ManufacturedItemDefinition extends DomainResource {
   factory ManufacturedItemDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinition.fromJson(json);
     } else {
@@ -557,7 +557,7 @@ class ManufacturedItemDefinitionProperty extends BackboneElement {
   /// Primary constructor for
   /// [ManufacturedItemDefinitionProperty]
 
-  const ManufacturedItemDefinitionProperty({
+  ManufacturedItemDefinitionProperty({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -569,12 +569,15 @@ class ManufacturedItemDefinitionProperty extends BackboneElement {
     FhirBoolean? valueBoolean,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXManufacturedItemDefinitionProperty>(
+            'ManufacturedItemDefinitionProperty.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -650,7 +653,7 @@ class ManufacturedItemDefinitionProperty extends BackboneElement {
   factory ManufacturedItemDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionProperty.fromJson(json);
     } else {

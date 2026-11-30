@@ -173,7 +173,7 @@ class DeviceMetric extends DomainResource {
   factory DeviceMetric.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceMetric.fromJson(json);
     } else {
@@ -730,7 +730,7 @@ class DeviceMetricCalibration extends BackboneElement {
   factory DeviceMetricCalibration.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceMetricCalibration.fromJson(json);
     } else {

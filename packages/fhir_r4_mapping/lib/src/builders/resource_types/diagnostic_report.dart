@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DiagnosticReport,
         DiagnosticReportMedia,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -49,7 +51,9 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
     this.conclusion,
     this.conclusionCode,
     this.presentedForm,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXDiagnosticReportBuilder>(
+            'DiagnosticReportBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           objectPath: 'DiagnosticReport',
           resourceType: R4ResourceType.DiagnosticReport,
@@ -316,7 +320,7 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
   factory DiagnosticReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportBuilder.fromJson(json);
     } else {
@@ -1387,8 +1391,10 @@ class DiagnosticReportBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      effectiveX:
-          effectiveX ?? effectiveDateTime ?? effectivePeriod ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXDiagnosticReportBuilder>(
+              'DiagnosticReportBuilder.effective[x]',
+              [effectiveX, effectiveDateTime, effectivePeriod]) ??
+          this.effectiveX,
       issued: issued ?? this.issued,
       performer: performer ?? this.performer,
       resultsInterpreter: resultsInterpreter ?? this.resultsInterpreter,
@@ -1687,7 +1693,7 @@ class DiagnosticReportMediaBuilder extends BackboneElementBuilder {
   factory DiagnosticReportMediaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportMediaBuilder.fromJson(json);
     } else {

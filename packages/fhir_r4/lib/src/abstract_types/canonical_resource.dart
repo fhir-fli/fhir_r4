@@ -106,7 +106,7 @@ abstract class CanonicalResource extends DomainResource {
 
   /// Factory constructor for [CanonicalResource] from a JSON-encoded string.
   static CanonicalResource fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DomainResource.fromJson(json) as CanonicalResource;
     } else {

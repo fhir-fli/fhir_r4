@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show EventDefinition, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        EventDefinition,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -50,7 +56,9 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
     this.endorser,
     this.relatedArtifact,
     this.trigger,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXEventDefinitionBuilder>(
+            'EventDefinitionBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'EventDefinition',
           resourceType: R4ResourceType.EventDefinition,
@@ -376,7 +384,7 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
   factory EventDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EventDefinitionBuilder.fromJson(json);
     } else {
@@ -1815,9 +1823,9 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXEventDefinitionBuilder>(
+              'EventDefinitionBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,

@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ManufacturedItemDefinition,
         ManufacturedItemDefinitionProperty,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -203,7 +205,7 @@ class ManufacturedItemDefinitionBuilder extends DomainResourceBuilder {
   factory ManufacturedItemDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionBuilder.fromJson(json);
     } else {
@@ -964,12 +966,15 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
     FhirBooleanBuilder? valueBoolean,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXManufacturedItemDefinitionPropertyBuilder>(
+            'ManufacturedItemDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super(
           objectPath: 'ManufacturedItemDefinition.property',
         );
@@ -1064,7 +1069,7 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory ManufacturedItemDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ManufacturedItemDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -1504,12 +1509,15 @@ class ManufacturedItemDefinitionPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueDate ??
-          valueBoolean ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXManufacturedItemDefinitionPropertyBuilder>(
+              'ManufacturedItemDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueDate,
+            valueBoolean,
+            valueAttachment
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

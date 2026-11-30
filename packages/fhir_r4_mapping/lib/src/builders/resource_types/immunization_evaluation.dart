@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show ImmunizationEvaluation, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        ImmunizationEvaluation,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -38,9 +44,12 @@ class ImmunizationEvaluationBuilder extends DomainResourceBuilder {
     SeriesDosesXImmunizationEvaluationBuilder? seriesDosesX,
     FhirPositiveIntBuilder? seriesDosesPositiveInt,
     FhirStringBuilder? seriesDosesString,
-  })  : doseNumberX = doseNumberX ?? doseNumberPositiveInt ?? doseNumberString,
-        seriesDosesX =
-            seriesDosesX ?? seriesDosesPositiveInt ?? seriesDosesString,
+  })  : doseNumberX = singleChoice<DoseNumberXImmunizationEvaluationBuilder>(
+            'ImmunizationEvaluationBuilder.doseNumber[x]',
+            [doseNumberX, doseNumberPositiveInt, doseNumberString]),
+        seriesDosesX = singleChoice<SeriesDosesXImmunizationEvaluationBuilder>(
+            'ImmunizationEvaluationBuilder.seriesDoses[x]',
+            [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]),
         super(
           objectPath: 'ImmunizationEvaluation',
           resourceType: R4ResourceType.ImmunizationEvaluation,
@@ -249,7 +258,7 @@ class ImmunizationEvaluationBuilder extends DomainResourceBuilder {
   factory ImmunizationEvaluationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationEvaluationBuilder.fromJson(json);
     } else {
@@ -1189,13 +1198,13 @@ class ImmunizationEvaluationBuilder extends DomainResourceBuilder {
       doseStatusReason: doseStatusReason ?? this.doseStatusReason,
       description: description ?? this.description,
       series: series ?? this.series,
-      doseNumberX: doseNumberX ??
-          doseNumberPositiveInt ??
-          doseNumberString ??
+      doseNumberX: singleChoice<DoseNumberXImmunizationEvaluationBuilder>(
+              'ImmunizationEvaluationBuilder.doseNumber[x]',
+              [doseNumberX, doseNumberPositiveInt, doseNumberString]) ??
           this.doseNumberX,
-      seriesDosesX: seriesDosesX ??
-          seriesDosesPositiveInt ??
-          seriesDosesString ??
+      seriesDosesX: singleChoice<SeriesDosesXImmunizationEvaluationBuilder>(
+              'ImmunizationEvaluationBuilder.seriesDoses[x]',
+              [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]) ??
           this.seriesDosesX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

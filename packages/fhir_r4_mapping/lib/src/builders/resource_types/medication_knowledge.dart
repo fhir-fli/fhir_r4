@@ -19,6 +19,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MedicationKnowledgeSchedule,
         MedicationKnowledgeSubstitution,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -361,7 +363,7 @@ class MedicationKnowledgeBuilder extends DomainResourceBuilder {
   factory MedicationKnowledgeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeBuilder.fromJson(json);
     } else {
@@ -1874,7 +1876,7 @@ class MedicationKnowledgeRelatedMedicationKnowledgeBuilder
   factory MedicationKnowledgeRelatedMedicationKnowledgeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeRelatedMedicationKnowledgeBuilder.fromJson(
         json,
@@ -2329,7 +2331,7 @@ class MedicationKnowledgeMonographBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeMonographBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMonographBuilder.fromJson(json);
     } else {
@@ -2691,7 +2693,9 @@ class MedicationKnowledgeIngredientBuilder extends BackboneElementBuilder {
     this.isActive,
     this.strength,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemCodeableConcept ?? itemReference,
+  })  : itemX = singleChoice<ItemXMedicationKnowledgeIngredientBuilder>(
+            'MedicationKnowledgeIngredientBuilder.item[x]',
+            [itemX, itemCodeableConcept, itemReference]),
         super(
           objectPath: 'MedicationKnowledge.ingredient',
         );
@@ -2789,7 +2793,7 @@ class MedicationKnowledgeIngredientBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeIngredientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeIngredientBuilder.fromJson(json);
     } else {
@@ -3182,7 +3186,10 @@ class MedicationKnowledgeIngredientBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemCodeableConcept ?? itemReference ?? this.itemX,
+      itemX: singleChoice<ItemXMedicationKnowledgeIngredientBuilder>(
+              'MedicationKnowledgeIngredientBuilder.item[x]',
+              [itemX, itemCodeableConcept, itemReference]) ??
+          this.itemX,
       isActive: isActive ?? this.isActive,
       strength: strength ?? this.strength,
     )..objectPath = newObjectPath;
@@ -3360,7 +3367,7 @@ class MedicationKnowledgeCostBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeCostBuilder.fromJson(json);
     } else {
@@ -3850,7 +3857,7 @@ class MedicationKnowledgeMonitoringProgramBuilder
   factory MedicationKnowledgeMonitoringProgramBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMonitoringProgramBuilder.fromJson(json);
     } else {
@@ -4225,8 +4232,10 @@ class MedicationKnowledgeAdministrationGuidelinesBuilder
     ReferenceBuilder? indicationReference,
     this.patientCharacteristics,
     super.disallowExtensions,
-  })  : indicationX =
-            indicationX ?? indicationCodeableConcept ?? indicationReference,
+  })  : indicationX = singleChoice<
+                IndicationXMedicationKnowledgeAdministrationGuidelinesBuilder>(
+            'MedicationKnowledgeAdministrationGuidelinesBuilder.indication[x]',
+            [indicationX, indicationCodeableConcept, indicationReference]),
         super(
           objectPath: 'MedicationKnowledge.administrationGuidelines',
         );
@@ -4330,7 +4339,7 @@ class MedicationKnowledgeAdministrationGuidelinesBuilder
   factory MedicationKnowledgeAdministrationGuidelinesBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeAdministrationGuidelinesBuilder.fromJson(json);
     } else {
@@ -4733,9 +4742,10 @@ class MedicationKnowledgeAdministrationGuidelinesBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       dosage: dosage ?? this.dosage,
-      indicationX: indicationX ??
-          indicationCodeableConcept ??
-          indicationReference ??
+      indicationX: singleChoice<
+                  IndicationXMedicationKnowledgeAdministrationGuidelinesBuilder>(
+              'MedicationKnowledgeAdministrationGuidelinesBuilder.indication[x]',
+              [indicationX, indicationCodeableConcept, indicationReference]) ??
           this.indicationX,
       patientCharacteristics:
           patientCharacteristics ?? this.patientCharacteristics,
@@ -4911,7 +4921,7 @@ class MedicationKnowledgeDosageBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeDosageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDosageBuilder.fromJson(json);
     } else {
@@ -5283,9 +5293,14 @@ class MedicationKnowledgePatientCharacteristicsBuilder
     QuantityBuilder? characteristicQuantity,
     this.value,
     super.disallowExtensions,
-  })  : characteristicX = characteristicX ??
-            characteristicCodeableConcept ??
-            characteristicQuantity,
+  })  : characteristicX = singleChoice<
+                CharacteristicXMedicationKnowledgePatientCharacteristicsBuilder>(
+            'MedicationKnowledgePatientCharacteristicsBuilder.characteristic[x]',
+            [
+              characteristicX,
+              characteristicCodeableConcept,
+              characteristicQuantity
+            ]),
         super(
           objectPath:
               'MedicationKnowledge.administrationGuidelines.patientCharacteristics',
@@ -5379,7 +5394,7 @@ class MedicationKnowledgePatientCharacteristicsBuilder
   factory MedicationKnowledgePatientCharacteristicsBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgePatientCharacteristicsBuilder.fromJson(json);
     } else {
@@ -5780,9 +5795,14 @@ class MedicationKnowledgePatientCharacteristicsBuilder
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      characteristicX: characteristicX ??
-          characteristicCodeableConcept ??
-          characteristicQuantity ??
+      characteristicX: singleChoice<
+                  CharacteristicXMedicationKnowledgePatientCharacteristicsBuilder>(
+              'MedicationKnowledgePatientCharacteristicsBuilder.characteristic[x]',
+              [
+                characteristicX,
+                characteristicCodeableConcept,
+                characteristicQuantity
+              ]) ??
           this.characteristicX,
       value: value ?? this.value,
     )..objectPath = newObjectPath;
@@ -5952,7 +5972,7 @@ class MedicationKnowledgeMedicineClassificationBuilder
   factory MedicationKnowledgeMedicineClassificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMedicineClassificationBuilder.fromJson(json);
     } else {
@@ -6407,7 +6427,7 @@ class MedicationKnowledgePackagingBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgePackagingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgePackagingBuilder.fromJson(json);
     } else {
@@ -6772,11 +6792,15 @@ class MedicationKnowledgeDrugCharacteristicBuilder
     QuantityBuilder? valueQuantity,
     FhirBase64BinaryBuilder? valueBase64Binary,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueString ??
-            valueQuantity ??
-            valueBase64Binary,
+  })  : valueX =
+            singleChoice<ValueXMedicationKnowledgeDrugCharacteristicBuilder>(
+                'MedicationKnowledgeDrugCharacteristicBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueString,
+          valueQuantity,
+          valueBase64Binary
+        ]),
         super(
           objectPath: 'MedicationKnowledge.drugCharacteristic',
         );
@@ -6868,7 +6892,7 @@ class MedicationKnowledgeDrugCharacteristicBuilder
   factory MedicationKnowledgeDrugCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeDrugCharacteristicBuilder.fromJson(json);
     } else {
@@ -7281,11 +7305,14 @@ class MedicationKnowledgeDrugCharacteristicBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueString ??
-          valueQuantity ??
-          valueBase64Binary ??
+      valueX: singleChoice<ValueXMedicationKnowledgeDrugCharacteristicBuilder>(
+              'MedicationKnowledgeDrugCharacteristicBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueString,
+            valueQuantity,
+            valueBase64Binary
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -7471,7 +7498,7 @@ class MedicationKnowledgeRegulatoryBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeRegulatoryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeRegulatoryBuilder.fromJson(json);
     } else {
@@ -8003,7 +8030,7 @@ class MedicationKnowledgeSubstitutionBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeSubstitutionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeSubstitutionBuilder.fromJson(json);
     } else {
@@ -8455,7 +8482,7 @@ class MedicationKnowledgeScheduleBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeScheduleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeScheduleBuilder.fromJson(json);
     } else {
@@ -8869,7 +8896,7 @@ class MedicationKnowledgeMaxDispenseBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeMaxDispenseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeMaxDispenseBuilder.fromJson(json);
     } else {
@@ -9329,7 +9356,7 @@ class MedicationKnowledgeKineticsBuilder extends BackboneElementBuilder {
   factory MedicationKnowledgeKineticsBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationKnowledgeKineticsBuilder.fromJson(json);
     } else {

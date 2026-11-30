@@ -205,7 +205,7 @@ class PackagedProductDefinition extends DomainResource {
   factory PackagedProductDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinition.fromJson(json);
     } else {
@@ -837,7 +837,7 @@ class PackagedProductDefinitionLegalStatusOfSupply extends BackboneElement {
   factory PackagedProductDefinitionLegalStatusOfSupply.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionLegalStatusOfSupply.fromJson(json);
     } else {
@@ -1208,7 +1208,7 @@ class PackagedProductDefinitionPackage extends BackboneElement {
   factory PackagedProductDefinitionPackage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionPackage.fromJson(json);
     } else {
@@ -1592,7 +1592,7 @@ class PackagedProductDefinitionShelfLifeStorage extends BackboneElement {
   /// Primary constructor for
   /// [PackagedProductDefinitionShelfLifeStorage]
 
-  const PackagedProductDefinitionShelfLifeStorage({
+  PackagedProductDefinitionShelfLifeStorage({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1602,7 +1602,10 @@ class PackagedProductDefinitionShelfLifeStorage extends BackboneElement {
     FhirString? periodString,
     this.specialPrecautionsForStorage,
     super.disallowExtensions,
-  })  : periodX = periodX ?? periodDuration ?? periodString,
+  })  : periodX =
+            singleChoice<PeriodXPackagedProductDefinitionShelfLifeStorage>(
+                'PackagedProductDefinitionShelfLifeStorage.period[x]',
+                [periodX, periodDuration, periodString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1683,7 +1686,7 @@ class PackagedProductDefinitionShelfLifeStorage extends BackboneElement {
   factory PackagedProductDefinitionShelfLifeStorage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionShelfLifeStorage.fromJson(json);
     } else {
@@ -1961,7 +1964,7 @@ class PackagedProductDefinitionProperty extends BackboneElement {
   /// Primary constructor for
   /// [PackagedProductDefinitionProperty]
 
-  const PackagedProductDefinitionProperty({
+  PackagedProductDefinitionProperty({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1973,12 +1976,15 @@ class PackagedProductDefinitionProperty extends BackboneElement {
     FhirBoolean? valueBoolean,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXPackagedProductDefinitionProperty>(
+            'PackagedProductDefinitionProperty.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2054,7 +2060,7 @@ class PackagedProductDefinitionProperty extends BackboneElement {
   factory PackagedProductDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionProperty.fromJson(json);
     } else {
@@ -2396,7 +2402,7 @@ class PackagedProductDefinitionContainedItem extends BackboneElement {
   factory PackagedProductDefinitionContainedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionContainedItem.fromJson(json);
     } else {

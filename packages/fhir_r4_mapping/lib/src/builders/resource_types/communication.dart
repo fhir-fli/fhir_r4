@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         Communication,
         CommunicationPayload,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -346,7 +348,7 @@ class CommunicationBuilder extends DomainResourceBuilder {
   factory CommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationBuilder.fromJson(json);
     } else {
@@ -1834,8 +1836,9 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
     AttachmentBuilder? contentAttachment,
     ReferenceBuilder? contentReference,
     super.disallowExtensions,
-  })  : contentX =
-            contentX ?? contentString ?? contentAttachment ?? contentReference,
+  })  : contentX = singleChoice<ContentXCommunicationPayloadBuilder>(
+            'CommunicationPayloadBuilder.content[x]',
+            [contentX, contentString, contentAttachment, contentReference]),
         super(
           objectPath: 'Communication.payload',
         );
@@ -1921,7 +1924,7 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
   factory CommunicationPayloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationPayloadBuilder.fromJson(json);
     } else {
@@ -2275,10 +2278,9 @@ class CommunicationPayloadBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX: contentX ??
-          contentString ??
-          contentAttachment ??
-          contentReference ??
+      contentX: singleChoice<ContentXCommunicationPayloadBuilder>(
+              'CommunicationPayloadBuilder.content[x]',
+              [contentX, contentString, contentAttachment, contentReference]) ??
           this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

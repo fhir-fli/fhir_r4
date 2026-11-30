@@ -183,7 +183,7 @@ class AuditEvent extends DomainResource {
   factory AuditEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEvent.fromJson(json);
     } else {
@@ -784,7 +784,7 @@ class AuditEventAgent extends BackboneElement {
   factory AuditEventAgent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventAgent.fromJson(json);
     } else {
@@ -1267,7 +1267,7 @@ class AuditEventNetwork extends BackboneElement {
   factory AuditEventNetwork.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventNetwork.fromJson(json);
     } else {
@@ -1577,7 +1577,7 @@ class AuditEventSource extends BackboneElement {
   factory AuditEventSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventSource.fromJson(json);
     } else {
@@ -1942,7 +1942,7 @@ class AuditEventEntity extends BackboneElement {
   factory AuditEventEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventEntity.fromJson(json);
     } else {
@@ -2381,7 +2381,7 @@ class AuditEventDetail extends BackboneElement {
   factory AuditEventDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventDetail.fromJson(json);
     } else {

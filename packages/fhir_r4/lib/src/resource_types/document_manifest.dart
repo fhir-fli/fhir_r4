@@ -190,7 +190,7 @@ class DocumentManifest extends DomainResource {
   factory DocumentManifest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentManifest.fromJson(json);
     } else {
@@ -766,7 +766,7 @@ class DocumentManifestRelated extends BackboneElement {
   factory DocumentManifestRelated.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentManifestRelated.fromJson(json);
     } else {

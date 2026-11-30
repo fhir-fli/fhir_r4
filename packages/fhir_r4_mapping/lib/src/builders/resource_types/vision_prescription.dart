@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         VisionPrescription,
         VisionPrescriptionLensSpecification,
         VisionPrescriptionPrism,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -205,7 +207,7 @@ class VisionPrescriptionBuilder extends DomainResourceBuilder {
   factory VisionPrescriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescriptionBuilder.fromJson(json);
     } else {
@@ -1184,7 +1186,7 @@ class VisionPrescriptionLensSpecificationBuilder
   factory VisionPrescriptionLensSpecificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescriptionLensSpecificationBuilder.fromJson(json);
     } else {
@@ -2204,7 +2206,7 @@ class VisionPrescriptionPrismBuilder extends BackboneElementBuilder {
   factory VisionPrescriptionPrismBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VisionPrescriptionPrismBuilder.fromJson(json);
     } else {

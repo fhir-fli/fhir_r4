@@ -11,7 +11,7 @@ class Media extends DomainResource {
   /// Primary constructor for
   /// [Media]
 
-  const Media({
+  Media({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,7 +44,8 @@ class Media extends DomainResource {
     this.duration,
     required this.content,
     this.note,
-  })  : createdX = createdX ?? createdDateTime ?? createdPeriod,
+  })  : createdX = singleChoice<CreatedXMedia>(
+            'Media.created[x]', [createdX, createdDateTime, createdPeriod]),
         super(
           resourceType: R4ResourceType.Media,
         );
@@ -255,7 +256,7 @@ class Media extends DomainResource {
   factory Media.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Media.fromJson(json);
     } else {

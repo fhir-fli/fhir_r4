@@ -27,7 +27,7 @@ void dosageTest() {
     });
 
     test('construction with minimal fields', () {
-      const dosage = Dosage();
+      final dosage = Dosage();
       expect(dosage.sequence, isNull);
       expect(dosage.text, isNull);
       expect(dosage.timing, isNull);

@@ -197,7 +197,7 @@ class OrganizationAffiliation extends DomainResource {
   factory OrganizationAffiliation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationAffiliation.fromJson(json);
     } else {

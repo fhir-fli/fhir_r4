@@ -195,7 +195,7 @@ class NamingSystem extends DomainResource {
   factory NamingSystem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystem.fromJson(json);
     } else {
@@ -810,7 +810,7 @@ class NamingSystemUniqueId extends BackboneElement {
   factory NamingSystemUniqueId.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemUniqueId.fromJson(json);
     } else {

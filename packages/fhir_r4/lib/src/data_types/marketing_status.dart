@@ -106,7 +106,7 @@ class MarketingStatus extends BackboneType {
   factory MarketingStatus.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MarketingStatus.fromJson(json);
     } else {

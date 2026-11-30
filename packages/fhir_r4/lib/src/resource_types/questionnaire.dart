@@ -254,7 +254,7 @@ class Questionnaire extends CanonicalResource {
   factory Questionnaire.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Questionnaire.fromJson(json);
     } else {
@@ -1080,7 +1080,7 @@ class QuestionnaireItem extends BackboneElement {
   factory QuestionnaireItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireItem.fromJson(json);
     } else {
@@ -1694,7 +1694,7 @@ class QuestionnaireEnableWhen extends BackboneElement {
   factory QuestionnaireEnableWhen.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireEnableWhen.fromJson(json);
     } else {
@@ -2089,7 +2089,7 @@ class QuestionnaireAnswerOption extends BackboneElement {
   factory QuestionnaireAnswerOption.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireAnswerOption.fromJson(json);
     } else {
@@ -2441,7 +2441,7 @@ class QuestionnaireInitial extends BackboneElement {
   factory QuestionnaireInitial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireInitial.fromJson(json);
     } else {

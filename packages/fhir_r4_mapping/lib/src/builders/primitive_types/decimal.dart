@@ -127,7 +127,9 @@ class FhirDecimalBuilder extends FhirNumberBuilder
 
   /// Creates a [FhirDecimalBuilder] from JSON.
   factory FhirDecimalBuilder.fromJson(Map<String, dynamic> json) {
-    final rawValue = json['value'] as num?;
+    // A num, or the exact text when the JSON came through fhirJsonDecode;
+    // the factory accepts both (same as the core FhirDecimal.fromJson).
+    final rawValue = json['value'];
     final elemJson = json['_value'] as Map<String, dynamic>?;
     final parsedElement =
         elemJson == null ? null : ElementBuilder.fromJson(elemJson);
@@ -199,7 +201,12 @@ class FhirDecimalBuilder extends FhirNumberBuilder
   Map<String, dynamic> toJson() {
     return {
       // If it's an integer, store as int; otherwise store as double
-      if (valueNum != null) 'value': valueInt ?? valueNum,
+      // Inside fhirJsonEncode, write the exact text so precision survives
+      // (datatypes.html#decimal). Otherwise a Dart map can only hold a num.
+      if (valueNum != null)
+        'value': fhirJsonKeepsNumberText && isJsonNumberText(valueString!)
+            ? FhirJsonNumber(valueString!)
+            : valueInt ?? valueNum,
       if (element != null) '_value': element!.toJson(),
     };
   }

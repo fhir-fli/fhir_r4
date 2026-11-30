@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         GraphDefinitionLink,
         GraphDefinitionTarget,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -262,7 +264,7 @@ class GraphDefinitionBuilder extends CanonicalResourceBuilder {
   factory GraphDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionBuilder.fromJson(json);
     } else {
@@ -1475,7 +1477,7 @@ class GraphDefinitionLinkBuilder extends BackboneElementBuilder {
   factory GraphDefinitionLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionLinkBuilder.fromJson(json);
     } else {
@@ -2155,7 +2157,7 @@ class GraphDefinitionTargetBuilder extends BackboneElementBuilder {
   factory GraphDefinitionTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionTargetBuilder.fromJson(json);
     } else {
@@ -2774,7 +2776,7 @@ class GraphDefinitionCompartmentBuilder extends BackboneElementBuilder {
   factory GraphDefinitionCompartmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionCompartmentBuilder.fromJson(json);
     } else {

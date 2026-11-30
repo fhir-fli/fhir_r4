@@ -316,7 +316,7 @@ class MedicinalProductDefinition extends DomainResource {
   factory MedicinalProductDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinition.fromJson(json);
     } else {
@@ -1238,7 +1238,7 @@ class MedicinalProductDefinitionContact extends BackboneElement {
   factory MedicinalProductDefinitionContact.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionContact.fromJson(json);
     } else {
@@ -1554,7 +1554,7 @@ class MedicinalProductDefinitionName extends BackboneElement {
   factory MedicinalProductDefinitionName.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionName.fromJson(json);
     } else {
@@ -1892,7 +1892,7 @@ class MedicinalProductDefinitionNamePart extends BackboneElement {
   factory MedicinalProductDefinitionNamePart.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionNamePart.fromJson(json);
     } else {
@@ -2197,7 +2197,7 @@ class MedicinalProductDefinitionCountryLanguage extends BackboneElement {
   factory MedicinalProductDefinitionCountryLanguage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionCountryLanguage.fromJson(json);
     } else {
@@ -2516,7 +2516,7 @@ class MedicinalProductDefinitionCrossReference extends BackboneElement {
   factory MedicinalProductDefinitionCrossReference.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionCrossReference.fromJson(json);
     } else {
@@ -2834,7 +2834,7 @@ class MedicinalProductDefinitionOperation extends BackboneElement {
   factory MedicinalProductDefinitionOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionOperation.fromJson(json);
     } else {
@@ -3104,7 +3104,7 @@ class MedicinalProductDefinitionCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [MedicinalProductDefinitionCharacteristic]
 
-  const MedicinalProductDefinitionCharacteristic({
+  MedicinalProductDefinitionCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3116,12 +3116,15 @@ class MedicinalProductDefinitionCharacteristic extends BackboneElement {
     FhirBoolean? valueBoolean,
     Attachment? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXMedicinalProductDefinitionCharacteristic>(
+            'MedicinalProductDefinitionCharacteristic.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3197,7 +3200,7 @@ class MedicinalProductDefinitionCharacteristic extends BackboneElement {
   factory MedicinalProductDefinitionCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicinalProductDefinitionCharacteristic.fromJson(json);
     } else {

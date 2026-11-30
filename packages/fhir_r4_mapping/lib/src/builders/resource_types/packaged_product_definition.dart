@@ -8,6 +8,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         PackagedProductDefinitionProperty,
         PackagedProductDefinitionShelfLifeStorage,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -263,7 +265,7 @@ class PackagedProductDefinitionBuilder extends DomainResourceBuilder {
   factory PackagedProductDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionBuilder.fromJson(json);
     } else {
@@ -1422,7 +1424,7 @@ class PackagedProductDefinitionLegalStatusOfSupplyBuilder
   factory PackagedProductDefinitionLegalStatusOfSupplyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionLegalStatusOfSupplyBuilder.fromJson(json);
     } else {
@@ -1959,7 +1961,7 @@ class PackagedProductDefinitionPackageBuilder extends BackboneElementBuilder {
   factory PackagedProductDefinitionPackageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionPackageBuilder.fromJson(json);
     } else {
@@ -2675,7 +2677,10 @@ class PackagedProductDefinitionShelfLifeStorageBuilder
     FhirStringBuilder? periodString,
     this.specialPrecautionsForStorage,
     super.disallowExtensions,
-  })  : periodX = periodX ?? periodDuration ?? periodString,
+  })  : periodX = singleChoice<
+                PeriodXPackagedProductDefinitionShelfLifeStorageBuilder>(
+            'PackagedProductDefinitionShelfLifeStorageBuilder.period[x]',
+            [periodX, periodDuration, periodString]),
         super(
           objectPath: 'PackagedProductDefinition.package.shelfLifeStorage',
         );
@@ -2776,7 +2781,7 @@ class PackagedProductDefinitionShelfLifeStorageBuilder
   factory PackagedProductDefinitionShelfLifeStorageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionShelfLifeStorageBuilder.fromJson(json);
     } else {
@@ -3175,7 +3180,11 @@ class PackagedProductDefinitionShelfLifeStorageBuilder
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      periodX: periodX ?? periodDuration ?? periodString ?? this.periodX,
+      periodX:
+          singleChoice<PeriodXPackagedProductDefinitionShelfLifeStorageBuilder>(
+                  'PackagedProductDefinitionShelfLifeStorageBuilder.period[x]',
+                  [periodX, periodDuration, periodString]) ??
+              this.periodX,
       specialPrecautionsForStorage:
           specialPrecautionsForStorage ?? this.specialPrecautionsForStorage,
     )..objectPath = newObjectPath;
@@ -3262,12 +3271,15 @@ class PackagedProductDefinitionPropertyBuilder extends BackboneElementBuilder {
     FhirBooleanBuilder? valueBoolean,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueDate ??
-            valueBoolean ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXPackagedProductDefinitionPropertyBuilder>(
+            'PackagedProductDefinitionPropertyBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueDate,
+          valueBoolean,
+          valueAttachment
+        ]),
         super(
           objectPath: 'PackagedProductDefinition.package.property',
         );
@@ -3362,7 +3374,7 @@ class PackagedProductDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory PackagedProductDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -3802,12 +3814,15 @@ class PackagedProductDefinitionPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueDate ??
-          valueBoolean ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXPackagedProductDefinitionPropertyBuilder>(
+              'PackagedProductDefinitionPropertyBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueDate,
+            valueBoolean,
+            valueAttachment
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3971,7 +3986,7 @@ class PackagedProductDefinitionContainedItemBuilder
   factory PackagedProductDefinitionContainedItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PackagedProductDefinitionContainedItemBuilder.fromJson(json);
     } else {

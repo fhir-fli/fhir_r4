@@ -109,7 +109,7 @@ class Count extends Quantity
   factory Count.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Count.fromJson(json);
     } else {
