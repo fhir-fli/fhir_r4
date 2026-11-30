@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         StructureDefinitionDifferential,
         StructureDefinitionMapping,
         StructureDefinitionSnapshot,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -362,7 +364,7 @@ class StructureDefinitionBuilder extends CanonicalResourceBuilder {
   factory StructureDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionBuilder.fromJson(json);
     } else {
@@ -2128,7 +2130,7 @@ class StructureDefinitionMappingBuilder extends BackboneElementBuilder {
   factory StructureDefinitionMappingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionMappingBuilder.fromJson(json);
     } else {
@@ -2693,7 +2695,7 @@ class StructureDefinitionContextBuilder extends BackboneElementBuilder {
   factory StructureDefinitionContextBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionContextBuilder.fromJson(json);
     } else {
@@ -3165,7 +3167,7 @@ class StructureDefinitionSnapshotBuilder extends BackboneElementBuilder {
   factory StructureDefinitionSnapshotBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionSnapshotBuilder.fromJson(json);
     } else {
@@ -3584,7 +3586,7 @@ class StructureDefinitionDifferentialBuilder extends BackboneElementBuilder {
   factory StructureDefinitionDifferentialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionDifferentialBuilder.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         QuestionnaireResponseAnswer,
         QuestionnaireResponseItem,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -226,7 +228,7 @@ class QuestionnaireResponseBuilder extends DomainResourceBuilder {
   factory QuestionnaireResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponseBuilder.fromJson(json);
     } else {
@@ -1255,7 +1257,7 @@ class QuestionnaireResponseItemBuilder extends BackboneElementBuilder {
   factory QuestionnaireResponseItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponseItemBuilder.fromJson(json);
     } else {
@@ -1779,19 +1781,22 @@ class QuestionnaireResponseAnswerBuilder extends BackboneElementBuilder {
     ReferenceBuilder? valueReference,
     this.item,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBoolean ??
-            valueDecimal ??
-            valueInteger ??
-            valueDate ??
-            valueDateTime ??
-            valueTime ??
-            valueString ??
-            valueUri ??
-            valueAttachment ??
-            valueCoding ??
-            valueQuantity ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXQuestionnaireResponseAnswerBuilder>(
+            'QuestionnaireResponseAnswerBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueDecimal,
+          valueInteger,
+          valueDate,
+          valueDateTime,
+          valueTime,
+          valueString,
+          valueUri,
+          valueAttachment,
+          valueCoding,
+          valueQuantity,
+          valueReference
+        ]),
         super(
           objectPath: 'QuestionnaireResponse.item.answer',
         );
@@ -1895,7 +1900,7 @@ class QuestionnaireResponseAnswerBuilder extends BackboneElementBuilder {
   factory QuestionnaireResponseAnswerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponseAnswerBuilder.fromJson(json);
     } else {
@@ -2544,19 +2549,22 @@ class QuestionnaireResponseAnswerBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueBoolean ??
-          valueDecimal ??
-          valueInteger ??
-          valueDate ??
-          valueDateTime ??
-          valueTime ??
-          valueString ??
-          valueUri ??
-          valueAttachment ??
-          valueCoding ??
-          valueQuantity ??
-          valueReference ??
+      valueX: singleChoice<ValueXQuestionnaireResponseAnswerBuilder>(
+              'QuestionnaireResponseAnswerBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueDecimal,
+            valueInteger,
+            valueDate,
+            valueDateTime,
+            valueTime,
+            valueString,
+            valueUri,
+            valueAttachment,
+            valueCoding,
+            valueQuantity,
+            valueReference
+          ]) ??
           this.valueX,
       item: item ?? this.item,
     )..objectPath = newObjectPath;

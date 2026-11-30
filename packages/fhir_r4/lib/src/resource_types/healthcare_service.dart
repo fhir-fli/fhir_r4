@@ -283,7 +283,7 @@ class HealthcareService extends DomainResource {
   factory HealthcareService.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareService.fromJson(json);
     } else {
@@ -1102,7 +1102,7 @@ class HealthcareServiceEligibility extends BackboneElement {
   factory HealthcareServiceEligibility.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceEligibility.fromJson(json);
     } else {
@@ -1415,7 +1415,7 @@ class HealthcareServiceAvailableTime extends BackboneElement {
   factory HealthcareServiceAvailableTime.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceAvailableTime.fromJson(json);
     } else {
@@ -1759,7 +1759,7 @@ class HealthcareServiceNotAvailable extends BackboneElement {
   factory HealthcareServiceNotAvailable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceNotAvailable.fromJson(json);
     } else {

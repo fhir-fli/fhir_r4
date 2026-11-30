@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show EnrollmentRequest, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        EnrollmentRequest,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -181,7 +187,7 @@ class EnrollmentRequestBuilder extends DomainResourceBuilder {
   factory EnrollmentRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EnrollmentRequestBuilder.fromJson(json);
     } else {

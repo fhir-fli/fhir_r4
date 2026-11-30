@@ -15,7 +15,7 @@ class ChargeItem extends DomainResource {
   /// Primary constructor for
   /// [ChargeItem]
 
-  const ChargeItem({
+  ChargeItem({
     super.id,
     super.meta,
     super.implicitRules,
@@ -55,11 +55,15 @@ class ChargeItem extends DomainResource {
     this.account,
     this.note,
     this.supportingInformation,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : occurrenceX = singleChoice<OccurrenceXChargeItem>(
+            'ChargeItem.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
+        productX = singleChoice<ProductXChargeItem>('ChargeItem.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           resourceType: R4ResourceType.ChargeItem,
         );
@@ -301,7 +305,7 @@ class ChargeItem extends DomainResource {
   factory ChargeItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItem.fromJson(json);
     } else {
@@ -1190,7 +1194,7 @@ class ChargeItemPerformer extends BackboneElement {
   factory ChargeItemPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemPerformer.fromJson(json);
     } else {

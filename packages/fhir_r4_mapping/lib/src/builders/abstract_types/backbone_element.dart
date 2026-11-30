@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fhir_r4/fhir_r4.dart' show fhirJsonDecode;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -113,7 +114,7 @@ abstract class BackboneElementBuilder extends DataTypeBuilder {
   /// Convenience method to avoid the json Encoding/Decoding normally required
   /// to get data from a [String]
   static BackboneElementBuilder fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BackboneElementBuilder.fromJson(json);
     } else {

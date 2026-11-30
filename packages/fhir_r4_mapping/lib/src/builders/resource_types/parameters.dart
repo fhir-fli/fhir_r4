@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         Parameters,
         ParametersParameter,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -105,7 +107,7 @@ class ParametersBuilder extends ResourceBuilder {
   factory ParametersBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ParametersBuilder.fromJson(json);
     } else {
@@ -529,57 +531,60 @@ class ParametersParameterBuilder extends BackboneElementBuilder {
     this.resource,
     this.part_,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueContributor ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX = singleChoice<ValueXParametersParameterBuilder>(
+            'ParametersParameterBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueContributor,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueDosage,
+          valueMeta
+        ]),
         super(
           objectPath: 'Parameters.parameter',
         );
@@ -733,7 +738,7 @@ class ParametersParameterBuilder extends BackboneElementBuilder {
   factory ParametersParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ParametersParameterBuilder.fromJson(json);
     } else {
@@ -2562,57 +2567,60 @@ class ParametersParameterBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       name: name ?? this.name,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueContributor ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueDosage ??
-          valueMeta ??
+      valueX: singleChoice<ValueXParametersParameterBuilder>(
+              'ParametersParameterBuilder.value[x]', [
+            valueX,
+            valueBase64Binary,
+            valueBoolean,
+            valueCanonical,
+            valueCode,
+            valueDate,
+            valueDateTime,
+            valueDecimal,
+            valueId,
+            valueInstant,
+            valueInteger,
+            valueMarkdown,
+            valueOid,
+            valuePositiveInt,
+            valueString,
+            valueTime,
+            valueUnsignedInt,
+            valueUri,
+            valueUrl,
+            valueUuid,
+            valueAddress,
+            valueAge,
+            valueAnnotation,
+            valueAttachment,
+            valueCodeableConcept,
+            valueCoding,
+            valueContactPoint,
+            valueCount,
+            valueDistance,
+            valueDuration,
+            valueHumanName,
+            valueIdentifier,
+            valueMoney,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueReference,
+            valueSampledData,
+            valueSignature,
+            valueTiming,
+            valueContactDetail,
+            valueContributor,
+            valueDataRequirement,
+            valueExpression,
+            valueParameterDefinition,
+            valueRelatedArtifact,
+            valueTriggerDefinition,
+            valueUsageContext,
+            valueDosage,
+            valueMeta
+          ]) ??
           this.valueX,
       resource: resource ?? this.resource,
       part_: part_ ?? this.part_,

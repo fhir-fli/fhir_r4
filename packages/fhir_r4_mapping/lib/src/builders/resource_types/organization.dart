@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         Organization,
         OrganizationContact,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -229,7 +231,7 @@ class OrganizationBuilder extends DomainResourceBuilder {
   factory OrganizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationBuilder.fromJson(json);
     } else {
@@ -1249,7 +1251,7 @@ class OrganizationContactBuilder extends BackboneElementBuilder {
   factory OrganizationContactBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OrganizationContactBuilder.fromJson(json);
     } else {

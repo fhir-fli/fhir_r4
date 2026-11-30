@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ChargeItem,
         ChargeItemPerformer,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -60,11 +62,16 @@ class ChargeItemBuilder extends DomainResourceBuilder {
     this.account,
     this.note,
     this.supportingInformation,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : occurrenceX = singleChoice<OccurrenceXChargeItemBuilder>(
+            'ChargeItemBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
+        productX = singleChoice<ProductXChargeItemBuilder>(
+            'ChargeItemBuilder.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           objectPath: 'ChargeItem',
           resourceType: R4ResourceType.ChargeItem,
@@ -374,7 +381,7 @@ class ChargeItemBuilder extends DomainResourceBuilder {
   factory ChargeItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemBuilder.fromJson(json);
     } else {
@@ -1824,10 +1831,13 @@ class ChargeItemBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       context: context ?? this.context,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXChargeItemBuilder>(
+              'ChargeItemBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       performer: performer ?? this.performer,
       performingOrganization:
@@ -1844,9 +1854,9 @@ class ChargeItemBuilder extends DomainResourceBuilder {
       enteredDate: enteredDate ?? this.enteredDate,
       reason: reason ?? this.reason,
       service: service ?? this.service,
-      productX: productX ??
-          productReference ??
-          productCodeableConcept ??
+      productX: singleChoice<ProductXChargeItemBuilder>(
+              'ChargeItemBuilder.product[x]',
+              [productX, productReference, productCodeableConcept]) ??
           this.productX,
       account: account ?? this.account,
       note: note ?? this.note,
@@ -2186,7 +2196,7 @@ class ChargeItemPerformerBuilder extends BackboneElementBuilder {
   factory ChargeItemPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemPerformerBuilder.fromJson(json);
     } else {

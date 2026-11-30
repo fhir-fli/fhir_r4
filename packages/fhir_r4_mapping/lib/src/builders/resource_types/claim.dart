@@ -14,6 +14,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ClaimSubDetail,
         ClaimSupportingInfo,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -374,7 +376,7 @@ class ClaimBuilder extends DomainResourceBuilder {
   factory ClaimBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimBuilder.fromJson(json);
     } else {
@@ -1956,7 +1958,7 @@ class ClaimRelatedBuilder extends BackboneElementBuilder {
   factory ClaimRelatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimRelatedBuilder.fromJson(json);
     } else {
@@ -2435,7 +2437,7 @@ class ClaimPayeeBuilder extends BackboneElementBuilder {
   factory ClaimPayeeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimPayeeBuilder.fromJson(json);
     } else {
@@ -2902,7 +2904,7 @@ class ClaimCareTeamBuilder extends BackboneElementBuilder {
   factory ClaimCareTeamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimCareTeamBuilder.fromJson(json);
     } else {
@@ -3402,13 +3404,18 @@ class ClaimSupportingInfoBuilder extends BackboneElementBuilder {
     ReferenceBuilder? valueReference,
     this.reason,
     super.disallowExtensions,
-  })  : timingX = timingX ?? timingDate ?? timingPeriod,
-        valueX = valueX ??
-            valueBoolean ??
-            valueString ??
-            valueQuantity ??
-            valueAttachment ??
-            valueReference,
+  })  : timingX = singleChoice<TimingXClaimSupportingInfoBuilder>(
+            'ClaimSupportingInfoBuilder.timing[x]',
+            [timingX, timingDate, timingPeriod]),
+        valueX = singleChoice<ValueXClaimSupportingInfoBuilder>(
+            'ClaimSupportingInfoBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueString,
+          valueQuantity,
+          valueAttachment,
+          valueReference
+        ]),
         super(
           objectPath: 'Claim.supportingInfo',
         );
@@ -3528,7 +3535,7 @@ class ClaimSupportingInfoBuilder extends BackboneElementBuilder {
   factory ClaimSupportingInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimSupportingInfoBuilder.fromJson(json);
     } else {
@@ -4161,13 +4168,19 @@ class ClaimSupportingInfoBuilder extends BackboneElementBuilder {
       sequence: sequence ?? this.sequence,
       category: category ?? this.category,
       code: code ?? this.code,
-      timingX: timingX ?? timingDate ?? timingPeriod ?? this.timingX,
-      valueX: valueX ??
-          valueBoolean ??
-          valueString ??
-          valueQuantity ??
-          valueAttachment ??
-          valueReference ??
+      timingX: singleChoice<TimingXClaimSupportingInfoBuilder>(
+              'ClaimSupportingInfoBuilder.timing[x]',
+              [timingX, timingDate, timingPeriod]) ??
+          this.timingX,
+      valueX: singleChoice<ValueXClaimSupportingInfoBuilder>(
+              'ClaimSupportingInfoBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueString,
+            valueQuantity,
+            valueAttachment,
+            valueReference
+          ]) ??
           this.valueX,
       reason: reason ?? this.reason,
     )..objectPath = newObjectPath;
@@ -4272,8 +4285,9 @@ class ClaimDiagnosisBuilder extends BackboneElementBuilder {
     this.onAdmission,
     this.packageCode,
     super.disallowExtensions,
-  })  : diagnosisX =
-            diagnosisX ?? diagnosisCodeableConcept ?? diagnosisReference,
+  })  : diagnosisX = singleChoice<DiagnosisXClaimDiagnosisBuilder>(
+            'ClaimDiagnosisBuilder.diagnosis[x]',
+            [diagnosisX, diagnosisCodeableConcept, diagnosisReference]),
         super(
           objectPath: 'Claim.diagnosis',
         );
@@ -4386,7 +4400,7 @@ class ClaimDiagnosisBuilder extends BackboneElementBuilder {
   factory ClaimDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimDiagnosisBuilder.fromJson(json);
     } else {
@@ -4845,9 +4859,9 @@ class ClaimDiagnosisBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       sequence: sequence ?? this.sequence,
-      diagnosisX: diagnosisX ??
-          diagnosisCodeableConcept ??
-          diagnosisReference ??
+      diagnosisX: singleChoice<DiagnosisXClaimDiagnosisBuilder>(
+              'ClaimDiagnosisBuilder.diagnosis[x]',
+              [diagnosisX, diagnosisCodeableConcept, diagnosisReference]) ??
           this.diagnosisX,
       type: type ?? this.type,
       onAdmission: onAdmission ?? this.onAdmission,
@@ -4949,8 +4963,9 @@ class ClaimProcedureBuilder extends BackboneElementBuilder {
     ReferenceBuilder? procedureReference,
     this.udi,
     super.disallowExtensions,
-  })  : procedureX =
-            procedureX ?? procedureCodeableConcept ?? procedureReference,
+  })  : procedureX = singleChoice<ProcedureXClaimProcedureBuilder>(
+            'ClaimProcedureBuilder.procedure[x]',
+            [procedureX, procedureCodeableConcept, procedureReference]),
         super(
           objectPath: 'Claim.procedure',
         );
@@ -5067,7 +5082,7 @@ class ClaimProcedureBuilder extends BackboneElementBuilder {
   factory ClaimProcedureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimProcedureBuilder.fromJson(json);
     } else {
@@ -5545,9 +5560,9 @@ class ClaimProcedureBuilder extends BackboneElementBuilder {
       sequence: sequence ?? this.sequence,
       type: type ?? this.type,
       date: date ?? this.date,
-      procedureX: procedureX ??
-          procedureCodeableConcept ??
-          procedureReference ??
+      procedureX: singleChoice<ProcedureXClaimProcedureBuilder>(
+              'ClaimProcedureBuilder.procedure[x]',
+              [procedureX, procedureCodeableConcept, procedureReference]) ??
           this.procedureX,
       udi: udi ?? this.udi,
     )..objectPath = newObjectPath;
@@ -5766,7 +5781,7 @@ class ClaimInsuranceBuilder extends BackboneElementBuilder {
   factory ClaimInsuranceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimInsuranceBuilder.fromJson(json);
     } else {
@@ -6384,7 +6399,9 @@ class ClaimAccidentBuilder extends BackboneElementBuilder {
     AddressBuilder? locationAddress,
     ReferenceBuilder? locationReference,
     super.disallowExtensions,
-  })  : locationX = locationX ?? locationAddress ?? locationReference,
+  })  : locationX = singleChoice<LocationXClaimAccidentBuilder>(
+            'ClaimAccidentBuilder.location[x]',
+            [locationX, locationAddress, locationReference]),
         super(
           objectPath: 'Claim.accident',
         );
@@ -6480,7 +6497,7 @@ class ClaimAccidentBuilder extends BackboneElementBuilder {
   factory ClaimAccidentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimAccidentBuilder.fromJson(json);
     } else {
@@ -6873,8 +6890,10 @@ class ClaimAccidentBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       date: date ?? this.date,
       type: type ?? this.type,
-      locationX:
-          locationX ?? locationAddress ?? locationReference ?? this.locationX,
+      locationX: singleChoice<LocationXClaimAccidentBuilder>(
+              'ClaimAccidentBuilder.location[x]',
+              [locationX, locationAddress, locationReference]) ??
+          this.locationX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -6979,11 +6998,16 @@ class ClaimItemBuilder extends BackboneElementBuilder {
     this.encounter,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXClaimItemBuilder>(
+            'ClaimItemBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXClaimItemBuilder>(
+            'ClaimItemBuilder.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super(
           objectPath: 'Claim.item',
         );
@@ -7216,7 +7240,7 @@ class ClaimItemBuilder extends BackboneElementBuilder {
   factory ClaimItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimItemBuilder.fromJson(json);
     } else {
@@ -8469,11 +8493,17 @@ class ClaimItemBuilder extends BackboneElementBuilder {
       productOrService: productOrService ?? this.productOrService,
       modifier: modifier ?? this.modifier,
       programCode: programCode ?? this.programCode,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
-      locationX: locationX ??
-          locationCodeableConcept ??
-          locationAddress ??
-          locationReference ??
+      servicedX: singleChoice<ServicedXClaimItemBuilder>(
+              'ClaimItemBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
+      locationX: singleChoice<LocationXClaimItemBuilder>(
+              'ClaimItemBuilder.location[x]', [
+            locationX,
+            locationCodeableConcept,
+            locationAddress,
+            locationReference
+          ]) ??
           this.locationX,
       quantity: quantity ?? this.quantity,
       unitPrice: unitPrice ?? this.unitPrice,
@@ -8846,7 +8876,7 @@ class ClaimDetailBuilder extends BackboneElementBuilder {
   factory ClaimDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimDetailBuilder.fromJson(json);
     } else {
@@ -9775,7 +9805,7 @@ class ClaimSubDetailBuilder extends BackboneElementBuilder {
   factory ClaimSubDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimSubDetailBuilder.fromJson(json);
     } else {

@@ -8,6 +8,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         AuditEventNetwork,
         AuditEventSource,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -236,7 +238,7 @@ class AuditEventBuilder extends DomainResourceBuilder {
   factory AuditEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventBuilder.fromJson(json);
     } else {
@@ -1318,7 +1320,7 @@ class AuditEventAgentBuilder extends BackboneElementBuilder {
   factory AuditEventAgentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventAgentBuilder.fromJson(json);
     } else {
@@ -2164,7 +2166,7 @@ class AuditEventNetworkBuilder extends BackboneElementBuilder {
   factory AuditEventNetworkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventNetworkBuilder.fromJson(json);
     } else {
@@ -2649,7 +2651,7 @@ class AuditEventSourceBuilder extends BackboneElementBuilder {
   factory AuditEventSourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventSourceBuilder.fromJson(json);
     } else {
@@ -3203,7 +3205,7 @@ class AuditEventEntityBuilder extends BackboneElementBuilder {
   factory AuditEventEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventEntityBuilder.fromJson(json);
     } else {
@@ -3849,7 +3851,9 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
     FhirStringBuilder? valueString,
     FhirBase64BinaryBuilder? valueBase64Binary,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueString ?? valueBase64Binary,
+  })  : valueX = singleChoice<ValueXAuditEventDetailBuilder>(
+            'AuditEventDetailBuilder.value[x]',
+            [valueX, valueString, valueBase64Binary]),
         super(
           objectPath: 'AuditEvent.entity.detail',
         );
@@ -3940,7 +3944,7 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
   factory AuditEventDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventDetailBuilder.fromJson(json);
     } else {
@@ -4303,7 +4307,10 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ?? valueString ?? valueBase64Binary ?? this.valueX,
+      valueX: singleChoice<ValueXAuditEventDetailBuilder>(
+              'AuditEventDetailBuilder.value[x]',
+              [valueX, valueString, valueBase64Binary]) ??
+          this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

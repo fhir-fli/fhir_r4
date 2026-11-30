@@ -149,7 +149,7 @@ class SpecimenDefinition extends DomainResource {
   factory SpecimenDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinition.fromJson(json);
     } else {
@@ -643,7 +643,7 @@ class SpecimenDefinitionTypeTested extends BackboneElement {
   factory SpecimenDefinitionTypeTested.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionTypeTested.fromJson(json);
     } else {
@@ -984,7 +984,7 @@ class SpecimenDefinitionContainer extends BackboneElement {
   /// Primary constructor for
   /// [SpecimenDefinitionContainer]
 
-  const SpecimenDefinitionContainer({
+  SpecimenDefinitionContainer({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1000,7 +1000,9 @@ class SpecimenDefinitionContainer extends BackboneElement {
     this.preparation,
     super.disallowExtensions,
   })  : minimumVolumeX =
-            minimumVolumeX ?? minimumVolumeQuantity ?? minimumVolumeString,
+            singleChoice<MinimumVolumeXSpecimenDefinitionContainer>(
+                'SpecimenDefinitionContainer.minimumVolume[x]',
+                [minimumVolumeX, minimumVolumeQuantity, minimumVolumeString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1105,7 +1107,7 @@ class SpecimenDefinitionContainer extends BackboneElement {
   factory SpecimenDefinitionContainer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionContainer.fromJson(json);
     } else {
@@ -1542,7 +1544,7 @@ class SpecimenDefinitionAdditive extends BackboneElement {
   factory SpecimenDefinitionAdditive.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionAdditive.fromJson(json);
     } else {
@@ -1855,7 +1857,7 @@ class SpecimenDefinitionHandling extends BackboneElement {
   factory SpecimenDefinitionHandling.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenDefinitionHandling.fromJson(json);
     } else {

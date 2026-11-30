@@ -13,7 +13,7 @@ class Consent extends DomainResource {
   /// Primary constructor for
   /// [Consent]
 
-  const Consent({
+  Consent({
     super.id,
     super.meta,
     super.implicitRules,
@@ -37,7 +37,8 @@ class Consent extends DomainResource {
     this.policyRule,
     this.verification,
     this.provision,
-  })  : sourceX = sourceX ?? sourceAttachment ?? sourceReference,
+  })  : sourceX = singleChoice<SourceXConsent>(
+            'Consent.source[x]', [sourceX, sourceAttachment, sourceReference]),
         super(
           resourceType: R4ResourceType.Consent,
         );
@@ -205,7 +206,7 @@ class Consent extends DomainResource {
   factory Consent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Consent.fromJson(json);
     } else {
@@ -822,7 +823,7 @@ class ConsentPolicy extends BackboneElement {
   factory ConsentPolicy.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentPolicy.fromJson(json);
     } else {
@@ -1133,7 +1134,7 @@ class ConsentVerification extends BackboneElement {
   factory ConsentVerification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentVerification.fromJson(json);
     } else {
@@ -1522,7 +1523,7 @@ class ConsentProvision extends BackboneElement {
   factory ConsentProvision.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentProvision.fromJson(json);
     } else {
@@ -2002,7 +2003,7 @@ class ConsentActor extends BackboneElement {
   factory ConsentActor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentActor.fromJson(json);
     } else {
@@ -2302,7 +2303,7 @@ class ConsentData extends BackboneElement {
   factory ConsentData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentData.fromJson(json);
     } else {

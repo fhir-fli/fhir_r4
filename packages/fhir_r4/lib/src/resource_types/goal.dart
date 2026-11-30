@@ -13,7 +13,7 @@ class Goal extends DomainResource {
   /// Primary constructor for
   /// [Goal]
 
-  const Goal({
+  Goal({
     super.id,
     super.meta,
     super.implicitRules,
@@ -40,7 +40,8 @@ class Goal extends DomainResource {
     this.note,
     this.outcomeCode,
     this.outcomeReference,
-  })  : startX = startX ?? startDate ?? startCodeableConcept,
+  })  : startX = singleChoice<StartXGoal>(
+            'Goal.start[x]', [startX, startDate, startCodeableConcept]),
         super(
           resourceType: R4ResourceType.Goal,
         );
@@ -225,7 +226,7 @@ class Goal extends DomainResource {
   factory Goal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Goal.fromJson(json);
     } else {
@@ -816,7 +817,7 @@ class GoalTarget extends BackboneElement {
   /// Primary constructor for
   /// [GoalTarget]
 
-  const GoalTarget({
+  GoalTarget({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -833,15 +834,18 @@ class GoalTarget extends BackboneElement {
     FhirDate? dueDate,
     FhirDuration? dueDuration,
     super.disallowExtensions,
-  })  : detailX = detailX ??
-            detailQuantity ??
-            detailRange ??
-            detailCodeableConcept ??
-            detailString ??
-            detailBoolean ??
-            detailInteger ??
-            detailRatio,
-        dueX = dueX ?? dueDate ?? dueDuration,
+  })  : detailX = singleChoice<DetailXGoalTarget>('GoalTarget.detail[x]', [
+          detailX,
+          detailQuantity,
+          detailRange,
+          detailCodeableConcept,
+          detailString,
+          detailBoolean,
+          detailInteger,
+          detailRatio
+        ]),
+        dueX = singleChoice<DueXGoalTarget>(
+            'GoalTarget.due[x]', [dueX, dueDate, dueDuration]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -925,7 +929,7 @@ class GoalTarget extends BackboneElement {
   factory GoalTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GoalTarget.fromJson(json);
     } else {

@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DeviceMetric,
         DeviceMetricCalibration,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -215,7 +217,7 @@ class DeviceMetricBuilder extends DomainResourceBuilder {
   factory DeviceMetricBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceMetricBuilder.fromJson(json);
     } else {
@@ -1198,7 +1200,7 @@ class DeviceMetricCalibrationBuilder extends BackboneElementBuilder {
   factory DeviceMetricCalibrationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceMetricCalibrationBuilder.fromJson(json);
     } else {

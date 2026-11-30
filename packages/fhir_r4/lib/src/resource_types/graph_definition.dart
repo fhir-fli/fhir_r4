@@ -208,7 +208,7 @@ class GraphDefinition extends CanonicalResource {
   factory GraphDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinition.fromJson(json);
     } else {
@@ -816,7 +816,7 @@ class GraphDefinitionLink extends BackboneElement {
   factory GraphDefinitionLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionLink.fromJson(json);
     } else {
@@ -1216,7 +1216,7 @@ class GraphDefinitionTarget extends BackboneElement {
   factory GraphDefinitionTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionTarget.fromJson(json);
     } else {
@@ -1589,7 +1589,7 @@ class GraphDefinitionCompartment extends BackboneElement {
   factory GraphDefinitionCompartment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GraphDefinitionCompartment.fromJson(json);
     } else {

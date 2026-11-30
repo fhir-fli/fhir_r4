@@ -121,7 +121,7 @@ class SampledData extends DataType
   factory SampledData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SampledData.fromJson(json);
     } else {

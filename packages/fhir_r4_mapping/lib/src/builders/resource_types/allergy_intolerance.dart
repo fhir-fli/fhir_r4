@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         AllergyIntolerance,
         AllergyIntoleranceReaction,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -46,12 +48,15 @@ class AllergyIntoleranceBuilder extends DomainResourceBuilder {
     this.lastOccurrence,
     this.note,
     this.reaction,
-  })  : onsetX = onsetX ??
-            onsetDateTime ??
-            onsetAge ??
-            onsetPeriod ??
-            onsetRange ??
-            onsetString,
+  })  : onsetX = singleChoice<OnsetXAllergyIntoleranceBuilder>(
+            'AllergyIntoleranceBuilder.onset[x]', [
+          onsetX,
+          onsetDateTime,
+          onsetAge,
+          onsetPeriod,
+          onsetRange,
+          onsetString
+        ]),
         super(
           objectPath: 'AllergyIntolerance',
           resourceType: R4ResourceType.AllergyIntolerance,
@@ -277,7 +282,7 @@ class AllergyIntoleranceBuilder extends DomainResourceBuilder {
   factory AllergyIntoleranceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AllergyIntoleranceBuilder.fromJson(json);
     } else {
@@ -1392,12 +1397,15 @@ class AllergyIntoleranceBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       patient: patient ?? this.patient,
       encounter: encounter ?? this.encounter,
-      onsetX: onsetX ??
-          onsetDateTime ??
-          onsetAge ??
-          onsetPeriod ??
-          onsetRange ??
-          onsetString ??
+      onsetX: singleChoice<OnsetXAllergyIntoleranceBuilder>(
+              'AllergyIntoleranceBuilder.onset[x]', [
+            onsetX,
+            onsetDateTime,
+            onsetAge,
+            onsetPeriod,
+            onsetRange,
+            onsetString
+          ]) ??
           this.onsetX,
       recordedDate: recordedDate ?? this.recordedDate,
       recorder: recorder ?? this.recorder,
@@ -1724,7 +1732,7 @@ class AllergyIntoleranceReactionBuilder extends BackboneElementBuilder {
   factory AllergyIntoleranceReactionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AllergyIntoleranceReactionBuilder.fromJson(json);
     } else {

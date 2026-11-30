@@ -187,8 +187,13 @@ class FhirDecimal extends FhirNumber
   @override
   Map<String, dynamic> toJson() {
     return {
-      // If it's an integer, store as int; otherwise store as double
-      if (valueNum != null) 'value': valueInt ?? valueNum,
+      // Inside fhirJsonEncode, write the exact text so precision survives
+      // (datatypes.html#decimal). Otherwise a Dart map can only hold a num:
+      // an int if it's an integer, else a double.
+      if (valueNum != null)
+        'value': fhirJsonKeepsNumberText && isJsonNumberText(valueString!)
+            ? FhirJsonNumber(valueString!)
+            : valueInt ?? valueNum,
       if (element != null) '_value': element!.toJson(),
     };
   }

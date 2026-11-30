@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         InvoiceParticipant,
         InvoicePriceComponent,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -269,7 +271,7 @@ class InvoiceBuilder extends DomainResourceBuilder {
   factory InvoiceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceBuilder.fromJson(json);
     } else {
@@ -1458,7 +1460,7 @@ class InvoiceParticipantBuilder extends BackboneElementBuilder {
   factory InvoiceParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceParticipantBuilder.fromJson(json);
     } else {
@@ -1823,8 +1825,9 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? chargeItemCodeableConcept,
     this.priceComponent,
     super.disallowExtensions,
-  })  : chargeItemX =
-            chargeItemX ?? chargeItemReference ?? chargeItemCodeableConcept,
+  })  : chargeItemX = singleChoice<ChargeItemXInvoiceLineItemBuilder>(
+            'InvoiceLineItemBuilder.chargeItem[x]',
+            [chargeItemX, chargeItemReference, chargeItemCodeableConcept]),
         super(
           objectPath: 'Invoice.lineItem',
         );
@@ -1925,7 +1928,7 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
   factory InvoiceLineItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceLineItemBuilder.fromJson(json);
     } else {
@@ -2336,9 +2339,9 @@ class InvoiceLineItemBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       sequence: sequence ?? this.sequence,
-      chargeItemX: chargeItemX ??
-          chargeItemReference ??
-          chargeItemCodeableConcept ??
+      chargeItemX: singleChoice<ChargeItemXInvoiceLineItemBuilder>(
+              'InvoiceLineItemBuilder.chargeItem[x]',
+              [chargeItemX, chargeItemReference, chargeItemCodeableConcept]) ??
           this.chargeItemX,
       priceComponent: priceComponent ?? this.priceComponent,
     )..objectPath = newObjectPath;
@@ -2526,7 +2529,7 @@ class InvoicePriceComponentBuilder extends BackboneElementBuilder {
   factory InvoicePriceComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoicePriceComponentBuilder.fromJson(json);
     } else {

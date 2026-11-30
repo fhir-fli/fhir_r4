@@ -183,7 +183,7 @@ class MessageHeader extends DomainResource {
   factory MessageHeader.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeader.fromJson(json);
     } else {
@@ -770,7 +770,7 @@ class MessageHeaderDestination extends BackboneElement {
   factory MessageHeaderDestination.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderDestination.fromJson(json);
     } else {
@@ -1127,7 +1127,7 @@ class MessageHeaderSource extends BackboneElement {
   factory MessageHeaderSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderSource.fromJson(json);
     } else {
@@ -1491,7 +1491,7 @@ class MessageHeaderResponse extends BackboneElement {
   factory MessageHeaderResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderResponse.fromJson(json);
     } else {

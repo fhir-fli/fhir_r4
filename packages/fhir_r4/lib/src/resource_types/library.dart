@@ -13,7 +13,7 @@ class Library extends CanonicalResource {
   /// Primary constructor for
   /// [Library]
 
-  const Library({
+  Library({
     super.id,
     super.meta,
     super.implicitRules,
@@ -55,7 +55,8 @@ class Library extends CanonicalResource {
     this.parameter,
     this.dataRequirement,
     this.content,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXLibrary>('Library.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R4ResourceType.Library,
         );
@@ -327,7 +328,7 @@ class Library extends CanonicalResource {
   factory Library.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Library.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MessageDefinitionAllowedResponse,
         MessageDefinitionFocus,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -53,7 +55,9 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
     this.responseRequired,
     this.allowedResponse,
     this.graph,
-  })  : eventX = eventX ?? eventCoding ?? eventUri,
+  })  : eventX = singleChoice<EventXMessageDefinitionBuilder>(
+            'MessageDefinitionBuilder.event[x]',
+            [eventX, eventCoding, eventUri]),
         super(
           objectPath: 'MessageDefinition',
           resourceType: R4ResourceType.MessageDefinition,
@@ -337,7 +341,7 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
   factory MessageDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionBuilder.fromJson(json);
     } else {
@@ -1753,7 +1757,10 @@ class MessageDefinitionBuilder extends CanonicalResourceBuilder {
       copyright: copyright ?? this.copyright,
       base: base ?? this.base,
       parent: parent ?? this.parent,
-      eventX: eventX ?? eventCoding ?? eventUri ?? this.eventX,
+      eventX: singleChoice<EventXMessageDefinitionBuilder>(
+              'MessageDefinitionBuilder.event[x]',
+              [eventX, eventCoding, eventUri]) ??
+          this.eventX,
       category: category ?? this.category,
       focus: focus ?? this.focus,
       responseRequired: responseRequired ?? this.responseRequired,
@@ -2099,7 +2106,7 @@ class MessageDefinitionFocusBuilder extends BackboneElementBuilder {
   factory MessageDefinitionFocusBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionFocusBuilder.fromJson(json);
     } else {
@@ -2669,7 +2676,7 @@ class MessageDefinitionAllowedResponseBuilder extends BackboneElementBuilder {
   factory MessageDefinitionAllowedResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageDefinitionAllowedResponseBuilder.fromJson(json);
     } else {

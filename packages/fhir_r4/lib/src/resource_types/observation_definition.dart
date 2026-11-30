@@ -193,7 +193,7 @@ class ObservationDefinition extends DomainResource {
   factory ObservationDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinition.fromJson(json);
     } else {
@@ -797,7 +797,7 @@ class ObservationDefinitionQuantitativeDetails extends BackboneElement {
   factory ObservationDefinitionQuantitativeDetails.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQuantitativeDetails.fromJson(json);
     } else {
@@ -1180,7 +1180,7 @@ class ObservationDefinitionQualifiedInterval extends BackboneElement {
   factory ObservationDefinitionQualifiedInterval.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQualifiedInterval.fromJson(json);
     } else {

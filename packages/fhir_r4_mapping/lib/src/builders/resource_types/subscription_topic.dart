@@ -8,6 +8,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         SubscriptionTopicNotificationShape,
         SubscriptionTopicQueryCriteria,
         SubscriptionTopicResourceTrigger,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -326,7 +328,7 @@ class SubscriptionTopicBuilder extends CanonicalResourceBuilder {
   factory SubscriptionTopicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicBuilder.fromJson(json);
     } else {
@@ -1871,7 +1873,7 @@ class SubscriptionTopicResourceTriggerBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicResourceTriggerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicResourceTriggerBuilder.fromJson(json);
     } else {
@@ -2533,7 +2535,7 @@ class SubscriptionTopicQueryCriteriaBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicQueryCriteriaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicQueryCriteriaBuilder.fromJson(json);
     } else {
@@ -3158,7 +3160,7 @@ class SubscriptionTopicEventTriggerBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicEventTriggerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicEventTriggerBuilder.fromJson(json);
     } else {
@@ -3696,7 +3698,7 @@ class SubscriptionTopicCanFilterByBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicCanFilterByBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicCanFilterByBuilder.fromJson(json);
     } else {
@@ -4359,7 +4361,7 @@ class SubscriptionTopicNotificationShapeBuilder extends BackboneElementBuilder {
   factory SubscriptionTopicNotificationShapeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionTopicNotificationShapeBuilder.fromJson(json);
     } else {

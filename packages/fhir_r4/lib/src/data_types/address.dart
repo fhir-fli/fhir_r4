@@ -146,7 +146,7 @@ class Address extends DataType
   factory Address.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Address.fromJson(json);
     } else {

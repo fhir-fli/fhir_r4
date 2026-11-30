@@ -292,10 +292,10 @@ abstract class FhirBaseBuilder implements FhirNodeBuilder {
   String toYaml() => fhir.json2yaml(toJson());
 
   /// Converts the object to a JSON string.
-  String toJsonString() => jsonEncode(toJson());
+  String toJsonString() => fhir.fhirJsonEncode(toJson);
 
   /// Converts the object to a pretty JSON string.
-  String prettyPrint() => fhir.prettyPrintJson(toJson());
+  String prettyPrint() => fhir.fhirJsonEncode(toJson, indent: '    ');
 
   /// Copies the object with new values.
   FhirBaseBuilder copyWith({

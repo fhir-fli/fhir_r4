@@ -244,7 +244,7 @@ class AdverseEvent extends DomainResource {
   factory AdverseEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEvent.fromJson(json);
     } else {
@@ -979,7 +979,7 @@ class AdverseEventSuspectEntity extends BackboneElement {
   factory AdverseEventSuspectEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntity.fromJson(json);
     } else {
@@ -1291,7 +1291,7 @@ class AdverseEventCausality extends BackboneElement {
   factory AdverseEventCausality.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausality.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ActivityDefinitionDynamicValue,
         ActivityDefinitionParticipant,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -84,18 +86,26 @@ class ActivityDefinitionBuilder extends CanonicalResourceBuilder {
     this.observationResultRequirement,
     this.transform,
     this.dynamicValue,
-  })  : subjectX = subjectX ??
-            subjectCodeableConcept ??
-            subjectReference ??
-            subjectCanonical,
-        timingX = timingX ??
-            timingTiming ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingRange ??
-            timingDuration,
-        productX = productX ?? productReference ?? productCodeableConcept,
+  })  : subjectX = singleChoice<SubjectXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.subject[x]', [
+          subjectX,
+          subjectCodeableConcept,
+          subjectReference,
+          subjectCanonical
+        ]),
+        timingX = singleChoice<TimingXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.timing[x]', [
+          timingX,
+          timingTiming,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingRange,
+          timingDuration
+        ]),
+        productX = singleChoice<ProductXActivityDefinitionBuilder>(
+            'ActivityDefinitionBuilder.product[x]',
+            [productX, productReference, productCodeableConcept]),
         super(
           objectPath: 'ActivityDefinition',
           resourceType: R4ResourceType.ActivityDefinition,
@@ -562,7 +572,7 @@ class ActivityDefinitionBuilder extends CanonicalResourceBuilder {
   factory ActivityDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionBuilder.fromJson(json);
     } else {
@@ -2952,10 +2962,13 @@ class ActivityDefinitionBuilder extends CanonicalResourceBuilder {
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
-          subjectCanonical ??
+      subjectX: singleChoice<SubjectXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.subject[x]', [
+            subjectX,
+            subjectCodeableConcept,
+            subjectReference,
+            subjectCanonical
+          ]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,
@@ -2982,19 +2995,22 @@ class ActivityDefinitionBuilder extends CanonicalResourceBuilder {
       intent: intent ?? this.intent,
       priority: priority ?? this.priority,
       doNotPerform: doNotPerform ?? this.doNotPerform,
-      timingX: timingX ??
-          timingTiming ??
-          timingDateTime ??
-          timingAge ??
-          timingPeriod ??
-          timingRange ??
-          timingDuration ??
+      timingX: singleChoice<TimingXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.timing[x]', [
+            timingX,
+            timingTiming,
+            timingDateTime,
+            timingAge,
+            timingPeriod,
+            timingRange,
+            timingDuration
+          ]) ??
           this.timingX,
       location: location ?? this.location,
       participant: participant ?? this.participant,
-      productX: productX ??
-          productReference ??
-          productCodeableConcept ??
+      productX: singleChoice<ProductXActivityDefinitionBuilder>(
+              'ActivityDefinitionBuilder.product[x]',
+              [productX, productReference, productCodeableConcept]) ??
           this.productX,
       quantity: quantity ?? this.quantity,
       dosage: dosage ?? this.dosage,
@@ -3461,7 +3477,7 @@ class ActivityDefinitionParticipantBuilder extends BackboneElementBuilder {
   factory ActivityDefinitionParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionParticipantBuilder.fromJson(json);
     } else {
@@ -3928,7 +3944,7 @@ class ActivityDefinitionDynamicValueBuilder extends BackboneElementBuilder {
   factory ActivityDefinitionDynamicValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActivityDefinitionDynamicValueBuilder.fromJson(json);
     } else {

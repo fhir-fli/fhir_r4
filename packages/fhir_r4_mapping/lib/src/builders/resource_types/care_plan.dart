@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CarePlanActivity,
         CarePlanDetail,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -350,7 +352,7 @@ class CarePlanBuilder extends DomainResourceBuilder {
   factory CarePlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanBuilder.fromJson(json);
     } else {
@@ -1969,7 +1971,7 @@ class CarePlanActivityBuilder extends BackboneElementBuilder {
   factory CarePlanActivityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanActivityBuilder.fromJson(json);
     } else {
@@ -2481,9 +2483,12 @@ class CarePlanDetailBuilder extends BackboneElementBuilder {
     this.quantity,
     this.description,
     super.disallowExtensions,
-  })  : scheduledX =
-            scheduledX ?? scheduledTiming ?? scheduledPeriod ?? scheduledString,
-        productX = productX ?? productCodeableConcept ?? productReference,
+  })  : scheduledX = singleChoice<ScheduledXCarePlanDetailBuilder>(
+            'CarePlanDetailBuilder.scheduled[x]',
+            [scheduledX, scheduledTiming, scheduledPeriod, scheduledString]),
+        productX = singleChoice<ProductXCarePlanDetailBuilder>(
+            'CarePlanDetailBuilder.product[x]',
+            [productX, productCodeableConcept, productReference]),
         super(
           objectPath: 'CarePlan.activity.detail',
         );
@@ -2683,7 +2688,7 @@ class CarePlanDetailBuilder extends BackboneElementBuilder {
   factory CarePlanDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanDetailBuilder.fromJson(json);
     } else {
@@ -3725,16 +3730,19 @@ class CarePlanDetailBuilder extends BackboneElementBuilder {
       status: status ?? this.status,
       statusReason: statusReason ?? this.statusReason,
       doNotPerform: doNotPerform ?? this.doNotPerform,
-      scheduledX: scheduledX ??
-          scheduledTiming ??
-          scheduledPeriod ??
-          scheduledString ??
+      scheduledX: singleChoice<ScheduledXCarePlanDetailBuilder>(
+              'CarePlanDetailBuilder.scheduled[x]', [
+            scheduledX,
+            scheduledTiming,
+            scheduledPeriod,
+            scheduledString
+          ]) ??
           this.scheduledX,
       location: location ?? this.location,
       performer: performer ?? this.performer,
-      productX: productX ??
-          productCodeableConcept ??
-          productReference ??
+      productX: singleChoice<ProductXCarePlanDetailBuilder>(
+              'CarePlanDetailBuilder.product[x]',
+              [productX, productCodeableConcept, productReference]) ??
           this.productX,
       dailyAmount: dailyAmount ?? this.dailyAmount,
       quantity: quantity ?? this.quantity,

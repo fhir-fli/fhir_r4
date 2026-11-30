@@ -11,6 +11,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ExampleScenarioStep,
         ExampleScenarioVersion,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -288,7 +290,7 @@ class ExampleScenarioBuilder extends CanonicalResourceBuilder {
   factory ExampleScenarioBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioBuilder.fromJson(json);
     } else {
@@ -1603,7 +1605,7 @@ class ExampleScenarioActorBuilder extends BackboneElementBuilder {
   factory ExampleScenarioActorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioActorBuilder.fromJson(json);
     } else {
@@ -2202,7 +2204,7 @@ class ExampleScenarioInstanceBuilder extends BackboneElementBuilder {
   factory ExampleScenarioInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioInstanceBuilder.fromJson(json);
     } else {
@@ -2845,7 +2847,7 @@ class ExampleScenarioVersionBuilder extends BackboneElementBuilder {
   factory ExampleScenarioVersionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioVersionBuilder.fromJson(json);
     } else {
@@ -3315,7 +3317,7 @@ class ExampleScenarioContainedInstanceBuilder extends BackboneElementBuilder {
   factory ExampleScenarioContainedInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioContainedInstanceBuilder.fromJson(json);
     } else {
@@ -3810,7 +3812,7 @@ class ExampleScenarioProcessBuilder extends BackboneElementBuilder {
   factory ExampleScenarioProcessBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioProcessBuilder.fromJson(json);
     } else {
@@ -4429,7 +4431,7 @@ class ExampleScenarioStepBuilder extends BackboneElementBuilder {
   factory ExampleScenarioStepBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioStepBuilder.fromJson(json);
     } else {
@@ -5025,7 +5027,7 @@ class ExampleScenarioOperationBuilder extends BackboneElementBuilder {
   factory ExampleScenarioOperationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioOperationBuilder.fromJson(json);
     } else {
@@ -5843,7 +5845,7 @@ class ExampleScenarioAlternativeBuilder extends BackboneElementBuilder {
   factory ExampleScenarioAlternativeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioAlternativeBuilder.fromJson(json);
     } else {

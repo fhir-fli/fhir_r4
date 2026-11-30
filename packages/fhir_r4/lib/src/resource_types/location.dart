@@ -221,7 +221,7 @@ class Location extends DomainResource {
   factory Location.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Location.fromJson(json);
     } else {
@@ -904,7 +904,7 @@ class LocationPosition extends BackboneElement {
   factory LocationPosition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LocationPosition.fromJson(json);
     } else {
@@ -1234,7 +1234,7 @@ class LocationHoursOfOperation extends BackboneElement {
   factory LocationHoursOfOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LocationHoursOfOperation.fromJson(json);
     } else {

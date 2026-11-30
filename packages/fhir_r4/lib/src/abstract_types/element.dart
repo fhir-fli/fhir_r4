@@ -47,7 +47,7 @@ class Element extends FhirBase {
   /// Convenience method to avoid the json encoding/decoding normally required
   /// to get data from a [String].
   factory Element.fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Element.fromJson(json);
     } else {
@@ -124,7 +124,7 @@ class Element extends FhirBase {
   @override
   List<FhirBase> getChildrenByName(String name, [bool checkValid = false]) {
     if (name == 'id') {
-      return [id!];
+      return [if (id != null) id!];
     } else if (name == 'extension') {
       return extension_ ?? <FhirExtension>[];
     }

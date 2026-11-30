@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DocumentManifest,
         DocumentManifestRelated,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -240,7 +242,7 @@ class DocumentManifestBuilder extends DomainResourceBuilder {
   factory DocumentManifestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentManifestBuilder.fromJson(json);
     } else {
@@ -1298,7 +1300,7 @@ class DocumentManifestRelatedBuilder extends BackboneElementBuilder {
   factory DocumentManifestRelatedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentManifestRelatedBuilder.fromJson(json);
     } else {

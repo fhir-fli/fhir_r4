@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ImmunizationProtocolApplied,
         ImmunizationReaction,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -59,7 +61,9 @@ class ImmunizationBuilder extends DomainResourceBuilder {
     this.fundingSource,
     this.reaction,
     this.protocolApplied,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrenceString,
+  })  : occurrenceX = singleChoice<OccurrenceXImmunizationBuilder>(
+            'ImmunizationBuilder.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrenceString]),
         super(
           objectPath: 'Immunization',
           resourceType: R4ResourceType.Immunization,
@@ -383,7 +387,7 @@ class ImmunizationBuilder extends DomainResourceBuilder {
   factory ImmunizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationBuilder.fromJson(json);
     } else {
@@ -1737,9 +1741,9 @@ class ImmunizationBuilder extends DomainResourceBuilder {
       vaccineCode: vaccineCode ?? this.vaccineCode,
       patient: patient ?? this.patient,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrenceString ??
+      occurrenceX: singleChoice<OccurrenceXImmunizationBuilder>(
+              'ImmunizationBuilder.occurrence[x]',
+              [occurrenceX, occurrenceDateTime, occurrenceString]) ??
           this.occurrenceX,
       recorded: recorded ?? this.recorded,
       primarySource: primarySource ?? this.primarySource,
@@ -2108,7 +2112,7 @@ class ImmunizationPerformerBuilder extends BackboneElementBuilder {
   factory ImmunizationPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationPerformerBuilder.fromJson(json);
     } else {
@@ -2567,7 +2571,7 @@ class ImmunizationEducationBuilder extends BackboneElementBuilder {
   factory ImmunizationEducationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationEducationBuilder.fromJson(json);
     } else {
@@ -3132,7 +3136,7 @@ class ImmunizationReactionBuilder extends BackboneElementBuilder {
   factory ImmunizationReactionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationReactionBuilder.fromJson(json);
     } else {
@@ -3554,9 +3558,14 @@ class ImmunizationProtocolAppliedBuilder extends BackboneElementBuilder {
     FhirPositiveIntBuilder? seriesDosesPositiveInt,
     FhirStringBuilder? seriesDosesString,
     super.disallowExtensions,
-  })  : doseNumberX = doseNumberX ?? doseNumberPositiveInt ?? doseNumberString,
+  })  : doseNumberX =
+            singleChoice<DoseNumberXImmunizationProtocolAppliedBuilder>(
+                'ImmunizationProtocolAppliedBuilder.doseNumber[x]',
+                [doseNumberX, doseNumberPositiveInt, doseNumberString]),
         seriesDosesX =
-            seriesDosesX ?? seriesDosesPositiveInt ?? seriesDosesString,
+            singleChoice<SeriesDosesXImmunizationProtocolAppliedBuilder>(
+                'ImmunizationProtocolAppliedBuilder.seriesDoses[x]',
+                [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]),
         super(
           objectPath: 'Immunization.protocolApplied',
         );
@@ -3673,7 +3682,7 @@ class ImmunizationProtocolAppliedBuilder extends BackboneElementBuilder {
   factory ImmunizationProtocolAppliedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProtocolAppliedBuilder.fromJson(json);
     } else {
@@ -4197,14 +4206,15 @@ class ImmunizationProtocolAppliedBuilder extends BackboneElementBuilder {
       series: series ?? this.series,
       authority: authority ?? this.authority,
       targetDisease: targetDisease ?? this.targetDisease,
-      doseNumberX: doseNumberX ??
-          doseNumberPositiveInt ??
-          doseNumberString ??
+      doseNumberX: singleChoice<DoseNumberXImmunizationProtocolAppliedBuilder>(
+              'ImmunizationProtocolAppliedBuilder.doseNumber[x]',
+              [doseNumberX, doseNumberPositiveInt, doseNumberString]) ??
           this.doseNumberX,
-      seriesDosesX: seriesDosesX ??
-          seriesDosesPositiveInt ??
-          seriesDosesString ??
-          this.seriesDosesX,
+      seriesDosesX:
+          singleChoice<SeriesDosesXImmunizationProtocolAppliedBuilder>(
+                  'ImmunizationProtocolAppliedBuilder.seriesDoses[x]',
+                  [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]) ??
+              this.seriesDosesX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

@@ -214,7 +214,7 @@ class Invoice extends DomainResource {
   factory Invoice.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Invoice.fromJson(json);
     } else {
@@ -865,7 +865,7 @@ class InvoiceParticipant extends BackboneElement {
   factory InvoiceParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceParticipant.fromJson(json);
     } else {
@@ -1178,7 +1178,7 @@ class InvoiceLineItem extends BackboneElement {
   factory InvoiceLineItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoiceLineItem.fromJson(json);
     } else {
@@ -1539,7 +1539,7 @@ class InvoicePriceComponent extends BackboneElement {
   factory InvoicePriceComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InvoicePriceComponent.fromJson(json);
     } else {

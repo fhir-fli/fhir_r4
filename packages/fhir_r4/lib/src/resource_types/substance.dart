@@ -157,7 +157,7 @@ class Substance extends DomainResource {
   factory Substance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Substance.fromJson(json);
     } else {
@@ -636,7 +636,7 @@ class SubstanceInstance extends BackboneElement {
   factory SubstanceInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceInstance.fromJson(json);
     } else {
@@ -959,7 +959,7 @@ class SubstanceIngredient extends BackboneElement {
   factory SubstanceIngredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceIngredient.fromJson(json);
     } else {

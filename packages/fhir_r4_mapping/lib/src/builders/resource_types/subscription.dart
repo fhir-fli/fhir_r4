@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         R4ResourceType,
         Subscription,
         SubscriptionChannel,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -195,7 +197,7 @@ class SubscriptionBuilder extends DomainResourceBuilder {
   factory SubscriptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionBuilder.fromJson(json);
     } else {
@@ -1075,7 +1077,7 @@ class SubscriptionChannelBuilder extends BackboneElementBuilder {
   factory SubscriptionChannelBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubscriptionChannelBuilder.fromJson(json);
     } else {

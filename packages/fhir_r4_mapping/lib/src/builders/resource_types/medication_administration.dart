@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MedicationAdministrationDosage,
         MedicationAdministrationPerformer,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -52,9 +54,12 @@ class MedicationAdministrationBuilder extends DomainResourceBuilder {
     this.note,
     this.dosage,
     this.eventHistory,
-  })  : medicationX =
-            medicationX ?? medicationCodeableConcept ?? medicationReference,
-        effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : medicationX = singleChoice<MedicationXMedicationAdministrationBuilder>(
+            'MedicationAdministrationBuilder.medication[x]',
+            [medicationX, medicationCodeableConcept, medicationReference]),
+        effectiveX = singleChoice<EffectiveXMedicationAdministrationBuilder>(
+            'MedicationAdministrationBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           objectPath: 'MedicationAdministration',
           resourceType: R4ResourceType.MedicationAdministration,
@@ -330,7 +335,7 @@ class MedicationAdministrationBuilder extends DomainResourceBuilder {
   factory MedicationAdministrationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministrationBuilder.fromJson(json);
     } else {
@@ -1510,16 +1515,18 @@ class MedicationAdministrationBuilder extends DomainResourceBuilder {
       status: status ?? this.status,
       statusReason: statusReason ?? this.statusReason,
       category: category ?? this.category,
-      medicationX: medicationX ??
-          medicationCodeableConcept ??
-          medicationReference ??
+      medicationX: singleChoice<MedicationXMedicationAdministrationBuilder>(
+              'MedicationAdministrationBuilder.medication[x]',
+              [medicationX, medicationCodeableConcept, medicationReference]) ??
           this.medicationX,
       subject: subject ?? this.subject,
       context: context ?? this.context,
       supportingInformation:
           supportingInformation ?? this.supportingInformation,
-      effectiveX:
-          effectiveX ?? effectiveDateTime ?? effectivePeriod ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXMedicationAdministrationBuilder>(
+              'MedicationAdministrationBuilder.effective[x]',
+              [effectiveX, effectiveDateTime, effectivePeriod]) ??
+          this.effectiveX,
       performer: performer ?? this.performer,
       reasonCode: reasonCode ?? this.reasonCode,
       reasonReference: reasonReference ?? this.reasonReference,
@@ -1822,7 +1829,7 @@ class MedicationAdministrationPerformerBuilder extends BackboneElementBuilder {
   factory MedicationAdministrationPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministrationPerformerBuilder.fromJson(json);
     } else {
@@ -2189,7 +2196,9 @@ class MedicationAdministrationDosageBuilder extends BackboneElementBuilder {
     RatioBuilder? rateRatio,
     QuantityBuilder? rateQuantity,
     super.disallowExtensions,
-  })  : rateX = rateX ?? rateRatio ?? rateQuantity,
+  })  : rateX = singleChoice<RateXMedicationAdministrationDosageBuilder>(
+            'MedicationAdministrationDosageBuilder.rate[x]',
+            [rateX, rateRatio, rateQuantity]),
         super(
           objectPath: 'MedicationAdministration.dosage',
         );
@@ -2303,7 +2312,7 @@ class MedicationAdministrationDosageBuilder extends BackboneElementBuilder {
   factory MedicationAdministrationDosageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationAdministrationDosageBuilder.fromJson(json);
     } else {
@@ -2789,7 +2798,10 @@ class MedicationAdministrationDosageBuilder extends BackboneElementBuilder {
       route: route ?? this.route,
       method: method ?? this.method,
       dose: dose ?? this.dose,
-      rateX: rateX ?? rateRatio ?? rateQuantity ?? this.rateX,
+      rateX: singleChoice<RateXMedicationAdministrationDosageBuilder>(
+              'MedicationAdministrationDosageBuilder.rate[x]',
+              [rateX, rateRatio, rateQuantity]) ??
+          this.rateX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

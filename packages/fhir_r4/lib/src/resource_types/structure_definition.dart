@@ -285,7 +285,7 @@ class StructureDefinition extends CanonicalResource {
   factory StructureDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinition.fromJson(json);
     } else {
@@ -1129,7 +1129,7 @@ class StructureDefinitionMapping extends BackboneElement {
   factory StructureDefinitionMapping.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionMapping.fromJson(json);
     } else {
@@ -1470,7 +1470,7 @@ class StructureDefinitionContext extends BackboneElement {
   factory StructureDefinitionContext.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionContext.fromJson(json);
     } else {
@@ -1765,7 +1765,7 @@ class StructureDefinitionSnapshot extends BackboneElement {
   factory StructureDefinitionSnapshot.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionSnapshot.fromJson(json);
     } else {
@@ -2042,7 +2042,7 @@ class StructureDefinitionDifferential extends BackboneElement {
   factory StructureDefinitionDifferential.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureDefinitionDifferential.fromJson(json);
     } else {

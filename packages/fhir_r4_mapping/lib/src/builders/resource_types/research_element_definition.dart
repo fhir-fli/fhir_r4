@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         R4ResourceType,
         ResearchElementDefinition,
         ResearchElementDefinitionCharacteristic,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -60,7 +62,9 @@ class ResearchElementDefinitionBuilder extends DomainResourceBuilder {
     this.type,
     this.variableType,
     this.characteristic,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXResearchElementDefinitionBuilder>(
+            'ResearchElementDefinitionBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'ResearchElementDefinition',
           resourceType: R4ResourceType.ResearchElementDefinition,
@@ -419,7 +423,7 @@ class ResearchElementDefinitionBuilder extends DomainResourceBuilder {
   factory ResearchElementDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchElementDefinitionBuilder.fromJson(json);
     } else {
@@ -2193,9 +2197,9 @@ class ResearchElementDefinitionBuilder extends DomainResourceBuilder {
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXResearchElementDefinitionBuilder>(
+              'ResearchElementDefinitionBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,
@@ -2535,21 +2539,35 @@ class ResearchElementDefinitionCharacteristicBuilder
     this.participantEffectiveTimeFromStart,
     this.participantEffectiveGroupMeasure,
     super.disallowExtensions,
-  })  : definitionX = definitionX ??
-            definitionCodeableConcept ??
-            definitionCanonical ??
-            definitionExpression ??
-            definitionDataRequirement,
-        studyEffectiveX = studyEffectiveX ??
-            studyEffectiveDateTime ??
-            studyEffectivePeriod ??
-            studyEffectiveDuration ??
-            studyEffectiveTiming,
-        participantEffectiveX = participantEffectiveX ??
-            participantEffectiveDateTime ??
-            participantEffectivePeriod ??
-            participantEffectiveDuration ??
-            participantEffectiveTiming,
+  })  : definitionX = singleChoice<
+                DefinitionXResearchElementDefinitionCharacteristicBuilder>(
+            'ResearchElementDefinitionCharacteristicBuilder.definition[x]', [
+          definitionX,
+          definitionCodeableConcept,
+          definitionCanonical,
+          definitionExpression,
+          definitionDataRequirement
+        ]),
+        studyEffectiveX = singleChoice<
+                StudyEffectiveXResearchElementDefinitionCharacteristicBuilder>(
+            'ResearchElementDefinitionCharacteristicBuilder.studyEffective[x]',
+            [
+              studyEffectiveX,
+              studyEffectiveDateTime,
+              studyEffectivePeriod,
+              studyEffectiveDuration,
+              studyEffectiveTiming
+            ]),
+        participantEffectiveX = singleChoice<
+                ParticipantEffectiveXResearchElementDefinitionCharacteristicBuilder>(
+            'ResearchElementDefinitionCharacteristicBuilder.participantEffective[x]',
+            [
+              participantEffectiveX,
+              participantEffectiveDateTime,
+              participantEffectivePeriod,
+              participantEffectiveDuration,
+              participantEffectiveTiming
+            ]),
         super(
           objectPath: 'ResearchElementDefinition.characteristic',
         );
@@ -2721,7 +2739,7 @@ class ResearchElementDefinitionCharacteristicBuilder
   factory ResearchElementDefinitionCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchElementDefinitionCharacteristicBuilder.fromJson(json);
     } else {
@@ -3755,22 +3773,31 @@ class ResearchElementDefinitionCharacteristicBuilder
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      definitionX: definitionX ??
-          definitionCodeableConcept ??
-          definitionCanonical ??
-          definitionExpression ??
-          definitionDataRequirement ??
+      definitionX: singleChoice<
+                  DefinitionXResearchElementDefinitionCharacteristicBuilder>(
+              'ResearchElementDefinitionCharacteristicBuilder.definition[x]', [
+            definitionX,
+            definitionCodeableConcept,
+            definitionCanonical,
+            definitionExpression,
+            definitionDataRequirement
+          ]) ??
           this.definitionX,
       usageContext: usageContext ?? this.usageContext,
       exclude: exclude ?? this.exclude,
       unitOfMeasure: unitOfMeasure ?? this.unitOfMeasure,
       studyEffectiveDescription:
           studyEffectiveDescription ?? this.studyEffectiveDescription,
-      studyEffectiveX: studyEffectiveX ??
-          studyEffectiveDateTime ??
-          studyEffectivePeriod ??
-          studyEffectiveDuration ??
-          studyEffectiveTiming ??
+      studyEffectiveX: singleChoice<
+                  StudyEffectiveXResearchElementDefinitionCharacteristicBuilder>(
+              'ResearchElementDefinitionCharacteristicBuilder.studyEffective[x]',
+              [
+                studyEffectiveX,
+                studyEffectiveDateTime,
+                studyEffectivePeriod,
+                studyEffectiveDuration,
+                studyEffectiveTiming
+              ]) ??
           this.studyEffectiveX,
       studyEffectiveTimeFromStart:
           studyEffectiveTimeFromStart ?? this.studyEffectiveTimeFromStart,
@@ -3778,11 +3805,16 @@ class ResearchElementDefinitionCharacteristicBuilder
           studyEffectiveGroupMeasure ?? this.studyEffectiveGroupMeasure,
       participantEffectiveDescription: participantEffectiveDescription ??
           this.participantEffectiveDescription,
-      participantEffectiveX: participantEffectiveX ??
-          participantEffectiveDateTime ??
-          participantEffectivePeriod ??
-          participantEffectiveDuration ??
-          participantEffectiveTiming ??
+      participantEffectiveX: singleChoice<
+                  ParticipantEffectiveXResearchElementDefinitionCharacteristicBuilder>(
+              'ResearchElementDefinitionCharacteristicBuilder.participantEffective[x]',
+              [
+                participantEffectiveX,
+                participantEffectiveDateTime,
+                participantEffectivePeriod,
+                participantEffectiveDuration,
+                participantEffectiveTiming
+              ]) ??
           this.participantEffectiveX,
       participantEffectiveTimeFromStart: participantEffectiveTimeFromStart ??
           this.participantEffectiveTimeFromStart,

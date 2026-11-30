@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         AdverseEventCausality,
         AdverseEventSuspectEntity,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -307,7 +309,7 @@ class AdverseEventBuilder extends DomainResourceBuilder {
   factory AdverseEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventBuilder.fromJson(json);
     } else {
@@ -1657,7 +1659,7 @@ class AdverseEventSuspectEntityBuilder extends BackboneElementBuilder {
   factory AdverseEventSuspectEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntityBuilder.fromJson(json);
     } else {
@@ -2125,7 +2127,7 @@ class AdverseEventCausalityBuilder extends BackboneElementBuilder {
   factory AdverseEventCausalityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausalityBuilder.fromJson(json);
     } else {

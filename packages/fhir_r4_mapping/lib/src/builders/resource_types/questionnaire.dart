@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         QuestionnaireInitial,
         QuestionnaireItem,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -318,7 +320,7 @@ class QuestionnaireBuilder extends CanonicalResourceBuilder {
   factory QuestionnaireBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireBuilder.fromJson(json);
     } else {
@@ -1986,7 +1988,7 @@ class QuestionnaireItemBuilder extends BackboneElementBuilder {
   factory QuestionnaireItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireItemBuilder.fromJson(json);
     } else {
@@ -3035,17 +3037,20 @@ class QuestionnaireEnableWhenBuilder extends BackboneElementBuilder {
     QuantityBuilder? answerQuantity,
     ReferenceBuilder? answerReference,
     super.disallowExtensions,
-  })  : answerX = answerX ??
-            answerBoolean ??
-            answerDecimal ??
-            answerInteger ??
-            answerDate ??
-            answerDateTime ??
-            answerTime ??
-            answerString ??
-            answerCoding ??
-            answerQuantity ??
-            answerReference,
+  })  : answerX = singleChoice<AnswerXQuestionnaireEnableWhenBuilder>(
+            'QuestionnaireEnableWhenBuilder.answer[x]', [
+          answerX,
+          answerBoolean,
+          answerDecimal,
+          answerInteger,
+          answerDate,
+          answerDateTime,
+          answerTime,
+          answerString,
+          answerCoding,
+          answerQuantity,
+          answerReference
+        ]),
         super(
           objectPath: 'Questionnaire.item.enableWhen',
         );
@@ -3153,7 +3158,7 @@ class QuestionnaireEnableWhenBuilder extends BackboneElementBuilder {
   factory QuestionnaireEnableWhenBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireEnableWhenBuilder.fromJson(json);
     } else {
@@ -3792,17 +3797,20 @@ class QuestionnaireEnableWhenBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       question: question ?? this.question,
       operator_: operator_ ?? this.operator_,
-      answerX: answerX ??
-          answerBoolean ??
-          answerDecimal ??
-          answerInteger ??
-          answerDate ??
-          answerDateTime ??
-          answerTime ??
-          answerString ??
-          answerCoding ??
-          answerQuantity ??
-          answerReference ??
+      answerX: singleChoice<AnswerXQuestionnaireEnableWhenBuilder>(
+              'QuestionnaireEnableWhenBuilder.answer[x]', [
+            answerX,
+            answerBoolean,
+            answerDecimal,
+            answerInteger,
+            answerDate,
+            answerDateTime,
+            answerTime,
+            answerString,
+            answerCoding,
+            answerQuantity,
+            answerReference
+          ]) ??
           this.answerX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3889,13 +3897,16 @@ class QuestionnaireAnswerOptionBuilder extends BackboneElementBuilder {
     ReferenceBuilder? valueReference,
     this.initialSelected,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueInteger ??
-            valueDate ??
-            valueTime ??
-            valueString ??
-            valueCoding ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXQuestionnaireAnswerOptionBuilder>(
+            'QuestionnaireAnswerOptionBuilder.value[x]', [
+          valueX,
+          valueInteger,
+          valueDate,
+          valueTime,
+          valueString,
+          valueCoding,
+          valueReference
+        ]),
         super(
           objectPath: 'Questionnaire.item.answerOption',
         );
@@ -3991,7 +4002,7 @@ class QuestionnaireAnswerOptionBuilder extends BackboneElementBuilder {
   factory QuestionnaireAnswerOptionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireAnswerOptionBuilder.fromJson(json);
     } else {
@@ -4470,13 +4481,16 @@ class QuestionnaireAnswerOptionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueInteger ??
-          valueDate ??
-          valueTime ??
-          valueString ??
-          valueCoding ??
-          valueReference ??
+      valueX: singleChoice<ValueXQuestionnaireAnswerOptionBuilder>(
+              'QuestionnaireAnswerOptionBuilder.value[x]', [
+            valueX,
+            valueInteger,
+            valueDate,
+            valueTime,
+            valueString,
+            valueCoding,
+            valueReference
+          ]) ??
           this.valueX,
       initialSelected: initialSelected ?? this.initialSelected,
     )..objectPath = newObjectPath;
@@ -4564,19 +4578,22 @@ class QuestionnaireInitialBuilder extends BackboneElementBuilder {
     QuantityBuilder? valueQuantity,
     ReferenceBuilder? valueReference,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBoolean ??
-            valueDecimal ??
-            valueInteger ??
-            valueDate ??
-            valueDateTime ??
-            valueTime ??
-            valueString ??
-            valueUri ??
-            valueAttachment ??
-            valueCoding ??
-            valueQuantity ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXQuestionnaireInitialBuilder>(
+            'QuestionnaireInitialBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueDecimal,
+          valueInteger,
+          valueDate,
+          valueDateTime,
+          valueTime,
+          valueString,
+          valueUri,
+          valueAttachment,
+          valueCoding,
+          valueQuantity,
+          valueReference
+        ]),
         super(
           objectPath: 'Questionnaire.item.initial',
         );
@@ -4670,7 +4687,7 @@ class QuestionnaireInitialBuilder extends BackboneElementBuilder {
   factory QuestionnaireInitialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireInitialBuilder.fromJson(json);
     } else {
@@ -5283,19 +5300,22 @@ class QuestionnaireInitialBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueBoolean ??
-          valueDecimal ??
-          valueInteger ??
-          valueDate ??
-          valueDateTime ??
-          valueTime ??
-          valueString ??
-          valueUri ??
-          valueAttachment ??
-          valueCoding ??
-          valueQuantity ??
-          valueReference ??
+      valueX: singleChoice<ValueXQuestionnaireInitialBuilder>(
+              'QuestionnaireInitialBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueDecimal,
+            valueInteger,
+            valueDate,
+            valueDateTime,
+            valueTime,
+            valueString,
+            valueUri,
+            valueAttachment,
+            valueCoding,
+            valueQuantity,
+            valueReference
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

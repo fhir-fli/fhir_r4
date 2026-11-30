@@ -263,7 +263,7 @@ class Appointment extends DomainResource {
   factory Appointment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Appointment.fromJson(json);
     } else {
@@ -1075,7 +1075,7 @@ class AppointmentParticipant extends BackboneElement {
   factory AppointmentParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentParticipant.fromJson(json);
     } else {

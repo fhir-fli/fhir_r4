@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         R4ResourceType,
         RelatedPerson,
         RelatedPersonCommunication,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -248,7 +250,7 @@ class RelatedPersonBuilder extends DomainResourceBuilder {
   factory RelatedPersonBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RelatedPersonBuilder.fromJson(json);
     } else {
@@ -1304,7 +1306,7 @@ class RelatedPersonCommunicationBuilder extends BackboneElementBuilder {
   factory RelatedPersonCommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RelatedPersonCommunicationBuilder.fromJson(json);
     } else {

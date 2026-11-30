@@ -18,7 +18,7 @@ import 'package:fhir_r4_validation/fhir_r4_validation.dart';
 
 Future<void> main() async {
   // A Patient that omits the (profile-)required gender element.
-  const patient = Patient();
+  final patient = Patient();
 
   // Minimal profile: Patient.gender is required. In real use you would pass
   // the official Patient StructureDefinition, or preload the full spec

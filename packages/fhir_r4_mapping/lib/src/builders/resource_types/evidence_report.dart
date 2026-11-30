@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         EvidenceReportSection,
         EvidenceReportSubject,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -50,7 +52,9 @@ class EvidenceReportBuilder extends DomainResourceBuilder {
     this.endorser,
     this.relatesTo,
     this.section,
-  })  : citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
+  })  : citeAsX = singleChoice<CiteAsXEvidenceReportBuilder>(
+            'EvidenceReportBuilder.citeAs[x]',
+            [citeAsX, citeAsReference, citeAsMarkdown]),
         super(
           objectPath: 'EvidenceReport',
           resourceType: R4ResourceType.EvidenceReport,
@@ -320,7 +324,7 @@ class EvidenceReportBuilder extends DomainResourceBuilder {
   factory EvidenceReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportBuilder.fromJson(json);
     } else {
@@ -1399,7 +1403,10 @@ class EvidenceReportBuilder extends DomainResourceBuilder {
       useContext: useContext ?? this.useContext,
       identifier: identifier ?? this.identifier,
       relatedIdentifier: relatedIdentifier ?? this.relatedIdentifier,
-      citeAsX: citeAsX ?? citeAsReference ?? citeAsMarkdown ?? this.citeAsX,
+      citeAsX: singleChoice<CiteAsXEvidenceReportBuilder>(
+              'EvidenceReportBuilder.citeAs[x]',
+              [citeAsX, citeAsReference, citeAsMarkdown]) ??
+          this.citeAsX,
       type: type ?? this.type,
       note: note ?? this.note,
       relatedArtifact: relatedArtifact ?? this.relatedArtifact,
@@ -1706,7 +1713,7 @@ class EvidenceReportSubjectBuilder extends BackboneElementBuilder {
   factory EvidenceReportSubjectBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportSubjectBuilder.fromJson(json);
     } else {
@@ -2086,12 +2093,15 @@ class EvidenceReportCharacteristicBuilder extends BackboneElementBuilder {
     this.exclude,
     this.period,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueReference ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange,
+  })  : valueX = singleChoice<ValueXEvidenceReportCharacteristicBuilder>(
+            'EvidenceReportCharacteristicBuilder.value[x]', [
+          valueX,
+          valueReference,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange
+        ]),
         super(
           objectPath: 'EvidenceReport.subject.characteristic',
         );
@@ -2199,7 +2209,7 @@ class EvidenceReportCharacteristicBuilder extends BackboneElementBuilder {
   factory EvidenceReportCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportCharacteristicBuilder.fromJson(json);
     } else {
@@ -2702,12 +2712,15 @@ class EvidenceReportCharacteristicBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueReference ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
+      valueX: singleChoice<ValueXEvidenceReportCharacteristicBuilder>(
+              'EvidenceReportCharacteristicBuilder.value[x]', [
+            valueX,
+            valueReference,
+            valueCodeableConcept,
+            valueBoolean,
+            valueQuantity,
+            valueRange
+          ]) ??
           this.valueX,
       exclude: exclude ?? this.exclude,
       period: period ?? this.period,
@@ -2799,7 +2812,9 @@ class EvidenceReportRelatesToBuilder extends BackboneElementBuilder {
     IdentifierBuilder? targetIdentifier,
     ReferenceBuilder? targetReference,
     super.disallowExtensions,
-  })  : targetX = targetX ?? targetIdentifier ?? targetReference,
+  })  : targetX = singleChoice<TargetXEvidenceReportRelatesToBuilder>(
+            'EvidenceReportRelatesToBuilder.target[x]',
+            [targetX, targetIdentifier, targetReference]),
         super(
           objectPath: 'EvidenceReport.relatesTo',
         );
@@ -2892,7 +2907,7 @@ class EvidenceReportRelatesToBuilder extends BackboneElementBuilder {
   factory EvidenceReportRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportRelatesToBuilder.fromJson(json);
     } else {
@@ -3258,7 +3273,10 @@ class EvidenceReportRelatesToBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      targetX: targetX ?? targetIdentifier ?? targetReference ?? this.targetX,
+      targetX: singleChoice<TargetXEvidenceReportRelatesToBuilder>(
+              'EvidenceReportRelatesToBuilder.target[x]',
+              [targetX, targetIdentifier, targetReference]) ??
+          this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -3508,7 +3526,7 @@ class EvidenceReportSectionBuilder extends BackboneElementBuilder {
   factory EvidenceReportSectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportSectionBuilder.fromJson(json);
     } else {

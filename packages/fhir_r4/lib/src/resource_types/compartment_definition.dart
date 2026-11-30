@@ -198,7 +198,7 @@ class CompartmentDefinition extends CanonicalResource {
   factory CompartmentDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinition.fromJson(json);
     } else {
@@ -769,7 +769,7 @@ class CompartmentDefinitionResource extends BackboneElement {
   factory CompartmentDefinitionResource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompartmentDefinitionResource.fromJson(json);
     } else {

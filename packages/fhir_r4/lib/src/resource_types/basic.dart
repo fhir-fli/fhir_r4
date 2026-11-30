@@ -142,7 +142,7 @@ class Basic extends DomainResource {
   factory Basic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Basic.fromJson(json);
     } else {

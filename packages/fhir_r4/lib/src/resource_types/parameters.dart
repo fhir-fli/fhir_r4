@@ -87,7 +87,7 @@ class Parameters extends Resource {
   factory Parameters.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Parameters.fromJson(json);
     } else {
@@ -308,7 +308,7 @@ class ParametersParameter extends BackboneElement {
   /// Primary constructor for
   /// [ParametersParameter]
 
-  const ParametersParameter({
+  ParametersParameter({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -367,57 +367,60 @@ class ParametersParameter extends BackboneElement {
     this.resource,
     this.part_,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueContributor ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX = singleChoice<ValueXParametersParameter>(
+            'ParametersParameter.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueContributor,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueDosage,
+          valueMeta
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -549,7 +552,7 @@ class ParametersParameter extends BackboneElement {
   factory ParametersParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ParametersParameter.fromJson(json);
     } else {

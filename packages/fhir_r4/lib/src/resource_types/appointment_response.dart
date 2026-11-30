@@ -160,7 +160,7 @@ class AppointmentResponse extends DomainResource {
   factory AppointmentResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentResponse.fromJson(json);
     } else {

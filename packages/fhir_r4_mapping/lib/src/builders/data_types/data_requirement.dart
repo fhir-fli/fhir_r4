@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DataRequirementCodeFilter,
         DataRequirementDateFilter,
         DataRequirementSort,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -43,7 +45,9 @@ class DataRequirementBuilder extends DataTypeBuilder
     this.sort,
     super.disallowExtensions,
     super.objectPath = 'DataRequirementBuilder',
-  }) : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference;
+  }) : subjectX = singleChoice<SubjectXDataRequirementBuilder>(
+            'DataRequirementBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -168,7 +172,7 @@ class DataRequirementBuilder extends DataTypeBuilder
   factory DataRequirementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementBuilder.fromJson(json);
     } else {
@@ -804,9 +808,9 @@ class DataRequirementBuilder extends DataTypeBuilder
       extension_: extension_ ?? this.extension_,
       type: type ?? this.type,
       profile: profile ?? this.profile,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXDataRequirementBuilder>(
+              'DataRequirementBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       mustSupport: mustSupport ?? this.mustSupport,
       codeFilter: codeFilter ?? this.codeFilter,
@@ -1012,7 +1016,7 @@ class DataRequirementCodeFilterBuilder extends ElementBuilder {
   factory DataRequirementCodeFilterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementCodeFilterBuilder.fromJson(json);
     } else {
@@ -1466,7 +1470,9 @@ class DataRequirementDateFilterBuilder extends ElementBuilder {
     FhirDurationBuilder? valueDuration,
     super.disallowExtensions,
     super.objectPath = 'DataRequirementDateFilterBuilder',
-  }) : valueX = valueX ?? valueDateTime ?? valuePeriod ?? valueDuration;
+  }) : valueX = singleChoice<ValueXDataRequirementDateFilterBuilder>(
+            'DataRequirementDateFilterBuilder.value[x]',
+            [valueX, valueDateTime, valuePeriod, valueDuration]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -1551,7 +1557,7 @@ class DataRequirementDateFilterBuilder extends ElementBuilder {
   factory DataRequirementDateFilterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementDateFilterBuilder.fromJson(json);
     } else {
@@ -1966,10 +1972,9 @@ class DataRequirementDateFilterBuilder extends ElementBuilder {
       extension_: extension_ ?? this.extension_,
       path: path ?? this.path,
       searchParam: searchParam ?? this.searchParam,
-      valueX: valueX ??
-          valueDateTime ??
-          valuePeriod ??
-          valueDuration ??
+      valueX: singleChoice<ValueXDataRequirementDateFilterBuilder>(
+              'DataRequirementDateFilterBuilder.value[x]',
+              [valueX, valueDateTime, valuePeriod, valueDuration]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2120,7 +2125,7 @@ class DataRequirementSortBuilder extends ElementBuilder {
   factory DataRequirementSortBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DataRequirementSortBuilder.fromJson(json);
     } else {

@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ChargeItemDefinitionPriceComponent,
         ChargeItemDefinitionPropertyGroup,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -330,7 +332,7 @@ class ChargeItemDefinitionBuilder extends DomainResourceBuilder {
   factory ChargeItemDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionBuilder.fromJson(json);
     } else {
@@ -2014,7 +2016,7 @@ class ChargeItemDefinitionApplicabilityBuilder extends BackboneElementBuilder {
   factory ChargeItemDefinitionApplicabilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionApplicabilityBuilder.fromJson(json);
     } else {
@@ -2544,7 +2546,7 @@ class ChargeItemDefinitionPropertyGroupBuilder extends BackboneElementBuilder {
   factory ChargeItemDefinitionPropertyGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPropertyGroupBuilder.fromJson(json);
     } else {
@@ -3032,7 +3034,7 @@ class ChargeItemDefinitionPriceComponentBuilder extends BackboneElementBuilder {
   factory ChargeItemDefinitionPriceComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPriceComponentBuilder.fromJson(json);
     } else {

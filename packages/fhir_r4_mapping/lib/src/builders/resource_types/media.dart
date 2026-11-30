@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Media, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Media,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -44,7 +50,8 @@ class MediaBuilder extends DomainResourceBuilder {
     this.duration,
     this.content,
     this.note,
-  })  : createdX = createdX ?? createdDateTime ?? createdPeriod,
+  })  : createdX = singleChoice<CreatedXMediaBuilder>('MediaBuilder.created[x]',
+            [createdX, createdDateTime, createdPeriod]),
         super(
           objectPath: 'Media',
           resourceType: R4ResourceType.Media,
@@ -310,7 +317,7 @@ class MediaBuilder extends DomainResourceBuilder {
   factory MediaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MediaBuilder.fromJson(json);
     } else {
@@ -1502,7 +1509,9 @@ class MediaBuilder extends DomainResourceBuilder {
       view: view ?? this.view,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      createdX: createdX ?? createdDateTime ?? createdPeriod ?? this.createdX,
+      createdX: singleChoice<CreatedXMediaBuilder>('MediaBuilder.created[x]',
+              [createdX, createdDateTime, createdPeriod]) ??
+          this.createdX,
       issued: issued ?? this.issued,
       operator_: operator_ ?? this.operator_,
       reasonCode: reasonCode ?? this.reasonCode,

@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show R4ResourceType, ServiceRequest, yamlMapToJson, yamlToJson;
+    show
+        R4ResourceType,
+        ServiceRequest,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -61,13 +67,19 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
     this.note,
     this.patientInstruction,
     this.relevantHistory,
-  })  : quantityX =
-            quantityX ?? quantityQuantity ?? quantityRatio ?? quantityRange,
-        occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
+  })  : quantityX = singleChoice<QuantityXServiceRequestBuilder>(
+            'ServiceRequestBuilder.quantity[x]',
+            [quantityX, quantityQuantity, quantityRatio, quantityRange]),
+        occurrenceX = singleChoice<OccurrenceXServiceRequestBuilder>(
+            'ServiceRequestBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
+        asNeededX = singleChoice<AsNeededXServiceRequestBuilder>(
+            'ServiceRequestBuilder.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
         super(
           objectPath: 'ServiceRequest',
           resourceType: R4ResourceType.ServiceRequest,
@@ -452,7 +464,7 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
   factory ServiceRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestBuilder.fromJson(json);
     } else {
@@ -2301,21 +2313,23 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
       doNotPerform: doNotPerform ?? this.doNotPerform,
       code: code ?? this.code,
       orderDetail: orderDetail ?? this.orderDetail,
-      quantityX: quantityX ??
-          quantityQuantity ??
-          quantityRatio ??
-          quantityRange ??
+      quantityX: singleChoice<QuantityXServiceRequestBuilder>(
+              'ServiceRequestBuilder.quantity[x]',
+              [quantityX, quantityQuantity, quantityRatio, quantityRange]) ??
           this.quantityX,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXServiceRequestBuilder>(
+              'ServiceRequestBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
-      asNeededX: asNeededX ??
-          asNeededBoolean ??
-          asNeededCodeableConcept ??
+      asNeededX: singleChoice<AsNeededXServiceRequestBuilder>(
+              'ServiceRequestBuilder.asNeeded[x]',
+              [asNeededX, asNeededBoolean, asNeededCodeableConcept]) ??
           this.asNeededX,
       authoredOn: authoredOn ?? this.authoredOn,
       requester: requester ?? this.requester,

@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Library, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Library,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -55,7 +61,9 @@ class LibraryBuilder extends CanonicalResourceBuilder {
     this.parameter,
     this.dataRequirement,
     this.content,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXLibraryBuilder>(
+            'LibraryBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'Library',
           resourceType: R4ResourceType.Library,
@@ -407,7 +415,7 @@ class LibraryBuilder extends CanonicalResourceBuilder {
   factory LibraryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LibraryBuilder.fromJson(json);
     } else {
@@ -1946,9 +1954,9 @@ class LibraryBuilder extends CanonicalResourceBuilder {
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
       type: type ?? this.type,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXLibraryBuilder>(
+              'LibraryBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,

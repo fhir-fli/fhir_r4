@@ -66,7 +66,7 @@ void main() {
     final info = r.informationOperationOutcomes.single as OperationOutcome;
     expect(info.issue.single.diagnostics?.valueString, contains('201'));
     expect(
-      incorrectResultType<Patient>(const Patient()),
+      incorrectResultType<Patient>(Patient()),
       isA<OperationOutcome>(),
     );
   });

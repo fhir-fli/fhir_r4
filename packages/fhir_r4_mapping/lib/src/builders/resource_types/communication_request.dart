@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CommunicationRequest,
         CommunicationRequestPayload,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -50,7 +52,9 @@ class CommunicationRequestBuilder extends DomainResourceBuilder {
     this.reasonCode,
     this.reasonReference,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
+  })  : occurrenceX = singleChoice<OccurrenceXCommunicationRequestBuilder>(
+            'CommunicationRequestBuilder.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
         super(
           objectPath: 'CommunicationRequest',
           resourceType: R4ResourceType.CommunicationRequest,
@@ -340,7 +344,7 @@ class CommunicationRequestBuilder extends DomainResourceBuilder {
   factory CommunicationRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationRequestBuilder.fromJson(json);
     } else {
@@ -1534,9 +1538,9 @@ class CommunicationRequestBuilder extends DomainResourceBuilder {
       about: about ?? this.about,
       encounter: encounter ?? this.encounter,
       payload: payload ?? this.payload,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
+      occurrenceX: singleChoice<OccurrenceXCommunicationRequestBuilder>(
+              'CommunicationRequestBuilder.occurrence[x]',
+              [occurrenceX, occurrenceDateTime, occurrencePeriod]) ??
           this.occurrenceX,
       authoredOn: authoredOn ?? this.authoredOn,
       requester: requester ?? this.requester,
@@ -1771,8 +1775,9 @@ class CommunicationRequestPayloadBuilder extends BackboneElementBuilder {
     AttachmentBuilder? contentAttachment,
     ReferenceBuilder? contentReference,
     super.disallowExtensions,
-  })  : contentX =
-            contentX ?? contentString ?? contentAttachment ?? contentReference,
+  })  : contentX = singleChoice<ContentXCommunicationRequestPayloadBuilder>(
+            'CommunicationRequestPayloadBuilder.content[x]',
+            [contentX, contentString, contentAttachment, contentReference]),
         super(
           objectPath: 'CommunicationRequest.payload',
         );
@@ -1859,7 +1864,7 @@ class CommunicationRequestPayloadBuilder extends BackboneElementBuilder {
   factory CommunicationRequestPayloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CommunicationRequestPayloadBuilder.fromJson(json);
     } else {
@@ -2214,10 +2219,9 @@ class CommunicationRequestPayloadBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      contentX: contentX ??
-          contentString ??
-          contentAttachment ??
-          contentReference ??
+      contentX: singleChoice<ContentXCommunicationRequestPayloadBuilder>(
+              'CommunicationRequestPayloadBuilder.content[x]',
+              [contentX, contentString, contentAttachment, contentReference]) ??
           this.contentX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

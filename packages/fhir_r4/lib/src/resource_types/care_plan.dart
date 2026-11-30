@@ -272,7 +272,7 @@ class CarePlan extends DomainResource {
   factory CarePlan.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlan.fromJson(json);
     } else {
@@ -1090,7 +1090,7 @@ class CarePlanActivity extends BackboneElement {
   factory CarePlanActivity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanActivity.fromJson(json);
     } else {
@@ -1382,7 +1382,7 @@ class CarePlanDetail extends BackboneElement {
   /// Primary constructor for
   /// [CarePlanDetail]
 
-  const CarePlanDetail({
+  CarePlanDetail({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1409,9 +1409,12 @@ class CarePlanDetail extends BackboneElement {
     this.quantity,
     this.description,
     super.disallowExtensions,
-  })  : scheduledX =
-            scheduledX ?? scheduledTiming ?? scheduledPeriod ?? scheduledString,
-        productX = productX ?? productCodeableConcept ?? productReference,
+  })  : scheduledX = singleChoice<ScheduledXCarePlanDetail>(
+            'CarePlanDetail.scheduled[x]',
+            [scheduledX, scheduledTiming, scheduledPeriod, scheduledString]),
+        productX = singleChoice<ProductXCarePlanDetail>(
+            'CarePlanDetail.product[x]',
+            [productX, productCodeableConcept, productReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1569,7 +1572,7 @@ class CarePlanDetail extends BackboneElement {
   factory CarePlanDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CarePlanDetail.fromJson(json);
     } else {

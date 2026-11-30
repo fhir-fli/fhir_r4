@@ -121,7 +121,7 @@ class ParameterDefinition extends DataType
   factory ParameterDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ParameterDefinition.fromJson(json);
     } else {
