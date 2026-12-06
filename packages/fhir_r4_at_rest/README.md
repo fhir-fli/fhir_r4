@@ -83,7 +83,7 @@ final patient = Patient(
 final request = FhirCreateRequest(
   base: Uri.parse('http://hapi.fhir.org/baseR4'),
   resourceType: 'Patient',
-  resource: patient.toJson(),
+  resource: patient.toJsonString(),
   headers: {'Authorization': 'Bearer token123'},
 );
 
@@ -107,7 +107,7 @@ final request = FhirUpdateRequest(
   base: Uri.parse('http://hapi.fhir.org/baseR4'),
   resourceType: 'Patient',
   id: '12345',
-  resource: patient.toJson(),
+  resource: patient.toJsonString(),
   headers: {'Authorization': 'Bearer token123'},
 );
 
@@ -211,7 +211,7 @@ final bundle = Bundle(
 
 final request = FhirTransactionRequest(
   base: Uri.parse('http://hapi.fhir.org/baseR4'),
-  bundle: bundle.toJson(),
+  bundle: bundle.toJsonString(),
 );
 
 final response = await request.sendRequest();

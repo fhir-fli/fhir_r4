@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:fhir_db/fhir_db.dart' as core;
 import 'package:fhir_node/fhir_node.dart';
 import 'package:fhir_r4/fhir_r4.dart';
@@ -47,7 +45,9 @@ class R4Model extends core.FhirModel<Resource, R4ResourceType> {
       (element as FhirBase).toJson();
 
   @override
-  String jsonText(FhirNode element) => jsonEncode(jsonOf(element));
+  // Through the model's writer, so a decimal (Timing.repeat.duration, say)
+  // keeps its exact text (datatypes.html#decimal).
+  String jsonText(FhirNode element) => (element as FhirBase).toJsonString();
 
   @override
   Resource withId(Resource resource, String id) =>

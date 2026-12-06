@@ -1,5 +1,11 @@
 # fhir_r4
 
+## [0.15.0]
+
+- **Decimals keep their exact text in JSON.** `fromJsonString`, `toJsonString` and `prettyPrint` keep `1.50` as `1.50` and `0.010` as `0.010`; they used to give `1.5` and `0.01`. https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes". Round-tripping every published example of this version changed about 200 decimals before and none after. `toJson()` still returns a Dart number, so code reading `json['value'] as num` is unchanged; only text keeps the exact digits. The codec (`fhirJsonDecode`, `fhirJsonEncode`, `FhirJsonNumber`) is fhir_node 0.6.2's, re-exported here.
+- **Breaking: a choice element takes one value.** Passing two values for one choice element (`deceasedBoolean` and `deceasedDateTime`, or `deceasedX` and a shortcut) throws an `ArgumentError` naming the element; it used to keep the first silently. https://hl7.org/fhir/R4B/formats.html#choice: "the authoring system must create a single element with a data type chosen from among the list of permitted data types". A constructor that takes choice shortcuts is therefore no longer `const` (a `const` constructor cannot throw): `const Patient()` becomes `Patient()`.
+- `getChildrenByName('id')` on an element or primitive with no id returns an empty list; it threw.
+
 ## [0.14.2]
 
 - README: install with `dart pub add`, which picks the current version. The README pinned ^0.6.x.

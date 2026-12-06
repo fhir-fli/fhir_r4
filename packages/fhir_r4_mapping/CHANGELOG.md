@@ -1,5 +1,10 @@
 # fhir_r4_mapping
 
+## [0.15.0]
+
+- Builders follow fhir_r4 0.15.0: a decimal keeps its exact text through `fromJsonString` / `toJsonString`; two values for one choice element throw an `ArgumentError` in the constructor and in `copyWith`; `getChildrenByName('id')` with no id returns an empty list.
+- Requires fhir_r4 0.15.0.
+
 ## [0.14.1]
 
 - README: install with `dart pub add`, which picks the current version. The README pinned ^0.6.x.

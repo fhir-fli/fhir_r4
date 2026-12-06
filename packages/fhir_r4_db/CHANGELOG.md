@@ -1,5 +1,10 @@
 # fhir_r4_db
 
+## [0.15.0]
+
+- The text kept for a Period or Timing in the search index is written with `toJsonString`, so a decimal (`Timing.repeat.duration`) keeps its exact text. Resources were already stored that way. https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes".
+- Requires fhir_r4 0.15.0.
+
 ## [0.14.1]
 
 - Requires fhir_db 0.16.3: the store's background re-index is recorded in

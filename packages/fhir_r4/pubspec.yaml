@@ -2,7 +2,7 @@ name: fhir_r4
 description: >-
   FHIR® R4B resources and data types for Dart and Flutter: strongly typed,
   immutable model classes with JSON, YAML, and XML serialization.
-version: 0.14.2
+version: 0.15.0
 homepage: https://www.fhirfli.dev/
 repository: https://github.com/fhir-fli/fhir_r4
 issue_tracker: https://github.com/fhir-fli/fhir_r4/issues
@@ -32,7 +32,7 @@ dependencies:
   # model-independent fhirpath/cql engines can navigate R4 data without
   # depending on this package directly. Published constraint; resolved to the
   # local checkout via pubspec_overrides.yaml until fhir_node is published.
-  fhir_node: ^0.6.0
+  fhir_node: ^0.6.2
   uuid: ^4.5.3
   xml: '>=6.6.1 <8.0.0'
   yaml: ^3.1.3

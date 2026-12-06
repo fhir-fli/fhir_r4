@@ -1,7 +1,16 @@
+// The precise JSON codec is shared by every FHIR version and every
+// model-independent package, so it lives in fhir_node.
+export 'package:fhir_node/fhir_node.dart'
+    show
+        FhirJsonNumber,
+        fhirJsonDecode,
+        fhirJsonEncode,
+        fhirJsonKeepsNumberText,
+        isJsonNumberText;
+
 export 'utils/compare.dart';
 export 'utils/error_operation_outcome.dart';
 export 'utils/fhir_field_map.dart';
-export 'utils/fhir_json.dart';
 export 'utils/fhir_type_hierarchy.dart';
 export 'utils/from_path.dart';
 export 'utils/from_type.dart';

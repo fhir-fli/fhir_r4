@@ -20,6 +20,12 @@ class R4BulkModel extends BulkModel<Resource> {
 
   @override
   Map<String, dynamic> toJson(Resource resource) => resource.toJson();
+
+  @override
+  Resource fromJsonText(String json) => Resource.fromJsonString(json);
+
+  @override
+  String toJsonText(Resource resource) => resource.toJsonString();
 }
 
 /// The R4B model, for the core's model-taking members.
