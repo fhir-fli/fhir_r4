@@ -9,6 +9,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DeviceDefinitionSpecialization,
         DeviceDefinitionUdiDeviceIdentifier,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -54,8 +56,9 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
     this.quantity,
     this.parentDevice,
     this.material,
-  })  : manufacturerX =
-            manufacturerX ?? manufacturerString ?? manufacturerReference,
+  })  : manufacturerX = singleChoice<ManufacturerXDeviceDefinitionBuilder>(
+            'DeviceDefinitionBuilder.manufacturer[x]',
+            [manufacturerX, manufacturerString, manufacturerReference]),
         super(
           objectPath: 'DeviceDefinition',
           resourceType: R4ResourceType.DeviceDefinition,
@@ -348,7 +351,7 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
   factory DeviceDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionBuilder.fromJson(json);
     } else {
@@ -1560,9 +1563,9 @@ class DeviceDefinitionBuilder extends DomainResourceBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       identifier: identifier ?? this.identifier,
       udiDeviceIdentifier: udiDeviceIdentifier ?? this.udiDeviceIdentifier,
-      manufacturerX: manufacturerX ??
-          manufacturerString ??
-          manufacturerReference ??
+      manufacturerX: singleChoice<ManufacturerXDeviceDefinitionBuilder>(
+              'DeviceDefinitionBuilder.manufacturer[x]',
+              [manufacturerX, manufacturerString, manufacturerReference]) ??
           this.manufacturerX,
       deviceName: deviceName ?? this.deviceName,
       modelNumber: modelNumber ?? this.modelNumber,
@@ -1908,7 +1911,7 @@ class DeviceDefinitionUdiDeviceIdentifierBuilder
   factory DeviceDefinitionUdiDeviceIdentifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionUdiDeviceIdentifierBuilder.fromJson(json);
     } else {
@@ -2427,7 +2430,7 @@ class DeviceDefinitionDeviceNameBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionDeviceNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDeviceNameBuilder.fromJson(json);
     } else {
@@ -2904,7 +2907,7 @@ class DeviceDefinitionSpecializationBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionSpecializationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionSpecializationBuilder.fromJson(json);
     } else {
@@ -3378,7 +3381,7 @@ class DeviceDefinitionCapabilityBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionCapabilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionCapabilityBuilder.fromJson(json);
     } else {
@@ -3848,7 +3851,7 @@ class DeviceDefinitionPropertyBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionPropertyBuilder.fromJson(json);
     } else {
@@ -4351,7 +4354,7 @@ class DeviceDefinitionMaterialBuilder extends BackboneElementBuilder {
   factory DeviceDefinitionMaterialBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionMaterialBuilder.fromJson(json);
     } else {

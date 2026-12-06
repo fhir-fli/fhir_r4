@@ -128,7 +128,7 @@ class Linkage extends DomainResource {
   factory Linkage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Linkage.fromJson(json);
     } else {
@@ -527,7 +527,7 @@ class LinkageItem extends BackboneElement {
   factory LinkageItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LinkageItem.fromJson(json);
     } else {

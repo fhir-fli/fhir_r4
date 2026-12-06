@@ -11,7 +11,7 @@ class RiskAssessment extends DomainResource {
   /// Primary constructor for
   /// [RiskAssessment]
 
-  const RiskAssessment({
+  RiskAssessment({
     super.id,
     super.meta,
     super.implicitRules,
@@ -39,7 +39,9 @@ class RiskAssessment extends DomainResource {
     this.prediction,
     this.mitigation,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
+  })  : occurrenceX = singleChoice<OccurrenceXRiskAssessment>(
+            'RiskAssessment.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
         super(
           resourceType: R4ResourceType.RiskAssessment,
         );
@@ -227,7 +229,7 @@ class RiskAssessment extends DomainResource {
   factory RiskAssessment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RiskAssessment.fromJson(json);
     } else {
@@ -835,7 +837,7 @@ class RiskAssessmentPrediction extends BackboneElement {
   /// Primary constructor for
   /// [RiskAssessmentPrediction]
 
-  const RiskAssessmentPrediction({
+  RiskAssessmentPrediction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -850,8 +852,11 @@ class RiskAssessmentPrediction extends BackboneElement {
     Range? whenRange,
     this.rationale,
     super.disallowExtensions,
-  })  : probabilityX = probabilityX ?? probabilityDecimal ?? probabilityRange,
-        whenX = whenX ?? whenPeriod ?? whenRange,
+  })  : probabilityX = singleChoice<ProbabilityXRiskAssessmentPrediction>(
+            'RiskAssessmentPrediction.probability[x]',
+            [probabilityX, probabilityDecimal, probabilityRange]),
+        whenX = singleChoice<WhenXRiskAssessmentPrediction>(
+            'RiskAssessmentPrediction.when[x]', [whenX, whenPeriod, whenRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -946,7 +951,7 @@ class RiskAssessmentPrediction extends BackboneElement {
   factory RiskAssessmentPrediction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RiskAssessmentPrediction.fromJson(json);
     } else {

@@ -11,7 +11,7 @@ class AllergyIntolerance extends DomainResource {
   /// Primary constructor for
   /// [AllergyIntolerance]
 
-  const AllergyIntolerance({
+  AllergyIntolerance({
     super.id,
     super.meta,
     super.implicitRules,
@@ -41,12 +41,15 @@ class AllergyIntolerance extends DomainResource {
     this.lastOccurrence,
     this.note,
     this.reaction,
-  })  : onsetX = onsetX ??
-            onsetDateTime ??
-            onsetAge ??
-            onsetPeriod ??
-            onsetRange ??
-            onsetString,
+  })  : onsetX = singleChoice<OnsetXAllergyIntolerance>(
+            'AllergyIntolerance.onset[x]', [
+          onsetX,
+          onsetDateTime,
+          onsetAge,
+          onsetPeriod,
+          onsetRange,
+          onsetString
+        ]),
         super(
           resourceType: R4ResourceType.AllergyIntolerance,
         );
@@ -226,7 +229,7 @@ class AllergyIntolerance extends DomainResource {
   factory AllergyIntolerance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AllergyIntolerance.fromJson(json);
     } else {
@@ -972,7 +975,7 @@ class AllergyIntoleranceReaction extends BackboneElement {
   factory AllergyIntoleranceReaction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AllergyIntoleranceReaction.fromJson(json);
     } else {

@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         R4ResourceType,
         RegulatedAuthorization,
         RegulatedAuthorizationCase,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -250,7 +252,7 @@ class RegulatedAuthorizationBuilder extends DomainResourceBuilder {
   factory RegulatedAuthorizationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RegulatedAuthorizationBuilder.fromJson(json);
     } else {
@@ -1267,7 +1269,9 @@ class RegulatedAuthorizationCaseBuilder extends BackboneElementBuilder {
     FhirDateTimeBuilder? dateDateTime,
     this.application,
     super.disallowExtensions,
-  })  : dateX = dateX ?? datePeriod ?? dateDateTime,
+  })  : dateX = singleChoice<DateXRegulatedAuthorizationCaseBuilder>(
+            'RegulatedAuthorizationCaseBuilder.date[x]',
+            [dateX, datePeriod, dateDateTime]),
         super(
           objectPath: 'RegulatedAuthorization.case',
         );
@@ -1379,7 +1383,7 @@ class RegulatedAuthorizationCaseBuilder extends BackboneElementBuilder {
   factory RegulatedAuthorizationCaseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RegulatedAuthorizationCaseBuilder.fromJson(json);
     } else {
@@ -1822,7 +1826,10 @@ class RegulatedAuthorizationCaseBuilder extends BackboneElementBuilder {
       identifier: identifier ?? this.identifier,
       type: type ?? this.type,
       status: status ?? this.status,
-      dateX: dateX ?? datePeriod ?? dateDateTime ?? this.dateX,
+      dateX: singleChoice<DateXRegulatedAuthorizationCaseBuilder>(
+              'RegulatedAuthorizationCaseBuilder.date[x]',
+              [dateX, datePeriod, dateDateTime]) ??
+          this.dateX,
       application: application ?? this.application,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

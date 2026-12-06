@@ -26,6 +26,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CitationWebLocation,
         CitationWhoClassified,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -419,7 +421,7 @@ class CitationBuilder extends DomainResourceBuilder {
   factory CitationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationBuilder.fromJson(json);
     } else {
@@ -2240,7 +2242,7 @@ class CitationSummaryBuilder extends BackboneElementBuilder {
   factory CitationSummaryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationSummaryBuilder.fromJson(json);
     } else {
@@ -2699,7 +2701,7 @@ class CitationClassificationBuilder extends BackboneElementBuilder {
   factory CitationClassificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationClassificationBuilder.fromJson(json);
     } else {
@@ -3159,7 +3161,7 @@ class CitationStatusDateBuilder extends BackboneElementBuilder {
   factory CitationStatusDateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationStatusDateBuilder.fromJson(json);
     } else {
@@ -3566,11 +3568,14 @@ class CitationRelatesToBuilder extends BackboneElementBuilder {
     ReferenceBuilder? targetReference,
     AttachmentBuilder? targetAttachment,
     super.disallowExtensions,
-  })  : targetX = targetX ??
-            targetUri ??
-            targetIdentifier ??
-            targetReference ??
-            targetAttachment,
+  })  : targetX = singleChoice<TargetXCitationRelatesToBuilder>(
+            'CitationRelatesToBuilder.target[x]', [
+          targetX,
+          targetUri,
+          targetIdentifier,
+          targetReference,
+          targetAttachment
+        ]),
         super(
           objectPath: 'Citation.relatesTo',
         );
@@ -3673,7 +3678,7 @@ class CitationRelatesToBuilder extends BackboneElementBuilder {
   factory CitationRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationRelatesToBuilder.fromJson(json);
     } else {
@@ -4116,11 +4121,14 @@ class CitationRelatesToBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       relationshipType: relationshipType ?? this.relationshipType,
       targetClassifier: targetClassifier ?? this.targetClassifier,
-      targetX: targetX ??
-          targetUri ??
-          targetIdentifier ??
-          targetReference ??
-          targetAttachment ??
+      targetX: singleChoice<TargetXCitationRelatesToBuilder>(
+              'CitationRelatesToBuilder.target[x]', [
+            targetX,
+            targetUri,
+            targetIdentifier,
+            targetReference,
+            targetAttachment
+          ]) ??
           this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -4422,7 +4430,7 @@ class CitationCitedArtifactBuilder extends BackboneElementBuilder {
   factory CitationCitedArtifactBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationCitedArtifactBuilder.fromJson(json);
     } else {
@@ -5400,7 +5408,7 @@ class CitationVersionBuilder extends BackboneElementBuilder {
   factory CitationVersionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationVersionBuilder.fromJson(json);
     } else {
@@ -5864,7 +5872,7 @@ class CitationStatusDate1Builder extends BackboneElementBuilder {
   factory CitationStatusDate1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationStatusDate1Builder.fromJson(json);
     } else {
@@ -6364,7 +6372,7 @@ class CitationTitleBuilder extends BackboneElementBuilder {
   factory CitationTitleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationTitleBuilder.fromJson(json);
     } else {
@@ -6875,7 +6883,7 @@ class CitationAbstractBuilder extends BackboneElementBuilder {
   factory CitationAbstractBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationAbstractBuilder.fromJson(json);
     } else {
@@ -7414,7 +7422,7 @@ class CitationPartBuilder extends BackboneElementBuilder {
   factory CitationPartBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPartBuilder.fromJson(json);
     } else {
@@ -7821,11 +7829,14 @@ class CitationRelatesTo1Builder extends BackboneElementBuilder {
     ReferenceBuilder? targetReference,
     AttachmentBuilder? targetAttachment,
     super.disallowExtensions,
-  })  : targetX = targetX ??
-            targetUri ??
-            targetIdentifier ??
-            targetReference ??
-            targetAttachment,
+  })  : targetX = singleChoice<TargetXCitationRelatesTo1Builder>(
+            'CitationRelatesTo1Builder.target[x]', [
+          targetX,
+          targetUri,
+          targetIdentifier,
+          targetReference,
+          targetAttachment
+        ]),
         super(
           objectPath: 'Citation.citedArtifact.relatesTo',
         );
@@ -7928,7 +7939,7 @@ class CitationRelatesTo1Builder extends BackboneElementBuilder {
   factory CitationRelatesTo1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationRelatesTo1Builder.fromJson(json);
     } else {
@@ -8371,11 +8382,14 @@ class CitationRelatesTo1Builder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       relationshipType: relationshipType ?? this.relationshipType,
       targetClassifier: targetClassifier ?? this.targetClassifier,
-      targetX: targetX ??
-          targetUri ??
-          targetIdentifier ??
-          targetReference ??
-          targetAttachment ??
+      targetX: singleChoice<TargetXCitationRelatesTo1Builder>(
+              'CitationRelatesTo1Builder.target[x]', [
+            targetX,
+            targetUri,
+            targetIdentifier,
+            targetReference,
+            targetAttachment
+          ]) ??
           this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -8610,7 +8624,7 @@ class CitationPublicationFormBuilder extends BackboneElementBuilder {
   factory CitationPublicationFormBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPublicationFormBuilder.fromJson(json);
     } else {
@@ -9480,7 +9494,7 @@ class CitationPublishedInBuilder extends BackboneElementBuilder {
   factory CitationPublishedInBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPublishedInBuilder.fromJson(json);
     } else {
@@ -10070,7 +10084,7 @@ class CitationPeriodicReleaseBuilder extends BackboneElementBuilder {
   factory CitationPeriodicReleaseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationPeriodicReleaseBuilder.fromJson(json);
     } else {
@@ -10634,7 +10648,7 @@ class CitationDateOfPublicationBuilder extends BackboneElementBuilder {
   factory CitationDateOfPublicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationDateOfPublicationBuilder.fromJson(json);
     } else {
@@ -11282,7 +11296,7 @@ class CitationWebLocationBuilder extends BackboneElementBuilder {
   factory CitationWebLocationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationWebLocationBuilder.fromJson(json);
     } else {
@@ -11748,7 +11762,7 @@ class CitationClassification1Builder extends BackboneElementBuilder {
   factory CitationClassification1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationClassification1Builder.fromJson(json);
     } else {
@@ -12253,7 +12267,7 @@ class CitationWhoClassifiedBuilder extends BackboneElementBuilder {
   factory CitationWhoClassifiedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationWhoClassifiedBuilder.fromJson(json);
     } else {
@@ -12836,7 +12850,7 @@ class CitationContributorshipBuilder extends BackboneElementBuilder {
   factory CitationContributorshipBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationContributorshipBuilder.fromJson(json);
     } else {
@@ -13434,7 +13448,7 @@ class CitationEntryBuilder extends BackboneElementBuilder {
   factory CitationEntryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationEntryBuilder.fromJson(json);
     } else {
@@ -14323,7 +14337,7 @@ class CitationAffiliationInfoBuilder extends BackboneElementBuilder {
   factory CitationAffiliationInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationAffiliationInfoBuilder.fromJson(json);
     } else {
@@ -14835,7 +14849,7 @@ class CitationContributionInstanceBuilder extends BackboneElementBuilder {
   factory CitationContributionInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationContributionInstanceBuilder.fromJson(json);
     } else {
@@ -15307,7 +15321,7 @@ class CitationSummary1Builder extends BackboneElementBuilder {
   factory CitationSummary1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CitationSummary1Builder.fromJson(json);
     } else {

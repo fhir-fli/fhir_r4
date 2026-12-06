@@ -10,7 +10,7 @@ class Population extends BackboneType {
   /// Primary constructor for
   /// [Population]
 
-  const Population({
+  Population({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -21,7 +21,8 @@ class Population extends BackboneType {
     this.race,
     this.physiologicalCondition,
     super.disallowExtensions,
-  }) : ageX = ageX ?? ageRange ?? ageCodeableConcept;
+  }) : ageX = singleChoice<AgeXPopulation>(
+            'Population.age[x]', [ageX, ageRange, ageCodeableConcept]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory Population.fromJson(
@@ -102,7 +103,7 @@ class Population extends BackboneType {
   factory Population.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Population.fromJson(json);
     } else {

@@ -21,7 +21,7 @@ class Annotation extends DataType
   /// Primary constructor for
   /// [Annotation]
 
-  const Annotation({
+  Annotation({
     super.id,
     super.extension_,
     AuthorXAnnotation? authorX,
@@ -30,7 +30,8 @@ class Annotation extends DataType
     this.time,
     required this.text,
     super.disallowExtensions,
-  }) : authorX = authorX ?? authorReference ?? authorString;
+  }) : authorX = singleChoice<AuthorXAnnotation>(
+            'Annotation.author[x]', [authorX, authorReference, authorString]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory Annotation.fromJson(
@@ -99,7 +100,7 @@ class Annotation extends DataType
   factory Annotation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Annotation.fromJson(json);
     } else {

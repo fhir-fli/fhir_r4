@@ -182,7 +182,7 @@ class Practitioner extends DomainResource {
   factory Practitioner.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Practitioner.fromJson(json);
     } else {
@@ -734,7 +734,7 @@ class PractitionerQualification extends BackboneElement {
   factory PractitionerQualification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerQualification.fromJson(json);
     } else {

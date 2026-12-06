@@ -9,6 +9,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MeasureReportStratifier,
         MeasureReportStratum,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -233,7 +235,7 @@ class MeasureReportBuilder extends DomainResourceBuilder {
   factory MeasureReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportBuilder.fromJson(json);
     } else {
@@ -1266,7 +1268,7 @@ class MeasureReportGroupBuilder extends BackboneElementBuilder {
   factory MeasureReportGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportGroupBuilder.fromJson(json);
     } else {
@@ -1804,7 +1806,7 @@ class MeasureReportPopulationBuilder extends BackboneElementBuilder {
   factory MeasureReportPopulationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulationBuilder.fromJson(json);
     } else {
@@ -2307,7 +2309,7 @@ class MeasureReportStratifierBuilder extends BackboneElementBuilder {
   factory MeasureReportStratifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratifierBuilder.fromJson(json);
     } else {
@@ -2791,7 +2793,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
   factory MeasureReportStratumBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratumBuilder.fromJson(json);
     } else {
@@ -3324,7 +3326,7 @@ class MeasureReportComponentBuilder extends BackboneElementBuilder {
   factory MeasureReportComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportComponentBuilder.fromJson(json);
     } else {
@@ -3775,7 +3777,7 @@ class MeasureReportPopulation1Builder extends BackboneElementBuilder {
   factory MeasureReportPopulation1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulation1Builder.fromJson(json);
     } else {

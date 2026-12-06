@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         PractitionerRoleAvailableTime,
         PractitionerRoleNotAvailable,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -268,7 +270,7 @@ class PractitionerRoleBuilder extends DomainResourceBuilder {
   factory PractitionerRoleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRoleBuilder.fromJson(json);
     } else {
@@ -1409,7 +1411,7 @@ class PractitionerRoleAvailableTimeBuilder extends BackboneElementBuilder {
   factory PractitionerRoleAvailableTimeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRoleAvailableTimeBuilder.fromJson(json);
     } else {
@@ -2009,7 +2011,7 @@ class PractitionerRoleNotAvailableBuilder extends BackboneElementBuilder {
   factory PractitionerRoleNotAvailableBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRoleNotAvailableBuilder.fromJson(json);
     } else {

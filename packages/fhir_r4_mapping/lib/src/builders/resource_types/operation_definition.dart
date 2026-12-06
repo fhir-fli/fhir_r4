@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         OperationDefinitionParameter,
         OperationDefinitionReferencedFrom,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -346,7 +348,7 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
   factory OperationDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionBuilder.fromJson(json);
     } else {
@@ -2140,7 +2142,7 @@ class OperationDefinitionParameterBuilder extends BackboneElementBuilder {
   factory OperationDefinitionParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionParameterBuilder.fromJson(json);
     } else {
@@ -3052,7 +3054,7 @@ class OperationDefinitionBindingBuilder extends BackboneElementBuilder {
   factory OperationDefinitionBindingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionBindingBuilder.fromJson(json);
     } else {
@@ -3529,7 +3531,7 @@ class OperationDefinitionReferencedFromBuilder extends BackboneElementBuilder {
   factory OperationDefinitionReferencedFromBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionReferencedFromBuilder.fromJson(json);
     } else {
@@ -4003,7 +4005,7 @@ class OperationDefinitionOverloadBuilder extends BackboneElementBuilder {
   factory OperationDefinitionOverloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionOverloadBuilder.fromJson(json);
     } else {

@@ -181,7 +181,7 @@ class QuestionnaireResponse extends DomainResource {
   factory QuestionnaireResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponse.fromJson(json);
     } else {
@@ -762,7 +762,7 @@ class QuestionnaireResponseItem extends BackboneElement {
   factory QuestionnaireResponseItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponseItem.fromJson(json);
     } else {
@@ -1044,7 +1044,7 @@ class QuestionnaireResponseAnswer extends BackboneElement {
   /// Primary constructor for
   /// [QuestionnaireResponseAnswer]
 
-  const QuestionnaireResponseAnswer({
+  QuestionnaireResponseAnswer({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1063,19 +1063,22 @@ class QuestionnaireResponseAnswer extends BackboneElement {
     Reference? valueReference,
     this.item,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBoolean ??
-            valueDecimal ??
-            valueInteger ??
-            valueDate ??
-            valueDateTime ??
-            valueTime ??
-            valueString ??
-            valueUri ??
-            valueAttachment ??
-            valueCoding ??
-            valueQuantity ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXQuestionnaireResponseAnswer>(
+            'QuestionnaireResponseAnswer.value[x]', [
+          valueX,
+          valueBoolean,
+          valueDecimal,
+          valueInteger,
+          valueDate,
+          valueDateTime,
+          valueTime,
+          valueString,
+          valueUri,
+          valueAttachment,
+          valueCoding,
+          valueQuantity,
+          valueReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1159,7 +1162,7 @@ class QuestionnaireResponseAnswer extends BackboneElement {
   factory QuestionnaireResponseAnswer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return QuestionnaireResponseAnswer.fromJson(json);
     } else {

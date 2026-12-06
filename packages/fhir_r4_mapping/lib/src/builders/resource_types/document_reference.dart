@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         DocumentReferenceContext,
         DocumentReferenceRelatesTo,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -278,7 +280,7 @@ class DocumentReferenceBuilder extends DomainResourceBuilder {
   factory DocumentReferenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceBuilder.fromJson(json);
     } else {
@@ -1488,7 +1490,7 @@ class DocumentReferenceRelatesToBuilder extends BackboneElementBuilder {
   factory DocumentReferenceRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceRelatesToBuilder.fromJson(json);
     } else {
@@ -1950,7 +1952,7 @@ class DocumentReferenceContentBuilder extends BackboneElementBuilder {
   factory DocumentReferenceContentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceContentBuilder.fromJson(json);
     } else {
@@ -2444,7 +2446,7 @@ class DocumentReferenceContextBuilder extends BackboneElementBuilder {
   factory DocumentReferenceContextBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DocumentReferenceContextBuilder.fromJson(json);
     } else {

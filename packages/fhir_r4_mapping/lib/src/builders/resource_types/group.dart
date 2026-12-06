@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         GroupCharacteristic,
         GroupMember,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -221,7 +223,7 @@ class FhirGroupBuilder extends DomainResourceBuilder {
   factory FhirGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirGroupBuilder.fromJson(json);
     } else {
@@ -1129,12 +1131,15 @@ class GroupCharacteristicBuilder extends BackboneElementBuilder {
     this.exclude,
     this.period,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXGroupCharacteristicBuilder>(
+            'GroupCharacteristicBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
         super(
           objectPath: 'Group.characteristic',
         );
@@ -1241,7 +1246,7 @@ class GroupCharacteristicBuilder extends BackboneElementBuilder {
   factory GroupCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupCharacteristicBuilder.fromJson(json);
     } else {
@@ -1746,12 +1751,15 @@ class GroupCharacteristicBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
-          valueReference ??
+      valueX: singleChoice<ValueXGroupCharacteristicBuilder>(
+              'GroupCharacteristicBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueBoolean,
+            valueQuantity,
+            valueRange,
+            valueReference
+          ]) ??
           this.valueX,
       exclude: exclude ?? this.exclude,
       period: period ?? this.period,
@@ -1934,7 +1942,7 @@ class GroupMemberBuilder extends BackboneElementBuilder {
   factory GroupMemberBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GroupMemberBuilder.fromJson(json);
     } else {

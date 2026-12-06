@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Dosage, DosageDoseAndRate, yamlMapToJson, yamlToJson;
+    show
+        Dosage,
+        DosageDoseAndRate,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -42,7 +48,9 @@ class DosageBuilder extends BackboneTypeBuilder
     this.maxDosePerLifetime,
     super.disallowExtensions,
     super.objectPath = 'DosageBuilder',
-  }) : asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept;
+  }) : asNeededX = singleChoice<AsNeededXDosageBuilder>(
+            'DosageBuilder.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -201,7 +209,7 @@ class DosageBuilder extends BackboneTypeBuilder
   factory DosageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DosageBuilder.fromJson(json);
     } else {
@@ -907,9 +915,9 @@ class DosageBuilder extends BackboneTypeBuilder
           additionalInstruction ?? this.additionalInstruction,
       patientInstruction: patientInstruction ?? this.patientInstruction,
       timing: timing ?? this.timing,
-      asNeededX: asNeededX ??
-          asNeededBoolean ??
-          asNeededCodeableConcept ??
+      asNeededX: singleChoice<AsNeededXDosageBuilder>(
+              'DosageBuilder.asNeeded[x]',
+              [asNeededX, asNeededBoolean, asNeededCodeableConcept]) ??
           this.asNeededX,
       site: site ?? this.site,
       route: route ?? this.route,
@@ -1064,8 +1072,12 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
     QuantityBuilder? rateQuantity,
     super.disallowExtensions,
     super.objectPath = 'DosageDoseAndRateBuilder',
-  })  : doseX = doseX ?? doseRange ?? doseQuantity,
-        rateX = rateX ?? rateRatio ?? rateRange ?? rateQuantity;
+  })  : doseX = singleChoice<DoseXDosageDoseAndRateBuilder>(
+            'DosageDoseAndRateBuilder.dose[x]',
+            [doseX, doseRange, doseQuantity]),
+        rateX = singleChoice<RateXDosageDoseAndRateBuilder>(
+            'DosageDoseAndRateBuilder.rate[x]',
+            [rateX, rateRatio, rateRange, rateQuantity]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -1149,7 +1161,7 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
   factory DosageDoseAndRateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DosageDoseAndRateBuilder.fromJson(json);
     } else {
@@ -1590,8 +1602,14 @@ class DosageDoseAndRateBuilder extends ElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       type: type ?? this.type,
-      doseX: doseX ?? doseRange ?? doseQuantity ?? this.doseX,
-      rateX: rateX ?? rateRatio ?? rateRange ?? rateQuantity ?? this.rateX,
+      doseX: singleChoice<DoseXDosageDoseAndRateBuilder>(
+              'DosageDoseAndRateBuilder.dose[x]',
+              [doseX, doseRange, doseQuantity]) ??
+          this.doseX,
+      rateX: singleChoice<RateXDosageDoseAndRateBuilder>(
+              'DosageDoseAndRateBuilder.rate[x]',
+              [rateX, rateRatio, rateRange, rateQuantity]) ??
+          this.rateX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

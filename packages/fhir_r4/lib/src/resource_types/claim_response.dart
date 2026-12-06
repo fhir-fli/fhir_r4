@@ -288,7 +288,7 @@ class ClaimResponse extends DomainResource {
   factory ClaimResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponse.fromJson(json);
     } else {
@@ -1161,7 +1161,7 @@ class ClaimResponseItem extends BackboneElement {
   factory ClaimResponseItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseItem.fromJson(json);
     } else {
@@ -1513,7 +1513,7 @@ class ClaimResponseAdjudication extends BackboneElement {
   factory ClaimResponseAdjudication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseAdjudication.fromJson(json);
     } else {
@@ -1873,7 +1873,7 @@ class ClaimResponseDetail extends BackboneElement {
   factory ClaimResponseDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseDetail.fromJson(json);
     } else {
@@ -2216,7 +2216,7 @@ class ClaimResponseSubDetail extends BackboneElement {
   factory ClaimResponseSubDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseSubDetail.fromJson(json);
     } else {
@@ -2459,7 +2459,7 @@ class ClaimResponseAddItem extends BackboneElement {
   /// Primary constructor for
   /// [ClaimResponseAddItem]
 
-  const ClaimResponseAddItem({
+  ClaimResponseAddItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2487,11 +2487,16 @@ class ClaimResponseAddItem extends BackboneElement {
     required this.adjudication,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXClaimResponseAddItem>(
+            'ClaimResponseAddItem.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXClaimResponseAddItem>(
+            'ClaimResponseAddItem.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2658,7 +2663,7 @@ class ClaimResponseAddItem extends BackboneElement {
   factory ClaimResponseAddItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseAddItem.fromJson(json);
     } else {
@@ -3373,7 +3378,7 @@ class ClaimResponseDetail1 extends BackboneElement {
   factory ClaimResponseDetail1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseDetail1.fromJson(json);
     } else {
@@ -3852,7 +3857,7 @@ class ClaimResponseSubDetail1 extends BackboneElement {
   factory ClaimResponseSubDetail1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseSubDetail1.fromJson(json);
     } else {
@@ -4272,7 +4277,7 @@ class ClaimResponseTotal extends BackboneElement {
   factory ClaimResponseTotal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseTotal.fromJson(json);
     } else {
@@ -4596,7 +4601,7 @@ class ClaimResponsePayment extends BackboneElement {
   factory ClaimResponsePayment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponsePayment.fromJson(json);
     } else {
@@ -4984,7 +4989,7 @@ class ClaimResponseProcessNote extends BackboneElement {
   factory ClaimResponseProcessNote.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseProcessNote.fromJson(json);
     } else {
@@ -5339,7 +5344,7 @@ class ClaimResponseInsurance extends BackboneElement {
   factory ClaimResponseInsurance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseInsurance.fromJson(json);
     } else {
@@ -5709,7 +5714,7 @@ class ClaimResponseError extends BackboneElement {
   factory ClaimResponseError.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClaimResponseError.fromJson(json);
     } else {

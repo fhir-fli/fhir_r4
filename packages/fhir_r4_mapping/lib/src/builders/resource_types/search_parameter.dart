@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         R4ResourceType,
         SearchParameter,
         SearchParameterComponent,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -339,7 +341,7 @@ class SearchParameterBuilder extends CanonicalResourceBuilder {
   factory SearchParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterBuilder.fromJson(json);
     } else {
@@ -2200,7 +2202,7 @@ class SearchParameterComponentBuilder extends BackboneElementBuilder {
   factory SearchParameterComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterComponentBuilder.fromJson(json);
     } else {

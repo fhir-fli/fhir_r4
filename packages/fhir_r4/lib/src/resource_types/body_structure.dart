@@ -163,7 +163,7 @@ class BodyStructure extends DomainResource {
   factory BodyStructure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructure.fromJson(json);
     } else {

@@ -161,7 +161,7 @@ class Ingredient extends DomainResource {
   factory Ingredient.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Ingredient.fromJson(json);
     } else {
@@ -664,7 +664,7 @@ class IngredientManufacturer extends BackboneElement {
   factory IngredientManufacturer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientManufacturer.fromJson(json);
     } else {
@@ -967,7 +967,7 @@ class IngredientSubstance extends BackboneElement {
   factory IngredientSubstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientSubstance.fromJson(json);
     } else {
@@ -1197,7 +1197,7 @@ class IngredientStrength extends BackboneElement {
   /// Primary constructor for
   /// [IngredientStrength]
 
-  const IngredientStrength({
+  IngredientStrength({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1213,10 +1213,12 @@ class IngredientStrength extends BackboneElement {
     this.country,
     this.referenceStrength,
     super.disallowExtensions,
-  })  : presentationX =
-            presentationX ?? presentationRatio ?? presentationRatioRange,
-        concentrationX =
-            concentrationX ?? concentrationRatio ?? concentrationRatioRange,
+  })  : presentationX = singleChoice<PresentationXIngredientStrength>(
+            'IngredientStrength.presentation[x]',
+            [presentationX, presentationRatio, presentationRatioRange]),
+        concentrationX = singleChoice<ConcentrationXIngredientStrength>(
+            'IngredientStrength.concentration[x]',
+            [concentrationX, concentrationRatio, concentrationRatioRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1321,7 +1323,7 @@ class IngredientStrength extends BackboneElement {
   factory IngredientStrength.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientStrength.fromJson(json);
     } else {
@@ -1801,7 +1803,7 @@ class IngredientReferenceStrength extends BackboneElement {
   factory IngredientReferenceStrength.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientReferenceStrength.fromJson(json);
     } else {

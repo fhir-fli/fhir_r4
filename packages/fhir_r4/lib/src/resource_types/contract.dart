@@ -11,7 +11,7 @@ class Contract extends DomainResource {
   /// Primary constructor for
   /// [Contract]
 
-  const Contract({
+  Contract({
     super.id,
     super.meta,
     super.implicitRules,
@@ -57,10 +57,14 @@ class Contract extends DomainResource {
     LegallyBindingXContract? legallyBindingX,
     Attachment? legallyBindingAttachment,
     Reference? legallyBindingReference,
-  })  : topicX = topicX ?? topicCodeableConcept ?? topicReference,
-        legallyBindingX = legallyBindingX ??
-            legallyBindingAttachment ??
-            legallyBindingReference,
+  })  : topicX = singleChoice<TopicXContract>('Contract.topic[x]',
+            [topicX, topicCodeableConcept, topicReference]),
+        legallyBindingX = singleChoice<LegallyBindingXContract>(
+            'Contract.legallyBinding[x]', [
+          legallyBindingX,
+          legallyBindingAttachment,
+          legallyBindingReference
+        ]),
         super(
           resourceType: R4ResourceType.Contract,
         );
@@ -344,7 +348,7 @@ class Contract extends DomainResource {
   factory Contract.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Contract.fromJson(json);
     } else {
@@ -1439,7 +1443,7 @@ class ContractContentDefinition extends BackboneElement {
   factory ContractContentDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractContentDefinition.fromJson(json);
     } else {
@@ -1746,7 +1750,7 @@ class ContractTerm extends BackboneElement {
   /// Primary constructor for
   /// [ContractTerm]
 
-  const ContractTerm({
+  ContractTerm({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1765,7 +1769,8 @@ class ContractTerm extends BackboneElement {
     this.action,
     this.group,
     super.disallowExtensions,
-  })  : topicX = topicX ?? topicCodeableConcept ?? topicReference,
+  })  : topicX = singleChoice<TopicXContractTerm>('ContractTerm.topic[x]',
+            [topicX, topicCodeableConcept, topicReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1895,7 +1900,7 @@ class ContractTerm extends BackboneElement {
   factory ContractTerm.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractTerm.fromJson(json);
     } else {
@@ -2429,7 +2434,7 @@ class ContractSecurityLabel extends BackboneElement {
   factory ContractSecurityLabel.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSecurityLabel.fromJson(json);
     } else {
@@ -2825,7 +2830,7 @@ class ContractOffer extends BackboneElement {
   factory ContractOffer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractOffer.fromJson(json);
     } else {
@@ -3284,7 +3289,7 @@ class ContractParty extends BackboneElement {
   factory ContractParty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractParty.fromJson(json);
     } else {
@@ -3586,7 +3591,7 @@ class ContractAnswer extends BackboneElement {
   factory ContractAnswer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractAnswer.fromJson(json);
     } else {
@@ -4052,7 +4057,7 @@ class ContractAsset extends BackboneElement {
   factory ContractAsset.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractAsset.fromJson(json);
     } else {
@@ -4613,7 +4618,7 @@ class ContractContext extends BackboneElement {
   factory ContractContext.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractContext.fromJson(json);
     } else {
@@ -4859,7 +4864,7 @@ class ContractValuedItem extends BackboneElement {
   /// Primary constructor for
   /// [ContractValuedItem]
 
-  const ContractValuedItem({
+  ContractValuedItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -4880,7 +4885,9 @@ class ContractValuedItem extends BackboneElement {
     this.linkId,
     this.securityLabelNumber,
     super.disallowExtensions,
-  })  : entityX = entityX ?? entityCodeableConcept ?? entityReference,
+  })  : entityX = singleChoice<EntityXContractValuedItem>(
+            'ContractValuedItem.entity[x]',
+            [entityX, entityCodeableConcept, entityReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -5012,7 +5019,7 @@ class ContractValuedItem extends BackboneElement {
   factory ContractValuedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractValuedItem.fromJson(json);
     } else {
@@ -5503,7 +5510,7 @@ class ContractAction extends BackboneElement {
   /// Primary constructor for
   /// [ContractAction]
 
-  const ContractAction({
+  ContractAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -5532,10 +5539,13 @@ class ContractAction extends BackboneElement {
     this.note,
     this.securityLabelNumber,
     super.disallowExtensions,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXContractAction>(
+            'ContractAction.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -5715,7 +5725,7 @@ class ContractAction extends BackboneElement {
   factory ContractAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractAction.fromJson(json);
     } else {
@@ -6420,7 +6430,7 @@ class ContractSubject extends BackboneElement {
   factory ContractSubject.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSubject.fromJson(json);
     } else {
@@ -6729,7 +6739,7 @@ class ContractSigner extends BackboneElement {
   factory ContractSigner.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractSigner.fromJson(json);
     } else {
@@ -7044,7 +7054,7 @@ class ContractFriendly extends BackboneElement {
   factory ContractFriendly.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractFriendly.fromJson(json);
     } else {
@@ -7339,7 +7349,7 @@ class ContractLegal extends BackboneElement {
   factory ContractLegal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractLegal.fromJson(json);
     } else {
@@ -7633,7 +7643,7 @@ class ContractRule extends BackboneElement {
   factory ContractRule.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ContractRule.fromJson(json);
     } else {

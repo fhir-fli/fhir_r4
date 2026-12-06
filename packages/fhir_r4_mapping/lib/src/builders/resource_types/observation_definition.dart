@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ObservationDefinitionQualifiedInterval,
         ObservationDefinitionQuantitativeDetails,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -241,7 +243,7 @@ class ObservationDefinitionBuilder extends DomainResourceBuilder {
   factory ObservationDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionBuilder.fromJson(json);
     } else {
@@ -1350,7 +1352,7 @@ class ObservationDefinitionQuantitativeDetailsBuilder
   factory ObservationDefinitionQuantitativeDetailsBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQuantitativeDetailsBuilder.fromJson(json);
     } else {
@@ -1947,7 +1949,7 @@ class ObservationDefinitionQualifiedIntervalBuilder
   factory ObservationDefinitionQualifiedIntervalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQualifiedIntervalBuilder.fromJson(json);
     } else {

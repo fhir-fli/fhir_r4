@@ -210,7 +210,7 @@ class PractitionerRole extends DomainResource {
   factory PractitionerRole.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRole.fromJson(json);
     } else {
@@ -837,7 +837,7 @@ class PractitionerRoleAvailableTime extends BackboneElement {
   factory PractitionerRoleAvailableTime.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRoleAvailableTime.fromJson(json);
     } else {
@@ -1181,7 +1181,7 @@ class PractitionerRoleNotAvailable extends BackboneElement {
   factory PractitionerRoleNotAvailable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerRoleNotAvailable.fromJson(json);
     } else {

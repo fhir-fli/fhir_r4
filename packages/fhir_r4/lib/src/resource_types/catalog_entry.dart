@@ -200,7 +200,7 @@ class CatalogEntry extends DomainResource {
   factory CatalogEntry.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CatalogEntry.fromJson(json);
     } else {
@@ -786,7 +786,7 @@ class CatalogEntryRelatedEntry extends BackboneElement {
   factory CatalogEntryRelatedEntry.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CatalogEntryRelatedEntry.fromJson(json);
     } else {

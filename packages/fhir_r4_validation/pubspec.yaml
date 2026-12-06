@@ -2,7 +2,7 @@ name: fhir_r4_validation
 description: >-
   StructureDefinition-driven validation for FHIR R4B resources: structure,
   cardinality, value set bindings, and invariants.
-version: 0.14.1
+version: 0.15.0
 homepage: https://www.fhirfli.dev/
 repository: https://github.com/fhir-fli/fhir_r4
 issue_tracker: https://github.com/fhir-fli/fhir_r4/issues
@@ -27,11 +27,12 @@ environment:
   sdk: ^3.5.0
 
 dependencies:
-  fhir_node: ^0.6.1
-  fhir_r4: ^0.14.0
-  fhir_r4_path: ^0.14.0
+  fhir_node: ^0.6.2
+  fhir_r4: ^0.15.0
+  fhir_r4_path: ^0.15.0
   fhir_validation: ^0.13.2
   http: ^1.6.0
 
 dev_dependencies:
+  test: ^1.29.0
   very_good_analysis: ^10.0.0

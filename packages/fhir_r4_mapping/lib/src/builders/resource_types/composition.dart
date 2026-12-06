@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CompositionRelatesTo,
         CompositionSection,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -279,7 +281,7 @@ class CompositionBuilder extends DomainResourceBuilder {
   factory CompositionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionBuilder.fromJson(json);
     } else {
@@ -1455,7 +1457,7 @@ class CompositionAttesterBuilder extends BackboneElementBuilder {
   factory CompositionAttesterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionAttesterBuilder.fromJson(json);
     } else {
@@ -1876,7 +1878,9 @@ class CompositionRelatesToBuilder extends BackboneElementBuilder {
     IdentifierBuilder? targetIdentifier,
     ReferenceBuilder? targetReference,
     super.disallowExtensions,
-  })  : targetX = targetX ?? targetIdentifier ?? targetReference,
+  })  : targetX = singleChoice<TargetXCompositionRelatesToBuilder>(
+            'CompositionRelatesToBuilder.target[x]',
+            [targetX, targetIdentifier, targetReference]),
         super(
           objectPath: 'Composition.relatesTo',
         );
@@ -1967,7 +1971,7 @@ class CompositionRelatesToBuilder extends BackboneElementBuilder {
   factory CompositionRelatesToBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionRelatesToBuilder.fromJson(json);
     } else {
@@ -2333,7 +2337,10 @@ class CompositionRelatesToBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      targetX: targetX ?? targetIdentifier ?? targetReference ?? this.targetX,
+      targetX: singleChoice<TargetXCompositionRelatesToBuilder>(
+              'CompositionRelatesToBuilder.target[x]',
+              [targetX, targetIdentifier, targetReference]) ??
+          this.targetX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -2508,7 +2515,7 @@ class CompositionEventBuilder extends BackboneElementBuilder {
   factory CompositionEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionEventBuilder.fromJson(json);
     } else {
@@ -3075,7 +3082,7 @@ class CompositionSectionBuilder extends BackboneElementBuilder {
   factory CompositionSectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionSectionBuilder.fromJson(json);
     } else {

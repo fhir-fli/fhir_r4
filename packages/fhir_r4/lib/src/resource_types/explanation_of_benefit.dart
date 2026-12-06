@@ -395,7 +395,7 @@ class ExplanationOfBenefit extends DomainResource {
   factory ExplanationOfBenefit.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefit.fromJson(json);
     } else {
@@ -1571,7 +1571,7 @@ class ExplanationOfBenefitRelated extends BackboneElement {
   factory ExplanationOfBenefitRelated.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitRelated.fromJson(json);
     } else {
@@ -1893,7 +1893,7 @@ class ExplanationOfBenefitPayee extends BackboneElement {
   factory ExplanationOfBenefitPayee.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitPayee.fromJson(json);
     } else {
@@ -2212,7 +2212,7 @@ class ExplanationOfBenefitCareTeam extends BackboneElement {
   factory ExplanationOfBenefitCareTeam.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitCareTeam.fromJson(json);
     } else {
@@ -2494,7 +2494,7 @@ class ExplanationOfBenefitSupportingInfo extends BackboneElement {
   /// Primary constructor for
   /// [ExplanationOfBenefitSupportingInfo]
 
-  const ExplanationOfBenefitSupportingInfo({
+  ExplanationOfBenefitSupportingInfo({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2512,13 +2512,18 @@ class ExplanationOfBenefitSupportingInfo extends BackboneElement {
     Reference? valueReference,
     this.reason,
     super.disallowExtensions,
-  })  : timingX = timingX ?? timingDate ?? timingPeriod,
-        valueX = valueX ??
-            valueBoolean ??
-            valueString ??
-            valueQuantity ??
-            valueAttachment ??
-            valueReference,
+  })  : timingX = singleChoice<TimingXExplanationOfBenefitSupportingInfo>(
+            'ExplanationOfBenefitSupportingInfo.timing[x]',
+            [timingX, timingDate, timingPeriod]),
+        valueX = singleChoice<ValueXExplanationOfBenefitSupportingInfo>(
+            'ExplanationOfBenefitSupportingInfo.value[x]', [
+          valueX,
+          valueBoolean,
+          valueString,
+          valueQuantity,
+          valueAttachment,
+          valueReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2617,7 +2622,7 @@ class ExplanationOfBenefitSupportingInfo extends BackboneElement {
   factory ExplanationOfBenefitSupportingInfo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSupportingInfo.fromJson(json);
     } else {
@@ -3085,7 +3090,7 @@ class ExplanationOfBenefitDiagnosis extends BackboneElement {
   factory ExplanationOfBenefitDiagnosis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDiagnosis.fromJson(json);
     } else {
@@ -3488,7 +3493,7 @@ class ExplanationOfBenefitProcedure extends BackboneElement {
   factory ExplanationOfBenefitProcedure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitProcedure.fromJson(json);
     } else {
@@ -3869,7 +3874,7 @@ class ExplanationOfBenefitInsurance extends BackboneElement {
   factory ExplanationOfBenefitInsurance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitInsurance.fromJson(json);
     } else {
@@ -4116,7 +4121,7 @@ class ExplanationOfBenefitAccident extends BackboneElement {
   /// Primary constructor for
   /// [ExplanationOfBenefitAccident]
 
-  const ExplanationOfBenefitAccident({
+  ExplanationOfBenefitAccident({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -4126,7 +4131,9 @@ class ExplanationOfBenefitAccident extends BackboneElement {
     Address? locationAddress,
     Reference? locationReference,
     super.disallowExtensions,
-  })  : locationX = locationX ?? locationAddress ?? locationReference,
+  })  : locationX = singleChoice<LocationXExplanationOfBenefitAccident>(
+            'ExplanationOfBenefitAccident.location[x]',
+            [locationX, locationAddress, locationReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -4204,7 +4211,7 @@ class ExplanationOfBenefitAccident extends BackboneElement {
   factory ExplanationOfBenefitAccident.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAccident.fromJson(json);
     } else {
@@ -4474,7 +4481,7 @@ class ExplanationOfBenefitItem extends BackboneElement {
   /// Primary constructor for
   /// [ExplanationOfBenefitItem]
 
-  const ExplanationOfBenefitItem({
+  ExplanationOfBenefitItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -4507,11 +4514,16 @@ class ExplanationOfBenefitItem extends BackboneElement {
     this.adjudication,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXExplanationOfBenefitItem>(
+            'ExplanationOfBenefitItem.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXExplanationOfBenefitItem>(
+            'ExplanationOfBenefitItem.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -4705,7 +4717,7 @@ class ExplanationOfBenefitItem extends BackboneElement {
   factory ExplanationOfBenefitItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitItem.fromJson(json);
     } else {
@@ -5484,7 +5496,7 @@ class ExplanationOfBenefitAdjudication extends BackboneElement {
   factory ExplanationOfBenefitAdjudication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAdjudication.fromJson(json);
     } else {
@@ -5909,7 +5921,7 @@ class ExplanationOfBenefitDetail extends BackboneElement {
   factory ExplanationOfBenefitDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDetail.fromJson(json);
     } else {
@@ -6521,7 +6533,7 @@ class ExplanationOfBenefitSubDetail extends BackboneElement {
   factory ExplanationOfBenefitSubDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSubDetail.fromJson(json);
     } else {
@@ -6965,7 +6977,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
   /// Primary constructor for
   /// [ExplanationOfBenefitAddItem]
 
-  const ExplanationOfBenefitAddItem({
+  ExplanationOfBenefitAddItem({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -6993,11 +7005,16 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
     this.adjudication,
     this.detail,
     super.disallowExtensions,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
-        locationX = locationX ??
-            locationCodeableConcept ??
-            locationAddress ??
-            locationReference,
+  })  : servicedX = singleChoice<ServicedXExplanationOfBenefitAddItem>(
+            'ExplanationOfBenefitAddItem.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
+        locationX = singleChoice<LocationXExplanationOfBenefitAddItem>(
+            'ExplanationOfBenefitAddItem.location[x]', [
+          locationX,
+          locationCodeableConcept,
+          locationAddress,
+          locationReference
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -7166,7 +7183,7 @@ class ExplanationOfBenefitAddItem extends BackboneElement {
   factory ExplanationOfBenefitAddItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitAddItem.fromJson(json);
     } else {
@@ -7884,7 +7901,7 @@ class ExplanationOfBenefitDetail1 extends BackboneElement {
   factory ExplanationOfBenefitDetail1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitDetail1.fromJson(json);
     } else {
@@ -8366,7 +8383,7 @@ class ExplanationOfBenefitSubDetail1 extends BackboneElement {
   factory ExplanationOfBenefitSubDetail1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitSubDetail1.fromJson(json);
     } else {
@@ -8789,7 +8806,7 @@ class ExplanationOfBenefitTotal extends BackboneElement {
   factory ExplanationOfBenefitTotal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitTotal.fromJson(json);
     } else {
@@ -9113,7 +9130,7 @@ class ExplanationOfBenefitPayment extends BackboneElement {
   factory ExplanationOfBenefitPayment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitPayment.fromJson(json);
     } else {
@@ -9506,7 +9523,7 @@ class ExplanationOfBenefitProcessNote extends BackboneElement {
   factory ExplanationOfBenefitProcessNote.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitProcessNote.fromJson(json);
     } else {
@@ -9883,7 +9900,7 @@ class ExplanationOfBenefitBenefitBalance extends BackboneElement {
   factory ExplanationOfBenefitBenefitBalance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitBenefitBalance.fromJson(json);
     } else {
@@ -10226,7 +10243,7 @@ class ExplanationOfBenefitFinancial extends BackboneElement {
   /// Primary constructor for
   /// [ExplanationOfBenefitFinancial]
 
-  const ExplanationOfBenefitFinancial({
+  ExplanationOfBenefitFinancial({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -10239,9 +10256,12 @@ class ExplanationOfBenefitFinancial extends BackboneElement {
     FhirUnsignedInt? usedUnsignedInt,
     Money? usedMoney,
     super.disallowExtensions,
-  })  : allowedX =
-            allowedX ?? allowedUnsignedInt ?? allowedString ?? allowedMoney,
-        usedX = usedX ?? usedUnsignedInt ?? usedMoney,
+  })  : allowedX = singleChoice<AllowedXExplanationOfBenefitFinancial>(
+            'ExplanationOfBenefitFinancial.allowed[x]',
+            [allowedX, allowedUnsignedInt, allowedString, allowedMoney]),
+        usedX = singleChoice<UsedXExplanationOfBenefitFinancial>(
+            'ExplanationOfBenefitFinancial.used[x]',
+            [usedX, usedUnsignedInt, usedMoney]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -10322,7 +10342,7 @@ class ExplanationOfBenefitFinancial extends BackboneElement {
   factory ExplanationOfBenefitFinancial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExplanationOfBenefitFinancial.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         PaymentReconciliationDetail,
         PaymentReconciliationProcessNote,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -256,7 +258,7 @@ class PaymentReconciliationBuilder extends DomainResourceBuilder {
   factory PaymentReconciliationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationBuilder.fromJson(json);
     } else {
@@ -1463,7 +1465,7 @@ class PaymentReconciliationDetailBuilder extends BackboneElementBuilder {
   factory PaymentReconciliationDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationDetailBuilder.fromJson(json);
     } else {
@@ -2189,7 +2191,7 @@ class PaymentReconciliationProcessNoteBuilder extends BackboneElementBuilder {
   factory PaymentReconciliationProcessNoteBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationProcessNoteBuilder.fromJson(json);
     } else {

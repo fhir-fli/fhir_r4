@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Population, yamlMapToJson, yamlToJson;
+    show Population, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -22,7 +22,8 @@ class PopulationBuilder extends BackboneTypeBuilder {
     this.physiologicalCondition,
     super.disallowExtensions,
     super.objectPath = 'PopulationBuilder',
-  }) : ageX = ageX ?? ageRange ?? ageCodeableConcept;
+  }) : ageX = singleChoice<AgeXPopulationBuilder>(
+            'PopulationBuilder.age[x]', [ageX, ageRange, ageCodeableConcept]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -119,7 +120,7 @@ class PopulationBuilder extends BackboneTypeBuilder {
   factory PopulationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PopulationBuilder.fromJson(json);
     } else {
@@ -522,7 +523,9 @@ class PopulationBuilder extends BackboneTypeBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      ageX: ageX ?? ageRange ?? ageCodeableConcept ?? this.ageX,
+      ageX: singleChoice<AgeXPopulationBuilder>('PopulationBuilder.age[x]',
+              [ageX, ageRange, ageCodeableConcept]) ??
+          this.ageX,
       gender: gender ?? this.gender,
       race: race ?? this.race,
       physiologicalCondition:

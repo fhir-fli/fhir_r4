@@ -187,7 +187,7 @@ class BiologicallyDerivedProduct extends DomainResource {
   factory BiologicallyDerivedProduct.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProduct.fromJson(json);
     } else {
@@ -668,7 +668,7 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
   /// Primary constructor for
   /// [BiologicallyDerivedProductCollection]
 
-  const BiologicallyDerivedProductCollection({
+  BiologicallyDerivedProductCollection({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -678,7 +678,10 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
     FhirDateTime? collectedDateTime,
     Period? collectedPeriod,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
+  })  : collectedX =
+            singleChoice<CollectedXBiologicallyDerivedProductCollection>(
+                'BiologicallyDerivedProductCollection.collected[x]',
+                [collectedX, collectedDateTime, collectedPeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -756,7 +759,7 @@ class BiologicallyDerivedProductCollection extends BackboneElement {
   factory BiologicallyDerivedProductCollection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductCollection.fromJson(json);
     } else {
@@ -1026,7 +1029,7 @@ class BiologicallyDerivedProductProcessing extends BackboneElement {
   /// Primary constructor for
   /// [BiologicallyDerivedProductProcessing]
 
-  const BiologicallyDerivedProductProcessing({
+  BiologicallyDerivedProductProcessing({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1037,7 +1040,9 @@ class BiologicallyDerivedProductProcessing extends BackboneElement {
     FhirDateTime? timeDateTime,
     Period? timePeriod,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod,
+  })  : timeX = singleChoice<TimeXBiologicallyDerivedProductProcessing>(
+            'BiologicallyDerivedProductProcessing.time[x]',
+            [timeX, timeDateTime, timePeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1120,7 +1125,7 @@ class BiologicallyDerivedProductProcessing extends BackboneElement {
   factory BiologicallyDerivedProductProcessing.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductProcessing.fromJson(json);
     } else {
@@ -1408,7 +1413,7 @@ class BiologicallyDerivedProductManipulation extends BackboneElement {
   /// Primary constructor for
   /// [BiologicallyDerivedProductManipulation]
 
-  const BiologicallyDerivedProductManipulation({
+  BiologicallyDerivedProductManipulation({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1417,7 +1422,9 @@ class BiologicallyDerivedProductManipulation extends BackboneElement {
     FhirDateTime? timeDateTime,
     Period? timePeriod,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod,
+  })  : timeX = singleChoice<TimeXBiologicallyDerivedProductManipulation>(
+            'BiologicallyDerivedProductManipulation.time[x]',
+            [timeX, timeDateTime, timePeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1490,7 +1497,7 @@ class BiologicallyDerivedProductManipulation extends BackboneElement {
   factory BiologicallyDerivedProductManipulation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductManipulation.fromJson(json);
     } else {
@@ -1826,7 +1833,7 @@ class BiologicallyDerivedProductStorage extends BackboneElement {
   factory BiologicallyDerivedProductStorage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductStorage.fromJson(json);
     } else {

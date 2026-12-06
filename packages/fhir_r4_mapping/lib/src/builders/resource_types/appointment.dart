@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         Appointment,
         AppointmentParticipant,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -335,7 +337,7 @@ class AppointmentBuilder extends DomainResourceBuilder {
   factory AppointmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentBuilder.fromJson(json);
     } else {
@@ -1895,7 +1897,7 @@ class AppointmentParticipantBuilder extends BackboneElementBuilder {
   factory AppointmentParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AppointmentParticipantBuilder.fromJson(json);
     } else {

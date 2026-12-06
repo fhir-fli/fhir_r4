@@ -11,7 +11,7 @@ class DeviceUseStatement extends DomainResource {
   /// Primary constructor for
   /// [DeviceUseStatement]
 
-  const DeviceUseStatement({
+  DeviceUseStatement({
     super.id,
     super.meta,
     super.implicitRules,
@@ -36,7 +36,9 @@ class DeviceUseStatement extends DomainResource {
     this.reasonReference,
     this.bodySite,
     this.note,
-  })  : timingX = timingX ?? timingTiming ?? timingPeriod ?? timingDateTime,
+  })  : timingX = singleChoice<TimingXDeviceUseStatement>(
+            'DeviceUseStatement.timing[x]',
+            [timingX, timingTiming, timingPeriod, timingDateTime]),
         super(
           resourceType: R4ResourceType.DeviceUseStatement,
         );
@@ -205,7 +207,7 @@ class DeviceUseStatement extends DomainResource {
   factory DeviceUseStatement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceUseStatement.fromJson(json);
     } else {

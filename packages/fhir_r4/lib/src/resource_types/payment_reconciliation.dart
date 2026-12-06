@@ -204,7 +204,7 @@ class PaymentReconciliation extends DomainResource {
   factory PaymentReconciliation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliation.fromJson(json);
     } else {
@@ -873,7 +873,7 @@ class PaymentReconciliationDetail extends BackboneElement {
   factory PaymentReconciliationDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationDetail.fromJson(json);
     } else {
@@ -1330,7 +1330,7 @@ class PaymentReconciliationProcessNote extends BackboneElement {
   factory PaymentReconciliationProcessNote.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PaymentReconciliationProcessNote.fromJson(json);
     } else {

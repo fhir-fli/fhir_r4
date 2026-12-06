@@ -2,7 +2,7 @@ name: fhir_r4_path
 description: >-
   FHIRPath for FHIR R4B: the version binding for the model-independent
   fhirpath engine, with terminology support.
-version: 0.14.2
+version: 0.15.0
 homepage: https://www.fhirfli.dev/
 repository: https://github.com/fhir-fli/fhir_r4
 issue_tracker: https://github.com/fhir-fli/fhir_r4/issues
@@ -27,10 +27,11 @@ environment:
   sdk: ^3.5.0
 
 dependencies:
-  fhir_node: ^0.6.0
+  fhir_node: ^0.6.2
   fhir_path: ^0.15.2
-  fhir_r4: ^0.14.1
+  fhir_r4: ^0.15.0
 
 dev_dependencies:
+  test: ^1.29.0
   very_good_analysis: ^10.0.0
  

@@ -299,7 +299,7 @@ class Immunization extends DomainResource {
   factory Immunization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Immunization.fromJson(json);
     } else {
@@ -1195,7 +1195,7 @@ class ImmunizationPerformer extends BackboneElement {
   factory ImmunizationPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationPerformer.fromJson(json);
     } else {
@@ -1507,7 +1507,7 @@ class ImmunizationEducation extends BackboneElement {
   factory ImmunizationEducation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationEducation.fromJson(json);
     } else {
@@ -1853,7 +1853,7 @@ class ImmunizationReaction extends BackboneElement {
   factory ImmunizationReaction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationReaction.fromJson(json);
     } else {
@@ -2097,7 +2097,7 @@ class ImmunizationProtocolApplied extends BackboneElement {
   /// Primary constructor for
   /// [ImmunizationProtocolApplied]
 
-  const ImmunizationProtocolApplied({
+  ImmunizationProtocolApplied({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2109,8 +2109,9 @@ class ImmunizationProtocolApplied extends BackboneElement {
     FhirPositiveInt? seriesDosesPositiveInt,
     FhirString? seriesDosesString,
     super.disallowExtensions,
-  })  : seriesDosesX =
-            seriesDosesX ?? seriesDosesPositiveInt ?? seriesDosesString,
+  })  : seriesDosesX = singleChoice<SeriesDosesXImmunizationProtocolApplied>(
+            'ImmunizationProtocolApplied.seriesDoses[x]',
+            [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2203,7 +2204,7 @@ class ImmunizationProtocolApplied extends BackboneElement {
   factory ImmunizationProtocolApplied.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationProtocolApplied.fromJson(json);
     } else {

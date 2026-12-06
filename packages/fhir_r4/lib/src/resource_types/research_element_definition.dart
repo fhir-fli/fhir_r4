@@ -11,7 +11,7 @@ class ResearchElementDefinition extends DomainResource {
   /// Primary constructor for
   /// [ResearchElementDefinition]
 
-  const ResearchElementDefinition({
+  ResearchElementDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -55,7 +55,9 @@ class ResearchElementDefinition extends DomainResource {
     required this.type,
     this.variableType,
     required this.characteristic,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXResearchElementDefinition>(
+            'ResearchElementDefinition.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R4ResourceType.ResearchElementDefinition,
         );
@@ -333,7 +335,7 @@ class ResearchElementDefinition extends DomainResource {
   factory ResearchElementDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchElementDefinition.fromJson(json);
     } else {
@@ -1303,7 +1305,7 @@ class ResearchElementDefinitionCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [ResearchElementDefinitionCharacteristic]
 
-  const ResearchElementDefinitionCharacteristic({
+  ResearchElementDefinitionCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1329,16 +1331,24 @@ class ResearchElementDefinitionCharacteristic extends BackboneElement {
     this.participantEffectiveTimeFromStart,
     this.participantEffectiveGroupMeasure,
     super.disallowExtensions,
-  })  : studyEffectiveX = studyEffectiveX ??
-            studyEffectiveDateTime ??
-            studyEffectivePeriod ??
-            studyEffectiveDuration ??
-            studyEffectiveTiming,
-        participantEffectiveX = participantEffectiveX ??
-            participantEffectiveDateTime ??
-            participantEffectivePeriod ??
-            participantEffectiveDuration ??
-            participantEffectiveTiming,
+  })  : studyEffectiveX = singleChoice<
+                StudyEffectiveXResearchElementDefinitionCharacteristic>(
+            'ResearchElementDefinitionCharacteristic.studyEffective[x]', [
+          studyEffectiveX,
+          studyEffectiveDateTime,
+          studyEffectivePeriod,
+          studyEffectiveDuration,
+          studyEffectiveTiming
+        ]),
+        participantEffectiveX = singleChoice<
+                ParticipantEffectiveXResearchElementDefinitionCharacteristic>(
+            'ResearchElementDefinitionCharacteristic.participantEffective[x]', [
+          participantEffectiveX,
+          participantEffectiveDateTime,
+          participantEffectivePeriod,
+          participantEffectiveDuration,
+          participantEffectiveTiming
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1475,7 +1485,7 @@ class ResearchElementDefinitionCharacteristic extends BackboneElement {
   factory ResearchElementDefinitionCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchElementDefinitionCharacteristic.fromJson(json);
     } else {

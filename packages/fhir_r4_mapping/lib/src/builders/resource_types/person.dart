@@ -1,6 +1,13 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show Person, PersonLink, R4ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Person,
+        PersonLink,
+        R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -218,7 +225,7 @@ class PersonBuilder extends DomainResourceBuilder {
   factory PersonBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonBuilder.fromJson(json);
     } else {
@@ -1187,7 +1194,7 @@ class PersonLinkBuilder extends BackboneElementBuilder {
   factory PersonLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonLinkBuilder.fromJson(json);
     } else {

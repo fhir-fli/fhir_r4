@@ -1,7 +1,5 @@
 // ignore_for_file: one_member_abstracts
 
-import 'dart:convert';
-
 import 'package:collection/collection.dart';
 import 'package:fhir_node/fhir_node.dart';
 import 'package:fhir_r4/fhir_r4.dart';
@@ -131,10 +129,10 @@ abstract class FhirBase implements FhirNode {
   String toYaml() => json2yaml(toJson());
 
   /// Converts the object to a JSON string.
-  String toJsonString() => jsonEncode(toJson());
+  String toJsonString() => fhirJsonEncode(toJson);
 
   /// Converts the object to a pretty JSON string.
-  String prettyPrint() => prettyPrintJson(toJson());
+  String prettyPrint() => fhirJsonEncode(toJson, indent: '    ');
 
   /// Copies the object with new values.
   $FhirBaseCopyWith<FhirBase> get copyWith;

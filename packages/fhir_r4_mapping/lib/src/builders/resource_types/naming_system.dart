@@ -4,6 +4,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         NamingSystem,
         NamingSystemUniqueId,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -247,7 +249,7 @@ class NamingSystemBuilder extends DomainResourceBuilder {
   factory NamingSystemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemBuilder.fromJson(json);
     } else {
@@ -1412,7 +1414,7 @@ class NamingSystemUniqueIdBuilder extends BackboneElementBuilder {
   factory NamingSystemUniqueIdBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NamingSystemUniqueIdBuilder.fromJson(json);
     } else {

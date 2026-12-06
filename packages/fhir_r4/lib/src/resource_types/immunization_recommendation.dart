@@ -143,7 +143,7 @@ class ImmunizationRecommendation extends DomainResource {
   factory ImmunizationRecommendation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendation.fromJson(json);
     } else {
@@ -495,7 +495,7 @@ class ImmunizationRecommendationRecommendation extends BackboneElement {
   /// Primary constructor for
   /// [ImmunizationRecommendationRecommendation]
 
-  const ImmunizationRecommendationRecommendation({
+  ImmunizationRecommendationRecommendation({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -516,9 +516,14 @@ class ImmunizationRecommendationRecommendation extends BackboneElement {
     this.supportingImmunization,
     this.supportingPatientInformation,
     super.disallowExtensions,
-  })  : doseNumberX = doseNumberX ?? doseNumberPositiveInt ?? doseNumberString,
+  })  : doseNumberX =
+            singleChoice<DoseNumberXImmunizationRecommendationRecommendation>(
+                'ImmunizationRecommendationRecommendation.doseNumber[x]',
+                [doseNumberX, doseNumberPositiveInt, doseNumberString]),
         seriesDosesX =
-            seriesDosesX ?? seriesDosesPositiveInt ?? seriesDosesString,
+            singleChoice<SeriesDosesXImmunizationRecommendationRecommendation>(
+                'ImmunizationRecommendationRecommendation.seriesDoses[x]',
+                [seriesDosesX, seriesDosesPositiveInt, seriesDosesString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -658,7 +663,7 @@ class ImmunizationRecommendationRecommendation extends BackboneElement {
   factory ImmunizationRecommendationRecommendation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationRecommendation.fromJson(json);
     } else {
@@ -1203,7 +1208,7 @@ class ImmunizationRecommendationDateCriterion extends BackboneElement {
   factory ImmunizationRecommendationDateCriterion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImmunizationRecommendationDateCriterion.fromJson(json);
     } else {

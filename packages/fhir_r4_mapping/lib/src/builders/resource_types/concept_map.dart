@@ -8,6 +8,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ConceptMapTarget,
         ConceptMapUnmapped,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -52,8 +54,12 @@ class ConceptMapBuilder extends CanonicalResourceBuilder {
     FhirUriBuilder? targetUri,
     FhirCanonicalBuilder? targetCanonical,
     this.group,
-  })  : sourceX = sourceX ?? sourceUri ?? sourceCanonical,
-        targetX = targetX ?? targetUri ?? targetCanonical,
+  })  : sourceX = singleChoice<SourceXConceptMapBuilder>(
+            'ConceptMapBuilder.source[x]',
+            [sourceX, sourceUri, sourceCanonical]),
+        targetX = singleChoice<TargetXConceptMapBuilder>(
+            'ConceptMapBuilder.target[x]',
+            [targetX, targetUri, targetCanonical]),
         super(
           objectPath: 'ConceptMap',
           resourceType: R4ResourceType.ConceptMap,
@@ -292,7 +298,7 @@ class ConceptMapBuilder extends CanonicalResourceBuilder {
   factory ConceptMapBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapBuilder.fromJson(json);
     } else {
@@ -1429,8 +1435,14 @@ class ConceptMapBuilder extends CanonicalResourceBuilder {
       jurisdiction: jurisdiction ?? this.jurisdiction,
       purpose: purpose ?? this.purpose,
       copyright: copyright ?? this.copyright,
-      sourceX: sourceX ?? sourceUri ?? sourceCanonical ?? this.sourceX,
-      targetX: targetX ?? targetUri ?? targetCanonical ?? this.targetX,
+      sourceX: singleChoice<SourceXConceptMapBuilder>(
+              'ConceptMapBuilder.source[x]',
+              [sourceX, sourceUri, sourceCanonical]) ??
+          this.sourceX,
+      targetX: singleChoice<TargetXConceptMapBuilder>(
+              'ConceptMapBuilder.target[x]',
+              [targetX, targetUri, targetCanonical]) ??
+          this.targetX,
       group: group ?? this.group,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -1750,7 +1762,7 @@ class ConceptMapGroupBuilder extends BackboneElementBuilder {
   factory ConceptMapGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapGroupBuilder.fromJson(json);
     } else {
@@ -2399,7 +2411,7 @@ class ConceptMapElementBuilder extends BackboneElementBuilder {
   factory ConceptMapElementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapElementBuilder.fromJson(json);
     } else {
@@ -2945,7 +2957,7 @@ class ConceptMapTargetBuilder extends BackboneElementBuilder {
   factory ConceptMapTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapTargetBuilder.fromJson(json);
     } else {
@@ -3615,7 +3627,7 @@ class ConceptMapDependsOnBuilder extends BackboneElementBuilder {
   factory ConceptMapDependsOnBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapDependsOnBuilder.fromJson(json);
     } else {
@@ -4195,7 +4207,7 @@ class ConceptMapUnmappedBuilder extends BackboneElementBuilder {
   factory ConceptMapUnmappedBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConceptMapUnmappedBuilder.fromJson(json);
     } else {

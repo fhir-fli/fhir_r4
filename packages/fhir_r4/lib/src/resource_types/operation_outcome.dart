@@ -116,7 +116,7 @@ class OperationOutcome extends DomainResource {
   factory OperationOutcome.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationOutcome.fromJson(json);
     } else {
@@ -497,7 +497,7 @@ class OperationOutcomeIssue extends BackboneElement {
   factory OperationOutcomeIssue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationOutcomeIssue.fromJson(json);
     } else {

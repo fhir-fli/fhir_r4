@@ -241,7 +241,7 @@ class ImplementationGuide extends CanonicalResource {
   factory ImplementationGuide.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuide.fromJson(json);
     } else {
@@ -937,7 +937,7 @@ class ImplementationGuideDependsOn extends BackboneElement {
   factory ImplementationGuideDependsOn.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideDependsOn.fromJson(json);
     } else {
@@ -1258,7 +1258,7 @@ class ImplementationGuideGlobal extends BackboneElement {
   factory ImplementationGuideGlobal.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideGlobal.fromJson(json);
     } else {
@@ -1581,7 +1581,7 @@ class ImplementationGuideDefinition extends BackboneElement {
   factory ImplementationGuideDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideDefinition.fromJson(json);
     } else {
@@ -1943,7 +1943,7 @@ class ImplementationGuideGrouping extends BackboneElement {
   factory ImplementationGuideGrouping.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideGrouping.fromJson(json);
     } else {
@@ -2170,7 +2170,7 @@ class ImplementationGuideResource extends BackboneElement {
   /// Primary constructor for
   /// [ImplementationGuideResource]
 
-  const ImplementationGuideResource({
+  ImplementationGuideResource({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2183,7 +2183,9 @@ class ImplementationGuideResource extends BackboneElement {
     FhirCanonical? exampleCanonical,
     this.groupingId,
     super.disallowExtensions,
-  })  : exampleX = exampleX ?? exampleBoolean ?? exampleCanonical,
+  })  : exampleX = singleChoice<ExampleXImplementationGuideResource>(
+            'ImplementationGuideResource.example[x]',
+            [exampleX, exampleBoolean, exampleCanonical]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2276,7 +2278,7 @@ class ImplementationGuideResource extends BackboneElement {
   factory ImplementationGuideResource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideResource.fromJson(json);
     } else {
@@ -2697,7 +2699,7 @@ class ImplementationGuidePage extends BackboneElement {
   factory ImplementationGuidePage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuidePage.fromJson(json);
     } else {
@@ -3048,7 +3050,7 @@ class ImplementationGuideParameter extends BackboneElement {
   factory ImplementationGuideParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideParameter.fromJson(json);
     } else {
@@ -3353,7 +3355,7 @@ class ImplementationGuideTemplate extends BackboneElement {
   factory ImplementationGuideTemplate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideTemplate.fromJson(json);
     } else {
@@ -3692,7 +3694,7 @@ class ImplementationGuideManifest extends BackboneElement {
   factory ImplementationGuideManifest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideManifest.fromJson(json);
     } else {
@@ -3981,7 +3983,7 @@ class ImplementationGuideResource1 extends BackboneElement {
   /// Primary constructor for
   /// [ImplementationGuideResource1]
 
-  const ImplementationGuideResource1({
+  ImplementationGuideResource1({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3991,7 +3993,9 @@ class ImplementationGuideResource1 extends BackboneElement {
     FhirCanonical? exampleCanonical,
     this.relativePath,
     super.disallowExtensions,
-  })  : exampleX = exampleX ?? exampleBoolean ?? exampleCanonical,
+  })  : exampleX = singleChoice<ExampleXImplementationGuideResource1>(
+            'ImplementationGuideResource1.example[x]',
+            [exampleX, exampleBoolean, exampleCanonical]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -4069,7 +4073,7 @@ class ImplementationGuideResource1 extends BackboneElement {
   factory ImplementationGuideResource1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuideResource1.fromJson(json);
     } else {
@@ -4417,7 +4421,7 @@ class ImplementationGuidePage1 extends BackboneElement {
   factory ImplementationGuidePage1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImplementationGuidePage1.fromJson(json);
     } else {

@@ -13,7 +13,7 @@ class ResearchDefinition extends DomainResource {
   /// Primary constructor for
   /// [ResearchDefinition]
 
-  const ResearchDefinition({
+  ResearchDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -58,7 +58,9 @@ class ResearchDefinition extends DomainResource {
     this.exposure,
     this.exposureAlternative,
     this.outcome,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXResearchDefinition>(
+            'ResearchDefinition.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R4ResourceType.ResearchDefinition,
         );
@@ -339,7 +341,7 @@ class ResearchDefinition extends DomainResource {
   factory ResearchDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchDefinition.fromJson(json);
     } else {

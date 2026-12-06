@@ -1,6 +1,6 @@
 name: fhir_r4_cds_hooks
 description: CDS Hooks 2.0 client and service support for FHIR R4B.
-version: 0.14.1
+version: 0.15.0
 homepage: https://www.fhirfli.dev/
 repository: https://github.com/fhir-fli/fhir_r4
 issue_tracker: https://github.com/fhir-fli/fhir_r4/issues
@@ -26,7 +26,8 @@ environment:
 
 dependencies:
   fhir_cds_hooks: ^0.13.0
-  fhir_r4: ^0.14.0
+  fhir_r4: ^0.15.0
 
 dev_dependencies:
+  test: ^1.29.0
   very_good_analysis: ^10.0.0

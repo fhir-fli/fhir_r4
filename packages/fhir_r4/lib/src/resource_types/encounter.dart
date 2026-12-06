@@ -273,7 +273,7 @@ class Encounter extends DomainResource {
   factory Encounter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Encounter.fromJson(json);
     } else {
@@ -1076,7 +1076,7 @@ class EncounterStatusHistory extends BackboneElement {
   factory EncounterStatusHistory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterStatusHistory.fromJson(json);
     } else {
@@ -1379,7 +1379,7 @@ class EncounterClassHistory extends BackboneElement {
   factory EncounterClassHistory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterClassHistory.fromJson(json);
     } else {
@@ -1683,7 +1683,7 @@ class EncounterParticipant extends BackboneElement {
   factory EncounterParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterParticipant.fromJson(json);
     } else {
@@ -2010,7 +2010,7 @@ class EncounterDiagnosis extends BackboneElement {
   factory EncounterDiagnosis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterDiagnosis.fromJson(json);
     } else {
@@ -2379,7 +2379,7 @@ class EncounterHospitalization extends BackboneElement {
   factory EncounterHospitalization.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterHospitalization.fromJson(json);
     } else {
@@ -2825,7 +2825,7 @@ class EncounterLocation extends BackboneElement {
   factory EncounterLocation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EncounterLocation.fromJson(json);
     } else {

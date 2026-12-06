@@ -178,7 +178,7 @@ class Person extends DomainResource {
   factory Person.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Person.fromJson(json);
     } else {
@@ -707,7 +707,7 @@ class PersonLink extends BackboneElement {
   factory PersonLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonLink.fromJson(json);
     } else {

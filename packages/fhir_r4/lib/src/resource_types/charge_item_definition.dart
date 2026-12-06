@@ -263,7 +263,7 @@ class ChargeItemDefinition extends DomainResource {
   factory ChargeItemDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinition.fromJson(json);
     } else {
@@ -1087,7 +1087,7 @@ class ChargeItemDefinitionApplicability extends BackboneElement {
   factory ChargeItemDefinitionApplicability.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionApplicability.fromJson(json);
     } else {
@@ -1419,7 +1419,7 @@ class ChargeItemDefinitionPropertyGroup extends BackboneElement {
   factory ChargeItemDefinitionPropertyGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPropertyGroup.fromJson(json);
     } else {
@@ -1743,7 +1743,7 @@ class ChargeItemDefinitionPriceComponent extends BackboneElement {
   factory ChargeItemDefinitionPriceComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPriceComponent.fromJson(json);
     } else {

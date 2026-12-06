@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         VerificationResultAttestation,
         VerificationResultPrimarySource,
         VerificationResultValidator,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -251,7 +253,7 @@ class VerificationResultBuilder extends DomainResourceBuilder {
   factory VerificationResultBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultBuilder.fromJson(json);
     } else {
@@ -1446,7 +1448,7 @@ class VerificationResultPrimarySourceBuilder extends BackboneElementBuilder {
   factory VerificationResultPrimarySourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultPrimarySourceBuilder.fromJson(json);
     } else {
@@ -2138,7 +2140,7 @@ class VerificationResultAttestationBuilder extends BackboneElementBuilder {
   factory VerificationResultAttestationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultAttestationBuilder.fromJson(json);
     } else {
@@ -2833,7 +2835,7 @@ class VerificationResultValidatorBuilder extends BackboneElementBuilder {
   factory VerificationResultValidatorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VerificationResultValidatorBuilder.fromJson(json);
     } else {

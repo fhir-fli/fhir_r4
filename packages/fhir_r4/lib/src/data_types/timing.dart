@@ -122,7 +122,7 @@ class Timing extends BackboneType
   factory Timing.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Timing.fromJson(json);
     } else {
@@ -370,7 +370,7 @@ class TimingRepeat extends Element {
   /// Primary constructor for
   /// [TimingRepeat]
 
-  const TimingRepeat({
+  TimingRepeat({
     super.id,
     super.extension_,
     BoundsXTimingRepeat? boundsX,
@@ -392,7 +392,8 @@ class TimingRepeat extends Element {
     this.when,
     this.offset,
     super.disallowExtensions,
-  }) : boundsX = boundsX ?? boundsDuration ?? boundsRange ?? boundsPeriod;
+  }) : boundsX = singleChoice<BoundsXTimingRepeat>('TimingRepeat.bounds[x]',
+            [boundsX, boundsDuration, boundsRange, boundsPeriod]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory TimingRepeat.fromJson(
@@ -522,7 +523,7 @@ class TimingRepeat extends Element {
   factory TimingRepeat.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TimingRepeat.fromJson(json);
     } else {

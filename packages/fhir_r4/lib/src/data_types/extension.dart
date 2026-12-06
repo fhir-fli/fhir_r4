@@ -10,7 +10,7 @@ class FhirExtension extends DataType {
   /// Primary constructor for
   /// [FhirExtension]
 
-  const FhirExtension({
+  FhirExtension({
     super.id,
     super.extension_,
     required this.url,
@@ -67,58 +67,60 @@ class FhirExtension extends DataType {
     UsageContext? valueUsageContext,
     Dosage? valueDosage,
     super.disallowExtensions,
-  }) : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueContributor ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueDosage;
+  }) : valueX = singleChoice<ValueXExtension>('FhirExtension.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueContributor,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueDosage
+        ]);
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
   factory FhirExtension.fromJson(
@@ -231,7 +233,7 @@ class FhirExtension extends DataType {
   factory FhirExtension.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirExtension.fromJson(json);
     } else {

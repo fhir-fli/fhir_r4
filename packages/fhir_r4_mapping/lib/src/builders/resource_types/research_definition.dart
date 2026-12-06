@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show R4ResourceType, ResearchDefinition, yamlMapToJson, yamlToJson;
+    show
+        R4ResourceType,
+        ResearchDefinition,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -58,7 +64,9 @@ class ResearchDefinitionBuilder extends DomainResourceBuilder {
     this.exposure,
     this.exposureAlternative,
     this.outcome,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXResearchDefinitionBuilder>(
+            'ResearchDefinitionBuilder.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           objectPath: 'ResearchDefinition',
           resourceType: R4ResourceType.ResearchDefinition,
@@ -416,7 +424,7 @@ class ResearchDefinitionBuilder extends DomainResourceBuilder {
   factory ResearchDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchDefinitionBuilder.fromJson(json);
     } else {
@@ -2174,9 +2182,9 @@ class ResearchDefinitionBuilder extends DomainResourceBuilder {
       subtitle: subtitle ?? this.subtitle,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
-      subjectX: subjectX ??
-          subjectCodeableConcept ??
-          subjectReference ??
+      subjectX: singleChoice<SubjectXResearchDefinitionBuilder>(
+              'ResearchDefinitionBuilder.subject[x]',
+              [subjectX, subjectCodeableConcept, subjectReference]) ??
           this.subjectX,
       date: date ?? this.date,
       publisher: publisher ?? this.publisher,

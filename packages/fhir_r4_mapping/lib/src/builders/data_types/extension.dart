@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
-    show FhirExtension, yamlMapToJson, yamlToJson;
+    show FhirExtension, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -68,58 +68,61 @@ class FhirExtensionBuilder extends DataTypeBuilder {
     DosageBuilder? valueDosage,
     super.disallowExtensions,
     super.objectPath = 'FhirExtensionBuilder',
-  }) : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueContributor ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueDosage;
+  }) : valueX = singleChoice<ValueXExtensionBuilder>(
+            'FhirExtensionBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueContributor,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueDosage
+        ]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -245,7 +248,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
   factory FhirExtensionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirExtensionBuilder.fromJson(json);
     } else {
@@ -2015,58 +2018,61 @@ class FhirExtensionBuilder extends DataTypeBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       url: url ?? this.url,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueContributor ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueDosage ??
+      valueX: singleChoice<ValueXExtensionBuilder>(
+              'FhirExtensionBuilder.value[x]', [
+            valueX,
+            valueBase64Binary,
+            valueBoolean,
+            valueCanonical,
+            valueCode,
+            valueDate,
+            valueDateTime,
+            valueDecimal,
+            valueId,
+            valueInstant,
+            valueInteger,
+            valueMarkdown,
+            valueOid,
+            valuePositiveInt,
+            valueString,
+            valueTime,
+            valueUnsignedInt,
+            valueUri,
+            valueUrl,
+            valueUuid,
+            valueAddress,
+            valueAge,
+            valueAnnotation,
+            valueAttachment,
+            valueCodeableConcept,
+            valueCodeableReference,
+            valueCoding,
+            valueContactPoint,
+            valueCount,
+            valueDistance,
+            valueDuration,
+            valueHumanName,
+            valueIdentifier,
+            valueMoney,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueRatioRange,
+            valueReference,
+            valueSampledData,
+            valueSignature,
+            valueTiming,
+            valueContactDetail,
+            valueContributor,
+            valueDataRequirement,
+            valueExpression,
+            valueParameterDefinition,
+            valueRelatedArtifact,
+            valueTriggerDefinition,
+            valueUsageContext,
+            valueDosage
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

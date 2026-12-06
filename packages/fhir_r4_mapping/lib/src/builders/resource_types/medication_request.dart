@@ -6,6 +6,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         MedicationRequestInitialFill,
         MedicationRequestSubstitution,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -67,9 +69,12 @@ class MedicationRequestBuilder extends DomainResourceBuilder {
     this.priorPrescription,
     this.detectedIssue,
     this.eventHistory,
-  })  : reportedX = reportedX ?? reportedBoolean ?? reportedReference,
-        medicationX =
-            medicationX ?? medicationCodeableConcept ?? medicationReference,
+  })  : reportedX = singleChoice<ReportedXMedicationRequestBuilder>(
+            'MedicationRequestBuilder.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
+        medicationX = singleChoice<MedicationXMedicationRequestBuilder>(
+            'MedicationRequestBuilder.medication[x]',
+            [medicationX, medicationCodeableConcept, medicationReference]),
         super(
           objectPath: 'MedicationRequest',
           resourceType: R4ResourceType.MedicationRequest,
@@ -427,7 +432,7 @@ class MedicationRequestBuilder extends DomainResourceBuilder {
   factory MedicationRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestBuilder.fromJson(json);
     } else {
@@ -2072,11 +2077,13 @@ class MedicationRequestBuilder extends DomainResourceBuilder {
       category: category ?? this.category,
       priority: priority ?? this.priority,
       doNotPerform: doNotPerform ?? this.doNotPerform,
-      reportedX:
-          reportedX ?? reportedBoolean ?? reportedReference ?? this.reportedX,
-      medicationX: medicationX ??
-          medicationCodeableConcept ??
-          medicationReference ??
+      reportedX: singleChoice<ReportedXMedicationRequestBuilder>(
+              'MedicationRequestBuilder.reported[x]',
+              [reportedX, reportedBoolean, reportedReference]) ??
+          this.reportedX,
+      medicationX: singleChoice<MedicationXMedicationRequestBuilder>(
+              'MedicationRequestBuilder.medication[x]',
+              [medicationX, medicationCodeableConcept, medicationReference]) ??
           this.medicationX,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
@@ -2512,7 +2519,7 @@ class MedicationRequestDispenseRequestBuilder extends BackboneElementBuilder {
   factory MedicationRequestDispenseRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestDispenseRequestBuilder.fromJson(json);
     } else {
@@ -3153,7 +3160,7 @@ class MedicationRequestInitialFillBuilder extends BackboneElementBuilder {
   factory MedicationRequestInitialFillBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestInitialFillBuilder.fromJson(json);
     } else {
@@ -3516,7 +3523,9 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? allowedCodeableConcept,
     this.reason,
     super.disallowExtensions,
-  })  : allowedX = allowedX ?? allowedBoolean ?? allowedCodeableConcept,
+  })  : allowedX = singleChoice<AllowedXMedicationRequestSubstitutionBuilder>(
+            'MedicationRequestSubstitutionBuilder.allowed[x]',
+            [allowedX, allowedBoolean, allowedCodeableConcept]),
         super(
           objectPath: 'MedicationRequest.substitution',
         );
@@ -3608,7 +3617,7 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
   factory MedicationRequestSubstitutionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestSubstitutionBuilder.fromJson(json);
     } else {
@@ -3962,8 +3971,10 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      allowedX:
-          allowedX ?? allowedBoolean ?? allowedCodeableConcept ?? this.allowedX,
+      allowedX: singleChoice<AllowedXMedicationRequestSubstitutionBuilder>(
+              'MedicationRequestSubstitutionBuilder.allowed[x]',
+              [allowedX, allowedBoolean, allowedCodeableConcept]) ??
+          this.allowedX,
       reason: reason ?? this.reason,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

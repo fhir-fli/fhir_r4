@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         CoverageEligibilityRequestItem,
         CoverageEligibilityRequestSupportingInfo,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -47,7 +49,9 @@ class CoverageEligibilityRequestBuilder extends DomainResourceBuilder {
     this.supportingInfo,
     this.insurance,
     this.item,
-  })  : servicedX = servicedX ?? servicedDate ?? servicedPeriod,
+  })  : servicedX = singleChoice<ServicedXCoverageEligibilityRequestBuilder>(
+            'CoverageEligibilityRequestBuilder.serviced[x]',
+            [servicedX, servicedDate, servicedPeriod]),
         super(
           objectPath: 'CoverageEligibilityRequest',
           resourceType: R4ResourceType.CoverageEligibilityRequest,
@@ -266,7 +270,7 @@ class CoverageEligibilityRequestBuilder extends DomainResourceBuilder {
   factory CoverageEligibilityRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestBuilder.fromJson(json);
     } else {
@@ -1202,7 +1206,10 @@ class CoverageEligibilityRequestBuilder extends DomainResourceBuilder {
       priority: priority ?? this.priority,
       purpose: purpose ?? this.purpose,
       patient: patient ?? this.patient,
-      servicedX: servicedX ?? servicedDate ?? servicedPeriod ?? this.servicedX,
+      servicedX: singleChoice<ServicedXCoverageEligibilityRequestBuilder>(
+              'CoverageEligibilityRequestBuilder.serviced[x]',
+              [servicedX, servicedDate, servicedPeriod]) ??
+          this.servicedX,
       created: created ?? this.created,
       enterer: enterer ?? this.enterer,
       provider: provider ?? this.provider,
@@ -1484,7 +1491,7 @@ class CoverageEligibilityRequestSupportingInfoBuilder
   factory CoverageEligibilityRequestSupportingInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestSupportingInfoBuilder.fromJson(json);
     } else {
@@ -2005,7 +2012,7 @@ class CoverageEligibilityRequestInsuranceBuilder
   factory CoverageEligibilityRequestInsuranceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestInsuranceBuilder.fromJson(json);
     } else {
@@ -2583,7 +2590,7 @@ class CoverageEligibilityRequestItemBuilder extends BackboneElementBuilder {
   factory CoverageEligibilityRequestItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestItemBuilder.fromJson(json);
     } else {
@@ -3289,7 +3296,9 @@ class CoverageEligibilityRequestDiagnosisBuilder
     ReferenceBuilder? diagnosisReference,
     super.disallowExtensions,
   })  : diagnosisX =
-            diagnosisX ?? diagnosisCodeableConcept ?? diagnosisReference,
+            singleChoice<DiagnosisXCoverageEligibilityRequestDiagnosisBuilder>(
+                'CoverageEligibilityRequestDiagnosisBuilder.diagnosis[x]',
+                [diagnosisX, diagnosisCodeableConcept, diagnosisReference]),
         super(
           objectPath: 'CoverageEligibilityRequest.item.diagnosis',
         );
@@ -3373,7 +3382,7 @@ class CoverageEligibilityRequestDiagnosisBuilder
   factory CoverageEligibilityRequestDiagnosisBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CoverageEligibilityRequestDiagnosisBuilder.fromJson(json);
     } else {
@@ -3701,10 +3710,11 @@ class CoverageEligibilityRequestDiagnosisBuilder
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      diagnosisX: diagnosisX ??
-          diagnosisCodeableConcept ??
-          diagnosisReference ??
-          this.diagnosisX,
+      diagnosisX:
+          singleChoice<DiagnosisXCoverageEligibilityRequestDiagnosisBuilder>(
+                  'CoverageEligibilityRequestDiagnosisBuilder.diagnosis[x]',
+                  [diagnosisX, diagnosisCodeableConcept, diagnosisReference]) ??
+              this.diagnosisX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

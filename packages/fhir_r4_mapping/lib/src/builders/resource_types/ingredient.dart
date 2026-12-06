@@ -7,6 +7,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         IngredientStrength,
         IngredientSubstance,
         R4ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -207,7 +209,7 @@ class IngredientBuilder extends DomainResourceBuilder {
   factory IngredientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientBuilder.fromJson(json);
     } else {
@@ -1100,7 +1102,7 @@ class IngredientManufacturerBuilder extends BackboneElementBuilder {
   factory IngredientManufacturerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientManufacturerBuilder.fromJson(json);
     } else {
@@ -1567,7 +1569,7 @@ class IngredientSubstanceBuilder extends BackboneElementBuilder {
   factory IngredientSubstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientSubstanceBuilder.fromJson(json);
     } else {
@@ -1949,10 +1951,12 @@ class IngredientStrengthBuilder extends BackboneElementBuilder {
     this.country,
     this.referenceStrength,
     super.disallowExtensions,
-  })  : presentationX =
-            presentationX ?? presentationRatio ?? presentationRatioRange,
-        concentrationX =
-            concentrationX ?? concentrationRatio ?? concentrationRatioRange,
+  })  : presentationX = singleChoice<PresentationXIngredientStrengthBuilder>(
+            'IngredientStrengthBuilder.presentation[x]',
+            [presentationX, presentationRatio, presentationRatioRange]),
+        concentrationX = singleChoice<ConcentrationXIngredientStrengthBuilder>(
+            'IngredientStrengthBuilder.concentration[x]',
+            [concentrationX, concentrationRatio, concentrationRatioRange]),
         super(
           objectPath: 'Ingredient.substance.strength',
         );
@@ -2082,7 +2086,7 @@ class IngredientStrengthBuilder extends BackboneElementBuilder {
   factory IngredientStrengthBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientStrengthBuilder.fromJson(json);
     } else {
@@ -2706,14 +2710,14 @@ class IngredientStrengthBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      presentationX: presentationX ??
-          presentationRatio ??
-          presentationRatioRange ??
+      presentationX: singleChoice<PresentationXIngredientStrengthBuilder>(
+              'IngredientStrengthBuilder.presentation[x]',
+              [presentationX, presentationRatio, presentationRatioRange]) ??
           this.presentationX,
       textPresentation: textPresentation ?? this.textPresentation,
-      concentrationX: concentrationX ??
-          concentrationRatio ??
-          concentrationRatioRange ??
+      concentrationX: singleChoice<ConcentrationXIngredientStrengthBuilder>(
+              'IngredientStrengthBuilder.concentration[x]',
+              [concentrationX, concentrationRatio, concentrationRatioRange]) ??
           this.concentrationX,
       textConcentration: textConcentration ?? this.textConcentration,
       measurementPoint: measurementPoint ?? this.measurementPoint,
@@ -2832,7 +2836,9 @@ class IngredientReferenceStrengthBuilder extends BackboneElementBuilder {
     this.measurementPoint,
     this.country,
     super.disallowExtensions,
-  })  : strengthX = strengthX ?? strengthRatio ?? strengthRatioRange,
+  })  : strengthX = singleChoice<StrengthXIngredientReferenceStrengthBuilder>(
+            'IngredientReferenceStrengthBuilder.strength[x]',
+            [strengthX, strengthRatio, strengthRatioRange]),
         super(
           objectPath: 'Ingredient.substance.strength.referenceStrength',
         );
@@ -2940,7 +2946,7 @@ class IngredientReferenceStrengthBuilder extends BackboneElementBuilder {
   factory IngredientReferenceStrengthBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return IngredientReferenceStrengthBuilder.fromJson(json);
     } else {
@@ -3364,8 +3370,10 @@ class IngredientReferenceStrengthBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       substance: substance ?? this.substance,
-      strengthX:
-          strengthX ?? strengthRatio ?? strengthRatioRange ?? this.strengthX,
+      strengthX: singleChoice<StrengthXIngredientReferenceStrengthBuilder>(
+              'IngredientReferenceStrengthBuilder.strength[x]',
+              [strengthX, strengthRatio, strengthRatioRange]) ??
+          this.strengthX,
       measurementPoint: measurementPoint ?? this.measurementPoint,
       country: country ?? this.country,
     )..objectPath = newObjectPath;

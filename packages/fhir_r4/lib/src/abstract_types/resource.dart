@@ -47,7 +47,7 @@ abstract class Resource extends FhirBase {
   /// Acts like a constructor, returns a [Resource], accepts a
   /// [String] as an argument, mostly because I got tired of typing it out
   static T fromJsonString<T extends Resource>(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return resourceFromJson(json) as T;
     } else {

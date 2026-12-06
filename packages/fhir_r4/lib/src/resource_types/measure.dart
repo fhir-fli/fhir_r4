@@ -10,7 +10,7 @@ class Measure extends CanonicalResource {
   /// Primary constructor for
   /// [Measure]
 
-  const Measure({
+  Measure({
     super.id,
     super.meta,
     super.implicitRules,
@@ -62,7 +62,8 @@ class Measure extends CanonicalResource {
     this.guidance,
     this.group,
     this.supplementalData,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXMeasure>('Measure.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R4ResourceType.Measure,
         );
@@ -384,7 +385,7 @@ class Measure extends CanonicalResource {
   factory Measure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Measure.fromJson(json);
     } else {
@@ -1541,7 +1542,7 @@ class MeasureGroup extends BackboneElement {
   factory MeasureGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureGroup.fromJson(json);
     } else {
@@ -1889,7 +1890,7 @@ class MeasurePopulation extends BackboneElement {
   factory MeasurePopulation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasurePopulation.fromJson(json);
     } else {
@@ -2223,7 +2224,7 @@ class MeasureStratifier extends BackboneElement {
   factory MeasureStratifier.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureStratifier.fromJson(json);
     } else {
@@ -2576,7 +2577,7 @@ class MeasureComponent extends BackboneElement {
   factory MeasureComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureComponent.fromJson(json);
     } else {
@@ -2915,7 +2916,7 @@ class MeasureSupplementalData extends BackboneElement {
   factory MeasureSupplementalData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureSupplementalData.fromJson(json);
     } else {

@@ -10,6 +10,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         ElementDefinitionMapping,
         ElementDefinitionSlicing,
         ElementDefinitionType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -233,182 +235,197 @@ class ElementDefinitionBuilder extends BackboneTypeBuilder {
     this.mapping,
     super.disallowExtensions,
     super.objectPath = 'ElementDefinitionBuilder',
-  })  : defaultValueX = defaultValueX ??
-            defaultValueBase64Binary ??
-            defaultValueBoolean ??
-            defaultValueCanonical ??
-            defaultValueCode ??
-            defaultValueDate ??
-            defaultValueDateTime ??
-            defaultValueDecimal ??
-            defaultValueId ??
-            defaultValueInstant ??
-            defaultValueInteger ??
-            defaultValueMarkdown ??
-            defaultValueOid ??
-            defaultValuePositiveInt ??
-            defaultValueString ??
-            defaultValueTime ??
-            defaultValueUnsignedInt ??
-            defaultValueUri ??
-            defaultValueUrl ??
-            defaultValueUuid ??
-            defaultValueAddress ??
-            defaultValueAge ??
-            defaultValueAnnotation ??
-            defaultValueAttachment ??
-            defaultValueCodeableConcept ??
-            defaultValueCodeableReference ??
-            defaultValueCoding ??
-            defaultValueContactPoint ??
-            defaultValueCount ??
-            defaultValueDistance ??
-            defaultValueDuration ??
-            defaultValueHumanName ??
-            defaultValueIdentifier ??
-            defaultValueMoney ??
-            defaultValuePeriod ??
-            defaultValueQuantity ??
-            defaultValueRange ??
-            defaultValueRatio ??
-            defaultValueRatioRange ??
-            defaultValueReference ??
-            defaultValueSampledData ??
-            defaultValueSignature ??
-            defaultValueTiming ??
-            defaultValueContactDetail ??
-            defaultValueContributor ??
-            defaultValueDataRequirement ??
-            defaultValueExpression ??
-            defaultValueParameterDefinition ??
-            defaultValueRelatedArtifact ??
-            defaultValueTriggerDefinition ??
-            defaultValueUsageContext ??
-            defaultValueDosage,
-        fixedX = fixedX ??
-            fixedBase64Binary ??
-            fixedBoolean ??
-            fixedCanonical ??
-            fixedCode ??
-            fixedDate ??
-            fixedDateTime ??
-            fixedDecimal ??
-            fixedId ??
-            fixedInstant ??
-            fixedInteger ??
-            fixedMarkdown ??
-            fixedOid ??
-            fixedPositiveInt ??
-            fixedString ??
-            fixedTime ??
-            fixedUnsignedInt ??
-            fixedUri ??
-            fixedUrl ??
-            fixedUuid ??
-            fixedAddress ??
-            fixedAge ??
-            fixedAnnotation ??
-            fixedAttachment ??
-            fixedCodeableConcept ??
-            fixedCodeableReference ??
-            fixedCoding ??
-            fixedContactPoint ??
-            fixedCount ??
-            fixedDistance ??
-            fixedDuration ??
-            fixedHumanName ??
-            fixedIdentifier ??
-            fixedMoney ??
-            fixedPeriod ??
-            fixedQuantity ??
-            fixedRange ??
-            fixedRatio ??
-            fixedRatioRange ??
-            fixedReference ??
-            fixedSampledData ??
-            fixedSignature ??
-            fixedTiming ??
-            fixedContactDetail ??
-            fixedContributor ??
-            fixedDataRequirement ??
-            fixedExpression ??
-            fixedParameterDefinition ??
-            fixedRelatedArtifact ??
-            fixedTriggerDefinition ??
-            fixedUsageContext ??
-            fixedDosage,
-        patternX = patternX ??
-            patternBase64Binary ??
-            patternBoolean ??
-            patternCanonical ??
-            patternCode ??
-            patternDate ??
-            patternDateTime ??
-            patternDecimal ??
-            patternId ??
-            patternInstant ??
-            patternInteger ??
-            patternMarkdown ??
-            patternOid ??
-            patternPositiveInt ??
-            patternString ??
-            patternTime ??
-            patternUnsignedInt ??
-            patternUri ??
-            patternUrl ??
-            patternUuid ??
-            patternAddress ??
-            patternAge ??
-            patternAnnotation ??
-            patternAttachment ??
-            patternCodeableConcept ??
-            patternCodeableReference ??
-            patternCoding ??
-            patternContactPoint ??
-            patternCount ??
-            patternDistance ??
-            patternDuration ??
-            patternHumanName ??
-            patternIdentifier ??
-            patternMoney ??
-            patternPeriod ??
-            patternQuantity ??
-            patternRange ??
-            patternRatio ??
-            patternRatioRange ??
-            patternReference ??
-            patternSampledData ??
-            patternSignature ??
-            patternTiming ??
-            patternContactDetail ??
-            patternContributor ??
-            patternDataRequirement ??
-            patternExpression ??
-            patternParameterDefinition ??
-            patternRelatedArtifact ??
-            patternTriggerDefinition ??
-            patternUsageContext ??
-            patternDosage,
-        minValueX = minValueX ??
-            minValueDate ??
-            minValueDateTime ??
-            minValueInstant ??
-            minValueTime ??
-            minValueDecimal ??
-            minValueInteger ??
-            minValuePositiveInt ??
-            minValueUnsignedInt ??
-            minValueQuantity,
-        maxValueX = maxValueX ??
-            maxValueDate ??
-            maxValueDateTime ??
-            maxValueInstant ??
-            maxValueTime ??
-            maxValueDecimal ??
-            maxValueInteger ??
-            maxValuePositiveInt ??
-            maxValueUnsignedInt ??
-            maxValueQuantity;
+  })  : defaultValueX = singleChoice<DefaultValueXElementDefinitionBuilder>(
+            'ElementDefinitionBuilder.defaultValue[x]', [
+          defaultValueX,
+          defaultValueBase64Binary,
+          defaultValueBoolean,
+          defaultValueCanonical,
+          defaultValueCode,
+          defaultValueDate,
+          defaultValueDateTime,
+          defaultValueDecimal,
+          defaultValueId,
+          defaultValueInstant,
+          defaultValueInteger,
+          defaultValueMarkdown,
+          defaultValueOid,
+          defaultValuePositiveInt,
+          defaultValueString,
+          defaultValueTime,
+          defaultValueUnsignedInt,
+          defaultValueUri,
+          defaultValueUrl,
+          defaultValueUuid,
+          defaultValueAddress,
+          defaultValueAge,
+          defaultValueAnnotation,
+          defaultValueAttachment,
+          defaultValueCodeableConcept,
+          defaultValueCodeableReference,
+          defaultValueCoding,
+          defaultValueContactPoint,
+          defaultValueCount,
+          defaultValueDistance,
+          defaultValueDuration,
+          defaultValueHumanName,
+          defaultValueIdentifier,
+          defaultValueMoney,
+          defaultValuePeriod,
+          defaultValueQuantity,
+          defaultValueRange,
+          defaultValueRatio,
+          defaultValueRatioRange,
+          defaultValueReference,
+          defaultValueSampledData,
+          defaultValueSignature,
+          defaultValueTiming,
+          defaultValueContactDetail,
+          defaultValueContributor,
+          defaultValueDataRequirement,
+          defaultValueExpression,
+          defaultValueParameterDefinition,
+          defaultValueRelatedArtifact,
+          defaultValueTriggerDefinition,
+          defaultValueUsageContext,
+          defaultValueDosage
+        ]),
+        fixedX = singleChoice<FixedXElementDefinitionBuilder>(
+            'ElementDefinitionBuilder.fixed[x]', [
+          fixedX,
+          fixedBase64Binary,
+          fixedBoolean,
+          fixedCanonical,
+          fixedCode,
+          fixedDate,
+          fixedDateTime,
+          fixedDecimal,
+          fixedId,
+          fixedInstant,
+          fixedInteger,
+          fixedMarkdown,
+          fixedOid,
+          fixedPositiveInt,
+          fixedString,
+          fixedTime,
+          fixedUnsignedInt,
+          fixedUri,
+          fixedUrl,
+          fixedUuid,
+          fixedAddress,
+          fixedAge,
+          fixedAnnotation,
+          fixedAttachment,
+          fixedCodeableConcept,
+          fixedCodeableReference,
+          fixedCoding,
+          fixedContactPoint,
+          fixedCount,
+          fixedDistance,
+          fixedDuration,
+          fixedHumanName,
+          fixedIdentifier,
+          fixedMoney,
+          fixedPeriod,
+          fixedQuantity,
+          fixedRange,
+          fixedRatio,
+          fixedRatioRange,
+          fixedReference,
+          fixedSampledData,
+          fixedSignature,
+          fixedTiming,
+          fixedContactDetail,
+          fixedContributor,
+          fixedDataRequirement,
+          fixedExpression,
+          fixedParameterDefinition,
+          fixedRelatedArtifact,
+          fixedTriggerDefinition,
+          fixedUsageContext,
+          fixedDosage
+        ]),
+        patternX = singleChoice<PatternXElementDefinitionBuilder>(
+            'ElementDefinitionBuilder.pattern[x]', [
+          patternX,
+          patternBase64Binary,
+          patternBoolean,
+          patternCanonical,
+          patternCode,
+          patternDate,
+          patternDateTime,
+          patternDecimal,
+          patternId,
+          patternInstant,
+          patternInteger,
+          patternMarkdown,
+          patternOid,
+          patternPositiveInt,
+          patternString,
+          patternTime,
+          patternUnsignedInt,
+          patternUri,
+          patternUrl,
+          patternUuid,
+          patternAddress,
+          patternAge,
+          patternAnnotation,
+          patternAttachment,
+          patternCodeableConcept,
+          patternCodeableReference,
+          patternCoding,
+          patternContactPoint,
+          patternCount,
+          patternDistance,
+          patternDuration,
+          patternHumanName,
+          patternIdentifier,
+          patternMoney,
+          patternPeriod,
+          patternQuantity,
+          patternRange,
+          patternRatio,
+          patternRatioRange,
+          patternReference,
+          patternSampledData,
+          patternSignature,
+          patternTiming,
+          patternContactDetail,
+          patternContributor,
+          patternDataRequirement,
+          patternExpression,
+          patternParameterDefinition,
+          patternRelatedArtifact,
+          patternTriggerDefinition,
+          patternUsageContext,
+          patternDosage
+        ]),
+        minValueX = singleChoice<MinValueXElementDefinitionBuilder>(
+            'ElementDefinitionBuilder.minValue[x]', [
+          minValueX,
+          minValueDate,
+          minValueDateTime,
+          minValueInstant,
+          minValueTime,
+          minValueDecimal,
+          minValueInteger,
+          minValuePositiveInt,
+          minValueUnsignedInt,
+          minValueQuantity
+        ]),
+        maxValueX = singleChoice<MaxValueXElementDefinitionBuilder>(
+            'ElementDefinitionBuilder.maxValue[x]', [
+          maxValueX,
+          maxValueDate,
+          maxValueDateTime,
+          maxValueInstant,
+          maxValueTime,
+          maxValueDecimal,
+          maxValueInteger,
+          maxValuePositiveInt,
+          maxValueUnsignedInt,
+          maxValueQuantity
+        ]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -879,7 +896,7 @@ class ElementDefinitionBuilder extends BackboneTypeBuilder {
   factory ElementDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionBuilder.fromJson(json);
     } else {
@@ -7597,189 +7614,204 @@ class ElementDefinitionBuilder extends BackboneTypeBuilder {
       base: base ?? this.base,
       contentReference: contentReference ?? this.contentReference,
       type: type ?? this.type,
-      defaultValueX: defaultValueX ??
-          defaultValueBase64Binary ??
-          defaultValueBoolean ??
-          defaultValueCanonical ??
-          defaultValueCode ??
-          defaultValueDate ??
-          defaultValueDateTime ??
-          defaultValueDecimal ??
-          defaultValueId ??
-          defaultValueInstant ??
-          defaultValueInteger ??
-          defaultValueMarkdown ??
-          defaultValueOid ??
-          defaultValuePositiveInt ??
-          defaultValueString ??
-          defaultValueTime ??
-          defaultValueUnsignedInt ??
-          defaultValueUri ??
-          defaultValueUrl ??
-          defaultValueUuid ??
-          defaultValueAddress ??
-          defaultValueAge ??
-          defaultValueAnnotation ??
-          defaultValueAttachment ??
-          defaultValueCodeableConcept ??
-          defaultValueCodeableReference ??
-          defaultValueCoding ??
-          defaultValueContactPoint ??
-          defaultValueCount ??
-          defaultValueDistance ??
-          defaultValueDuration ??
-          defaultValueHumanName ??
-          defaultValueIdentifier ??
-          defaultValueMoney ??
-          defaultValuePeriod ??
-          defaultValueQuantity ??
-          defaultValueRange ??
-          defaultValueRatio ??
-          defaultValueRatioRange ??
-          defaultValueReference ??
-          defaultValueSampledData ??
-          defaultValueSignature ??
-          defaultValueTiming ??
-          defaultValueContactDetail ??
-          defaultValueContributor ??
-          defaultValueDataRequirement ??
-          defaultValueExpression ??
-          defaultValueParameterDefinition ??
-          defaultValueRelatedArtifact ??
-          defaultValueTriggerDefinition ??
-          defaultValueUsageContext ??
-          defaultValueDosage ??
+      defaultValueX: singleChoice<DefaultValueXElementDefinitionBuilder>(
+              'ElementDefinitionBuilder.defaultValue[x]', [
+            defaultValueX,
+            defaultValueBase64Binary,
+            defaultValueBoolean,
+            defaultValueCanonical,
+            defaultValueCode,
+            defaultValueDate,
+            defaultValueDateTime,
+            defaultValueDecimal,
+            defaultValueId,
+            defaultValueInstant,
+            defaultValueInteger,
+            defaultValueMarkdown,
+            defaultValueOid,
+            defaultValuePositiveInt,
+            defaultValueString,
+            defaultValueTime,
+            defaultValueUnsignedInt,
+            defaultValueUri,
+            defaultValueUrl,
+            defaultValueUuid,
+            defaultValueAddress,
+            defaultValueAge,
+            defaultValueAnnotation,
+            defaultValueAttachment,
+            defaultValueCodeableConcept,
+            defaultValueCodeableReference,
+            defaultValueCoding,
+            defaultValueContactPoint,
+            defaultValueCount,
+            defaultValueDistance,
+            defaultValueDuration,
+            defaultValueHumanName,
+            defaultValueIdentifier,
+            defaultValueMoney,
+            defaultValuePeriod,
+            defaultValueQuantity,
+            defaultValueRange,
+            defaultValueRatio,
+            defaultValueRatioRange,
+            defaultValueReference,
+            defaultValueSampledData,
+            defaultValueSignature,
+            defaultValueTiming,
+            defaultValueContactDetail,
+            defaultValueContributor,
+            defaultValueDataRequirement,
+            defaultValueExpression,
+            defaultValueParameterDefinition,
+            defaultValueRelatedArtifact,
+            defaultValueTriggerDefinition,
+            defaultValueUsageContext,
+            defaultValueDosage
+          ]) ??
           this.defaultValueX,
       meaningWhenMissing: meaningWhenMissing ?? this.meaningWhenMissing,
       orderMeaning: orderMeaning ?? this.orderMeaning,
-      fixedX: fixedX ??
-          fixedBase64Binary ??
-          fixedBoolean ??
-          fixedCanonical ??
-          fixedCode ??
-          fixedDate ??
-          fixedDateTime ??
-          fixedDecimal ??
-          fixedId ??
-          fixedInstant ??
-          fixedInteger ??
-          fixedMarkdown ??
-          fixedOid ??
-          fixedPositiveInt ??
-          fixedString ??
-          fixedTime ??
-          fixedUnsignedInt ??
-          fixedUri ??
-          fixedUrl ??
-          fixedUuid ??
-          fixedAddress ??
-          fixedAge ??
-          fixedAnnotation ??
-          fixedAttachment ??
-          fixedCodeableConcept ??
-          fixedCodeableReference ??
-          fixedCoding ??
-          fixedContactPoint ??
-          fixedCount ??
-          fixedDistance ??
-          fixedDuration ??
-          fixedHumanName ??
-          fixedIdentifier ??
-          fixedMoney ??
-          fixedPeriod ??
-          fixedQuantity ??
-          fixedRange ??
-          fixedRatio ??
-          fixedRatioRange ??
-          fixedReference ??
-          fixedSampledData ??
-          fixedSignature ??
-          fixedTiming ??
-          fixedContactDetail ??
-          fixedContributor ??
-          fixedDataRequirement ??
-          fixedExpression ??
-          fixedParameterDefinition ??
-          fixedRelatedArtifact ??
-          fixedTriggerDefinition ??
-          fixedUsageContext ??
-          fixedDosage ??
+      fixedX: singleChoice<FixedXElementDefinitionBuilder>(
+              'ElementDefinitionBuilder.fixed[x]', [
+            fixedX,
+            fixedBase64Binary,
+            fixedBoolean,
+            fixedCanonical,
+            fixedCode,
+            fixedDate,
+            fixedDateTime,
+            fixedDecimal,
+            fixedId,
+            fixedInstant,
+            fixedInteger,
+            fixedMarkdown,
+            fixedOid,
+            fixedPositiveInt,
+            fixedString,
+            fixedTime,
+            fixedUnsignedInt,
+            fixedUri,
+            fixedUrl,
+            fixedUuid,
+            fixedAddress,
+            fixedAge,
+            fixedAnnotation,
+            fixedAttachment,
+            fixedCodeableConcept,
+            fixedCodeableReference,
+            fixedCoding,
+            fixedContactPoint,
+            fixedCount,
+            fixedDistance,
+            fixedDuration,
+            fixedHumanName,
+            fixedIdentifier,
+            fixedMoney,
+            fixedPeriod,
+            fixedQuantity,
+            fixedRange,
+            fixedRatio,
+            fixedRatioRange,
+            fixedReference,
+            fixedSampledData,
+            fixedSignature,
+            fixedTiming,
+            fixedContactDetail,
+            fixedContributor,
+            fixedDataRequirement,
+            fixedExpression,
+            fixedParameterDefinition,
+            fixedRelatedArtifact,
+            fixedTriggerDefinition,
+            fixedUsageContext,
+            fixedDosage
+          ]) ??
           this.fixedX,
-      patternX: patternX ??
-          patternBase64Binary ??
-          patternBoolean ??
-          patternCanonical ??
-          patternCode ??
-          patternDate ??
-          patternDateTime ??
-          patternDecimal ??
-          patternId ??
-          patternInstant ??
-          patternInteger ??
-          patternMarkdown ??
-          patternOid ??
-          patternPositiveInt ??
-          patternString ??
-          patternTime ??
-          patternUnsignedInt ??
-          patternUri ??
-          patternUrl ??
-          patternUuid ??
-          patternAddress ??
-          patternAge ??
-          patternAnnotation ??
-          patternAttachment ??
-          patternCodeableConcept ??
-          patternCodeableReference ??
-          patternCoding ??
-          patternContactPoint ??
-          patternCount ??
-          patternDistance ??
-          patternDuration ??
-          patternHumanName ??
-          patternIdentifier ??
-          patternMoney ??
-          patternPeriod ??
-          patternQuantity ??
-          patternRange ??
-          patternRatio ??
-          patternRatioRange ??
-          patternReference ??
-          patternSampledData ??
-          patternSignature ??
-          patternTiming ??
-          patternContactDetail ??
-          patternContributor ??
-          patternDataRequirement ??
-          patternExpression ??
-          patternParameterDefinition ??
-          patternRelatedArtifact ??
-          patternTriggerDefinition ??
-          patternUsageContext ??
-          patternDosage ??
+      patternX: singleChoice<PatternXElementDefinitionBuilder>(
+              'ElementDefinitionBuilder.pattern[x]', [
+            patternX,
+            patternBase64Binary,
+            patternBoolean,
+            patternCanonical,
+            patternCode,
+            patternDate,
+            patternDateTime,
+            patternDecimal,
+            patternId,
+            patternInstant,
+            patternInteger,
+            patternMarkdown,
+            patternOid,
+            patternPositiveInt,
+            patternString,
+            patternTime,
+            patternUnsignedInt,
+            patternUri,
+            patternUrl,
+            patternUuid,
+            patternAddress,
+            patternAge,
+            patternAnnotation,
+            patternAttachment,
+            patternCodeableConcept,
+            patternCodeableReference,
+            patternCoding,
+            patternContactPoint,
+            patternCount,
+            patternDistance,
+            patternDuration,
+            patternHumanName,
+            patternIdentifier,
+            patternMoney,
+            patternPeriod,
+            patternQuantity,
+            patternRange,
+            patternRatio,
+            patternRatioRange,
+            patternReference,
+            patternSampledData,
+            patternSignature,
+            patternTiming,
+            patternContactDetail,
+            patternContributor,
+            patternDataRequirement,
+            patternExpression,
+            patternParameterDefinition,
+            patternRelatedArtifact,
+            patternTriggerDefinition,
+            patternUsageContext,
+            patternDosage
+          ]) ??
           this.patternX,
       example: example ?? this.example,
-      minValueX: minValueX ??
-          minValueDate ??
-          minValueDateTime ??
-          minValueInstant ??
-          minValueTime ??
-          minValueDecimal ??
-          minValueInteger ??
-          minValuePositiveInt ??
-          minValueUnsignedInt ??
-          minValueQuantity ??
+      minValueX: singleChoice<MinValueXElementDefinitionBuilder>(
+              'ElementDefinitionBuilder.minValue[x]', [
+            minValueX,
+            minValueDate,
+            minValueDateTime,
+            minValueInstant,
+            minValueTime,
+            minValueDecimal,
+            minValueInteger,
+            minValuePositiveInt,
+            minValueUnsignedInt,
+            minValueQuantity
+          ]) ??
           this.minValueX,
-      maxValueX: maxValueX ??
-          maxValueDate ??
-          maxValueDateTime ??
-          maxValueInstant ??
-          maxValueTime ??
-          maxValueDecimal ??
-          maxValueInteger ??
-          maxValuePositiveInt ??
-          maxValueUnsignedInt ??
-          maxValueQuantity ??
+      maxValueX: singleChoice<MaxValueXElementDefinitionBuilder>(
+              'ElementDefinitionBuilder.maxValue[x]', [
+            maxValueX,
+            maxValueDate,
+            maxValueDateTime,
+            maxValueInstant,
+            maxValueTime,
+            maxValueDecimal,
+            maxValueInteger,
+            maxValuePositiveInt,
+            maxValueUnsignedInt,
+            maxValueQuantity
+          ]) ??
           this.maxValueX,
       maxLength: maxLength ?? this.maxLength,
       condition: condition ?? this.condition,
@@ -8157,7 +8189,7 @@ class ElementDefinitionSlicingBuilder extends ElementBuilder {
   factory ElementDefinitionSlicingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionSlicingBuilder.fromJson(json);
     } else {
@@ -8682,7 +8714,7 @@ class ElementDefinitionDiscriminatorBuilder extends ElementBuilder {
   factory ElementDefinitionDiscriminatorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionDiscriminatorBuilder.fromJson(json);
     } else {
@@ -9124,7 +9156,7 @@ class ElementDefinitionBaseBuilder extends ElementBuilder {
   factory ElementDefinitionBaseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionBaseBuilder.fromJson(json);
     } else {
@@ -9620,7 +9652,7 @@ class ElementDefinitionTypeBuilder extends ElementBuilder {
   factory ElementDefinitionTypeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionTypeBuilder.fromJson(json);
     } else {
@@ -10267,58 +10299,61 @@ class ElementDefinitionExampleBuilder extends ElementBuilder {
     DosageBuilder? valueDosage,
     super.disallowExtensions,
     super.objectPath = 'ElementDefinitionExampleBuilder',
-  }) : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueContributor ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueDosage;
+  }) : valueX = singleChoice<ValueXElementDefinitionExampleBuilder>(
+            'ElementDefinitionExampleBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueContributor,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueDosage
+        ]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -10448,7 +10483,7 @@ class ElementDefinitionExampleBuilder extends ElementBuilder {
   factory ElementDefinitionExampleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionExampleBuilder.fromJson(json);
     } else {
@@ -12218,58 +12253,61 @@ class ElementDefinitionExampleBuilder extends ElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       label: label ?? this.label,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueContributor ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueDosage ??
+      valueX: singleChoice<ValueXElementDefinitionExampleBuilder>(
+              'ElementDefinitionExampleBuilder.value[x]', [
+            valueX,
+            valueBase64Binary,
+            valueBoolean,
+            valueCanonical,
+            valueCode,
+            valueDate,
+            valueDateTime,
+            valueDecimal,
+            valueId,
+            valueInstant,
+            valueInteger,
+            valueMarkdown,
+            valueOid,
+            valuePositiveInt,
+            valueString,
+            valueTime,
+            valueUnsignedInt,
+            valueUri,
+            valueUrl,
+            valueUuid,
+            valueAddress,
+            valueAge,
+            valueAnnotation,
+            valueAttachment,
+            valueCodeableConcept,
+            valueCodeableReference,
+            valueCoding,
+            valueContactPoint,
+            valueCount,
+            valueDistance,
+            valueDuration,
+            valueHumanName,
+            valueIdentifier,
+            valueMoney,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueRatioRange,
+            valueReference,
+            valueSampledData,
+            valueSignature,
+            valueTiming,
+            valueContactDetail,
+            valueContributor,
+            valueDataRequirement,
+            valueExpression,
+            valueParameterDefinition,
+            valueRelatedArtifact,
+            valueTriggerDefinition,
+            valueUsageContext,
+            valueDosage
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -12453,7 +12491,7 @@ class ElementDefinitionConstraintBuilder extends ElementBuilder {
   factory ElementDefinitionConstraintBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionConstraintBuilder.fromJson(json);
     } else {
@@ -13118,7 +13156,7 @@ class ElementDefinitionBindingBuilder extends ElementBuilder {
   factory ElementDefinitionBindingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionBindingBuilder.fromJson(json);
     } else {
@@ -13607,7 +13645,7 @@ class ElementDefinitionMappingBuilder extends ElementBuilder {
   factory ElementDefinitionMappingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ElementDefinitionMappingBuilder.fromJson(json);
     } else {

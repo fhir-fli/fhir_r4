@@ -231,7 +231,7 @@ class RequestGroup extends DomainResource {
   factory RequestGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroup.fromJson(json);
     } else {
@@ -845,7 +845,7 @@ class RequestGroupAction extends BackboneElement {
   /// Primary constructor for
   /// [RequestGroupAction]
 
-  const RequestGroupAction({
+  RequestGroupAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -875,13 +875,16 @@ class RequestGroupAction extends BackboneElement {
     this.resource,
     this.action,
     super.disallowExtensions,
-  })  : timingX = timingX ??
-            timingDateTime ??
-            timingAge ??
-            timingPeriod ??
-            timingDuration ??
-            timingRange ??
-            timingTiming,
+  })  : timingX = singleChoice<TimingXRequestGroupAction>(
+            'RequestGroupAction.timing[x]', [
+          timingX,
+          timingDateTime,
+          timingAge,
+          timingPeriod,
+          timingDuration,
+          timingRange,
+          timingTiming
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1054,7 +1057,7 @@ class RequestGroupAction extends BackboneElement {
   factory RequestGroupAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupAction.fromJson(json);
     } else {
@@ -1740,7 +1743,7 @@ class RequestGroupCondition extends BackboneElement {
   factory RequestGroupCondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupCondition.fromJson(json);
     } else {
@@ -1964,7 +1967,7 @@ class RequestGroupRelatedAction extends BackboneElement {
   /// Primary constructor for
   /// [RequestGroupRelatedAction]
 
-  const RequestGroupRelatedAction({
+  RequestGroupRelatedAction({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1974,7 +1977,9 @@ class RequestGroupRelatedAction extends BackboneElement {
     FhirDuration? offsetDuration,
     Range? offsetRange,
     super.disallowExtensions,
-  })  : offsetX = offsetX ?? offsetDuration ?? offsetRange,
+  })  : offsetX = singleChoice<OffsetXRequestGroupRelatedAction>(
+            'RequestGroupRelatedAction.offset[x]',
+            [offsetX, offsetDuration, offsetRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2051,7 +2056,7 @@ class RequestGroupRelatedAction extends BackboneElement {
   factory RequestGroupRelatedAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequestGroupRelatedAction.fromJson(json);
     } else {

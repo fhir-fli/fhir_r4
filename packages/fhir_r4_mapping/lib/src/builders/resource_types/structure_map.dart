@@ -11,6 +11,8 @@ import 'package:fhir_r4/fhir_r4.dart'
         StructureMapSource,
         StructureMapStructure,
         StructureMapTarget,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
@@ -295,7 +297,7 @@ class StructureMapBuilder extends CanonicalResourceBuilder {
   factory StructureMapBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapBuilder.fromJson(json);
     } else {
@@ -1658,7 +1660,7 @@ class StructureMapStructureBuilder extends BackboneElementBuilder {
   factory StructureMapStructureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapStructureBuilder.fromJson(json);
     } else {
@@ -2259,7 +2261,7 @@ class StructureMapGroupBuilder extends BackboneElementBuilder {
   factory StructureMapGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapGroupBuilder.fromJson(json);
     } else {
@@ -2921,7 +2923,7 @@ class StructureMapInputBuilder extends BackboneElementBuilder {
   factory StructureMapInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapInputBuilder.fromJson(json);
     } else {
@@ -3527,7 +3529,7 @@ class StructureMapRuleBuilder extends BackboneElementBuilder {
   factory StructureMapRuleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapRuleBuilder.fromJson(json);
     } else {
@@ -4131,57 +4133,60 @@ class StructureMapSourceBuilder extends BackboneElementBuilder {
     this.check,
     this.logMessage,
     super.disallowExtensions,
-  })  : defaultValueX = defaultValueX ??
-            defaultValueBase64Binary ??
-            defaultValueBoolean ??
-            defaultValueCanonical ??
-            defaultValueCode ??
-            defaultValueDate ??
-            defaultValueDateTime ??
-            defaultValueDecimal ??
-            defaultValueId ??
-            defaultValueInstant ??
-            defaultValueInteger ??
-            defaultValueMarkdown ??
-            defaultValueOid ??
-            defaultValuePositiveInt ??
-            defaultValueString ??
-            defaultValueTime ??
-            defaultValueUnsignedInt ??
-            defaultValueUri ??
-            defaultValueUrl ??
-            defaultValueUuid ??
-            defaultValueAddress ??
-            defaultValueAge ??
-            defaultValueAnnotation ??
-            defaultValueAttachment ??
-            defaultValueCodeableConcept ??
-            defaultValueCoding ??
-            defaultValueContactPoint ??
-            defaultValueCount ??
-            defaultValueDistance ??
-            defaultValueDuration ??
-            defaultValueHumanName ??
-            defaultValueIdentifier ??
-            defaultValueMoney ??
-            defaultValuePeriod ??
-            defaultValueQuantity ??
-            defaultValueRange ??
-            defaultValueRatio ??
-            defaultValueReference ??
-            defaultValueSampledData ??
-            defaultValueSignature ??
-            defaultValueTiming ??
-            defaultValueContactDetail ??
-            defaultValueContributor ??
-            defaultValueDataRequirement ??
-            defaultValueExpression ??
-            defaultValueParameterDefinition ??
-            defaultValueRelatedArtifact ??
-            defaultValueTriggerDefinition ??
-            defaultValueUsageContext ??
-            defaultValueDosage ??
-            defaultValueMeta,
+  })  : defaultValueX = singleChoice<DefaultValueXStructureMapSourceBuilder>(
+            'StructureMapSourceBuilder.defaultValue[x]', [
+          defaultValueX,
+          defaultValueBase64Binary,
+          defaultValueBoolean,
+          defaultValueCanonical,
+          defaultValueCode,
+          defaultValueDate,
+          defaultValueDateTime,
+          defaultValueDecimal,
+          defaultValueId,
+          defaultValueInstant,
+          defaultValueInteger,
+          defaultValueMarkdown,
+          defaultValueOid,
+          defaultValuePositiveInt,
+          defaultValueString,
+          defaultValueTime,
+          defaultValueUnsignedInt,
+          defaultValueUri,
+          defaultValueUrl,
+          defaultValueUuid,
+          defaultValueAddress,
+          defaultValueAge,
+          defaultValueAnnotation,
+          defaultValueAttachment,
+          defaultValueCodeableConcept,
+          defaultValueCoding,
+          defaultValueContactPoint,
+          defaultValueCount,
+          defaultValueDistance,
+          defaultValueDuration,
+          defaultValueHumanName,
+          defaultValueIdentifier,
+          defaultValueMoney,
+          defaultValuePeriod,
+          defaultValueQuantity,
+          defaultValueRange,
+          defaultValueRatio,
+          defaultValueReference,
+          defaultValueSampledData,
+          defaultValueSignature,
+          defaultValueTiming,
+          defaultValueContactDetail,
+          defaultValueContributor,
+          defaultValueDataRequirement,
+          defaultValueExpression,
+          defaultValueParameterDefinition,
+          defaultValueRelatedArtifact,
+          defaultValueTriggerDefinition,
+          defaultValueUsageContext,
+          defaultValueDosage,
+          defaultValueMeta
+        ]),
         super(
           objectPath: 'StructureMap.group.rule.source',
         );
@@ -4375,7 +4380,7 @@ class StructureMapSourceBuilder extends BackboneElementBuilder {
   factory StructureMapSourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapSourceBuilder.fromJson(json);
     } else {
@@ -6529,57 +6534,60 @@ class StructureMapSourceBuilder extends BackboneElementBuilder {
       min: min ?? this.min,
       max: max ?? this.max,
       type: type ?? this.type,
-      defaultValueX: defaultValueX ??
-          defaultValueBase64Binary ??
-          defaultValueBoolean ??
-          defaultValueCanonical ??
-          defaultValueCode ??
-          defaultValueDate ??
-          defaultValueDateTime ??
-          defaultValueDecimal ??
-          defaultValueId ??
-          defaultValueInstant ??
-          defaultValueInteger ??
-          defaultValueMarkdown ??
-          defaultValueOid ??
-          defaultValuePositiveInt ??
-          defaultValueString ??
-          defaultValueTime ??
-          defaultValueUnsignedInt ??
-          defaultValueUri ??
-          defaultValueUrl ??
-          defaultValueUuid ??
-          defaultValueAddress ??
-          defaultValueAge ??
-          defaultValueAnnotation ??
-          defaultValueAttachment ??
-          defaultValueCodeableConcept ??
-          defaultValueCoding ??
-          defaultValueContactPoint ??
-          defaultValueCount ??
-          defaultValueDistance ??
-          defaultValueDuration ??
-          defaultValueHumanName ??
-          defaultValueIdentifier ??
-          defaultValueMoney ??
-          defaultValuePeriod ??
-          defaultValueQuantity ??
-          defaultValueRange ??
-          defaultValueRatio ??
-          defaultValueReference ??
-          defaultValueSampledData ??
-          defaultValueSignature ??
-          defaultValueTiming ??
-          defaultValueContactDetail ??
-          defaultValueContributor ??
-          defaultValueDataRequirement ??
-          defaultValueExpression ??
-          defaultValueParameterDefinition ??
-          defaultValueRelatedArtifact ??
-          defaultValueTriggerDefinition ??
-          defaultValueUsageContext ??
-          defaultValueDosage ??
-          defaultValueMeta ??
+      defaultValueX: singleChoice<DefaultValueXStructureMapSourceBuilder>(
+              'StructureMapSourceBuilder.defaultValue[x]', [
+            defaultValueX,
+            defaultValueBase64Binary,
+            defaultValueBoolean,
+            defaultValueCanonical,
+            defaultValueCode,
+            defaultValueDate,
+            defaultValueDateTime,
+            defaultValueDecimal,
+            defaultValueId,
+            defaultValueInstant,
+            defaultValueInteger,
+            defaultValueMarkdown,
+            defaultValueOid,
+            defaultValuePositiveInt,
+            defaultValueString,
+            defaultValueTime,
+            defaultValueUnsignedInt,
+            defaultValueUri,
+            defaultValueUrl,
+            defaultValueUuid,
+            defaultValueAddress,
+            defaultValueAge,
+            defaultValueAnnotation,
+            defaultValueAttachment,
+            defaultValueCodeableConcept,
+            defaultValueCoding,
+            defaultValueContactPoint,
+            defaultValueCount,
+            defaultValueDistance,
+            defaultValueDuration,
+            defaultValueHumanName,
+            defaultValueIdentifier,
+            defaultValueMoney,
+            defaultValuePeriod,
+            defaultValueQuantity,
+            defaultValueRange,
+            defaultValueRatio,
+            defaultValueReference,
+            defaultValueSampledData,
+            defaultValueSignature,
+            defaultValueTiming,
+            defaultValueContactDetail,
+            defaultValueContributor,
+            defaultValueDataRequirement,
+            defaultValueExpression,
+            defaultValueParameterDefinition,
+            defaultValueRelatedArtifact,
+            defaultValueTriggerDefinition,
+            defaultValueUsageContext,
+            defaultValueDosage,
+            defaultValueMeta
+          ]) ??
           this.defaultValueX,
       element: element ?? this.element,
       listMode: listMode ?? this.listMode,
@@ -6846,7 +6854,7 @@ class StructureMapTargetBuilder extends BackboneElementBuilder {
   factory StructureMapTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapTargetBuilder.fromJson(json);
     } else {
@@ -7540,12 +7548,15 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
     FhirIntegerBuilder? valueInteger,
     FhirDecimalBuilder? valueDecimal,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueId ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueDecimal,
+  })  : valueX = singleChoice<ValueXStructureMapParameterBuilder>(
+            'StructureMapParameterBuilder.value[x]', [
+          valueX,
+          valueId,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueDecimal
+        ]),
         super(
           objectPath: 'StructureMap.group.rule.target.parameter',
         );
@@ -7632,7 +7643,7 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
   factory StructureMapParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapParameterBuilder.fromJson(json);
     } else {
@@ -8042,12 +8053,15 @@ class StructureMapParameterBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueId ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueDecimal ??
+      valueX: singleChoice<ValueXStructureMapParameterBuilder>(
+              'StructureMapParameterBuilder.value[x]', [
+            valueX,
+            valueId,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueDecimal
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -8204,7 +8218,7 @@ class StructureMapDependentBuilder extends BackboneElementBuilder {
   factory StructureMapDependentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return StructureMapDependentBuilder.fromJson(json);
     } else {
