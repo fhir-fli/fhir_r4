@@ -165,7 +165,7 @@ void main() {
       );
       final request = FhirTransactionRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle.toJson(),
+        bundle: bundle.toJsonString(),
       );
       expect(jsonDecode(request.buildBody()), bundle.toJson());
     });

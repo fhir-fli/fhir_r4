@@ -292,7 +292,7 @@ void main() {
 
       final request = FhirTransactionRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle.toJson(),
+        bundle: bundle.toJsonString(),
         headers: {'test': 'headers'},
       );
 
@@ -450,7 +450,7 @@ void main() {
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
         resourceType: 'Patient',
         id: '12345',
-        resource: {
+        resource: jsonEncode({
           'resourceType': 'Patient',
           'id': '12345',
           'name': [
@@ -459,7 +459,7 @@ void main() {
               'family': 'Doe',
             },
           ],
-        },
+        }),
         headers: {'test': 'headers'},
       );
 
@@ -489,7 +489,7 @@ void main() {
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
         resourceType: 'Patient',
         id: '12345',
-        resource: {
+        resource: jsonEncode({
           'resourceType': 'Patient',
           'id': '12345',
           'name': [
@@ -498,7 +498,7 @@ void main() {
               'family': 'Doe',
             },
           ],
-        },
+        }),
         parameters: RestfulParameters().add('_summary', 'true'),
         headers: {'test': 'headers'},
       );
@@ -669,7 +669,7 @@ void main() {
       final request = FhirCreateRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
         resourceType: 'Patient',
-        resource: patient,
+        resource: jsonEncode(patient),
         headers: {'test': 'headers'},
       );
 
@@ -710,7 +710,7 @@ void main() {
       final request = FhirCreateRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
         resourceType: 'Patient',
-        resource: patient,
+        resource: jsonEncode(patient),
         parameters: RestfulParameters().requestPretty(),
         headers: {'test': 'headers'},
       );
@@ -997,7 +997,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle,
+        bundle: jsonEncode(bundle),
         headers: {'test': 'headers'},
       );
 
@@ -1034,7 +1034,7 @@ void main() {
       expect(
         () => FhirBatchRequest(
           base: Uri.parse('http://hapi.fhir.org/baseR4'),
-          bundle: invalidBundle,
+          bundle: jsonEncode(invalidBundle),
           headers: {'test': 'headers'},
         ).buildBody(),
         throwsA(
@@ -1065,7 +1065,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle,
+        bundle: jsonEncode(bundle),
         parameters: RestfulParameters().add('_summary', 'true'),
         headers: {'test': 'headers'},
       );
@@ -1267,7 +1267,7 @@ void main() {
 
       final request = FhirTransactionRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle,
+        bundle: jsonEncode(bundle),
         headers: {'test': 'headers'},
       );
 
@@ -1300,7 +1300,7 @@ void main() {
 
       final request = FhirTransactionRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: invalidBundle,
+        bundle: jsonEncode(invalidBundle),
         headers: {'test': 'headers'},
       );
 
@@ -1340,7 +1340,7 @@ void main() {
 
       final request = FhirTransactionRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundleWithMissingFields,
+        bundle: jsonEncode(bundleWithMissingFields),
         headers: {'test': 'headers'},
       );
 
@@ -1389,7 +1389,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundle,
+        bundle: jsonEncode(bundle),
         headers: {'test': 'headers'},
       );
 
@@ -1429,7 +1429,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: invalidBundle,
+        bundle: jsonEncode(invalidBundle),
         headers: {'test': 'headers'},
       );
 
@@ -1459,7 +1459,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: bundleWithMissingFields,
+        bundle: jsonEncode(bundleWithMissingFields),
         headers: {'test': 'headers'},
       );
 
@@ -1484,7 +1484,7 @@ void main() {
 
       final request = FhirBatchRequest(
         base: Uri.parse('http://hapi.fhir.org/baseR4'),
-        bundle: emptyBundle,
+        bundle: jsonEncode(emptyBundle),
         headers: {'test': 'headers'},
       );
 
