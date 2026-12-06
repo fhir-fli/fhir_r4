@@ -367,55 +367,46 @@ abstract class FhirDateTimeBase extends PrimitiveType
     if (identical(this, o)) {
       return _comparatorResult(comparator, 0);
     }
-
-    var lhs = constructor<FhirDateTime>(input: this) as FhirDateTime;
-    var rhs = o is FhirDateTimeBase
-        ? constructor<FhirDateTime>(input: o.valueString) as FhirDateTime
+    // A date with no value (only an id or extensions; R4B json.html
+    // 2.6.2.3) has nothing to compare. FHIRPath N1 (hl7.org/fhirpath/N1,
+    // read 2026-12-06), 6.2 Comparison: "If one or both of the arguments is
+    // an empty collection, a comparison operator will return an empty
+    // collection."
+    final lhs = _normalized(this);
+    final rhs = o is FhirDateTimeBase
+        ? _normalized(o)
         : o is DateTime || o is String
-            ? constructor<FhirDateTime>(input: o) as FhirDateTime
+            ? _normalized(constructor<FhirDateTime>(input: o))
             : null;
-    final lhsTimeZoneOffset = ExtendedDuration(
-      hours: (lhs.timeZoneOffset?.toInt() ?? 0) * -1,
-      minutes: (((lhs.timeZoneOffset ?? 0) % 1 * 60).toInt()) * -1,
-    );
-    final rhsTimeZoneOffset = ExtendedDuration(
-      hours: (rhs?.timeZoneOffset?.toInt() ?? 0) * -1,
-      minutes: (((rhs?.timeZoneOffset ?? 0) % 1 * 60).toInt()) * -1,
-    );
-
-    lhs = lhs + lhsTimeZoneOffset;
-    rhs = rhs == null ? null : rhs + rhsTimeZoneOffset;
-    lhs = FhirDateTime.fromUnits(
-      year: lhs.year!,
-      month: lhs.month,
-      day: lhs.day,
-      hour: lhs.hour,
-      minute: lhs.minute,
-      second: lhs.second,
-      millisecond: lhs.millisecond,
-      microsecond:
-          lhs.microsecond == null ? null : int.tryParse(lhs.microsecond!),
-    );
-    rhs = rhs == null
-        ? null
-        : FhirDateTime.fromUnits(
-            year: rhs.year!,
-            month: rhs.month,
-            day: rhs.day,
-            hour: rhs.hour,
-            minute: rhs.minute,
-            second: rhs.second,
-            millisecond: rhs.millisecond,
-            microsecond:
-                rhs.microsecond == null ? null : int.tryParse(rhs.microsecond!),
-          );
-
-    if (rhs == null) {
-      return false;
+    if (lhs == null || rhs == null) {
+      return null;
     }
+    return _comparatorResult(comparator, _compareWithPrecision(lhs, rhs));
+  }
 
-    final comparisonResult = _compareWithPrecision(lhs, rhs);
-    return _comparatorResult(comparator, comparisonResult);
+  /// [value] moved to UTC (no offset counts as UTC) at its own precision,
+  /// or null when it has no value.
+  static FhirDateTime? _normalized(FhirDateTimeBase value) {
+    if (value.valueString == null || value.year == null) {
+      return null;
+    }
+    var dateTime = constructor<FhirDateTime>(input: value) as FhirDateTime;
+    // The offset in whole minutes. Splitting it into hours and `% 1` took
+    // -03:30 back by 4:30, since Dart's % is never negative.
+    final offset = dateTime.timeZoneOffset ?? 0;
+    dateTime = dateTime + ExtendedDuration(minutes: -(offset * 60).round());
+    return FhirDateTime.fromUnits(
+      year: dateTime.year!,
+      month: dateTime.month,
+      day: dateTime.day,
+      hour: dateTime.hour,
+      minute: dateTime.minute,
+      second: dateTime.second,
+      millisecond: dateTime.millisecond,
+      microsecond: dateTime.microsecond == null
+          ? null
+          : int.tryParse(dateTime.microsecond!),
+    );
   }
 
   int? _compareWithPrecision(FhirDateTimeBase lhs, FhirDateTimeBase rhs) {
@@ -864,21 +855,67 @@ abstract class FhirDateTimeBase extends PrimitiveType
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => valueString.hashCode;
+  int get hashCode {
+    // Equal under == means the same moment at the same precision (see
+    // _compareWithPrecision), so the hash is taken from the same UTC parts,
+    // an absent fraction of a second hashing as zero. Every date with no
+    // value hashes alike.
+    final utc = _normalized(this);
+    if (utc == null) return valueString.hashCode;
+    final fraction = utc.second == null
+        ? null
+        : '${utc.millisecond ?? 0}'.padLeft(3, '0') +
+            (utc.microsecond ?? '').padRight(6, '0');
+    return Object.hash(
+      utc.year,
+      utc.month,
+      utc.day,
+      utc.hour,
+      utc.minute,
+      utc.second,
+      fraction == null ? null : int.parse(fraction),
+    );
+  }
 
+  /// HL7's Java model (org.hl7.fhir.r4b.model.PrimitiveType.equalsDeep,
+  /// hapifhir/org.hl7.fhir.core master, read 2026-12-06): the same class,
+  /// the same id and extensions (Element.equalsDeep), and equal values, two
+  /// absent values being equal.
   @override
   bool equalsDeep(FhirBase? other) =>
       other is FhirDateTimeBase &&
-      (_compare(Comparator.equal, other) ?? false) &&
-      ((element == null && other.element == null) ||
-          (element != null && element!.equalsDeep(other.element)));
+      other.runtimeType == runtimeType &&
+      _valuesEqual(other) &&
+      _elementsEqual(element, other.element);
+
+  /// Whether this and [other] hold the same value, or both hold none.
+  bool _valuesEqual(FhirDateTimeBase other) {
+    if (valueString == null || other.valueString == null) {
+      return valueString == null && other.valueString == null;
+    }
+    return _compare(Comparator.equal, other) ?? false;
+  }
 
   @override
   // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) => _compare(Comparator.equal, other) ?? false;
+  bool operator ==(Object other) => equals(other);
 
+  /// Two dates with no value are equal when their id and extensions are;
+  /// otherwise the values are compared as moments in time.
   @override
-  bool equals(Object other) => _compare(Comparator.equal, other) ?? false;
+  bool equals(Object other) {
+    if (other is FhirDateTimeBase &&
+        valueString == null &&
+        other.valueString == null) {
+      return _elementsEqual(element, other.element);
+    }
+    return _compare(Comparator.equal, other) ?? false;
+  }
+
+  /// Whether [a] and [b] hold the same id and extensions, two absent ones
+  /// being equal.
+  static bool _elementsEqual(Element? a, Element? b) =>
+      a == null ? b == null : a.equalsDeep(b);
 
   /// Greater than operator.
   bool? operator >(Object other) => _compare(Comparator.greaterThan, other);

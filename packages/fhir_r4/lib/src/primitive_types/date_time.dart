@@ -250,24 +250,6 @@ class FhirDateTime extends FhirDateTimeBase
   @override
   String get fhirType => 'dateTime';
 
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => valueString.hashCode;
-
-  @override
-  bool equalsDeep(FhirBase? other) =>
-      other is FhirDateTime &&
-      (_compare(Comparator.equal, other) ?? false) &&
-      ((element == null && other.element == null) ||
-          (element != null && element!.equalsDeep(other.element)));
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) => equals(other);
-
-  @override
-  bool equals(Object other) => isEqual(other) ?? false;
-
   /// Arithmetic
   ///
   /// Adds or subtracts an [ExtendedDuration] to/from this [FhirDateTime].
