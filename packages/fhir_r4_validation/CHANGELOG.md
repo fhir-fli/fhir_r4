@@ -1,5 +1,16 @@
 # fhir_r4_validation
 
+## [0.15.1]
+
+- Requires fhir_validation 0.13.4, which checks a resource by walking it
+  against its definitions as HL7's validator does: on the 3,022 R4B
+  examples, those with no error went from 511 to 2,687. An extension that
+  is not an object is now reported in HL7's words, "This property must be
+  an object, not a Primitive property".
+- Tests: the extension test expects that wording; the structure test gives
+  `HumanName.given`, which repeats, as an array, since a bare string is now
+  reported as HL7 reports it ("must be a JSON Array").
+
 ## [0.15.0]
 
 - Requires fhir_r4 0.15.0. No code change.

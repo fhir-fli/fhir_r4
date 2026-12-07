@@ -246,23 +246,6 @@ class FhirInstantBuilder extends FhirDateTimeBaseBuilder
   @override
   String get fhirType => 'instant';
 
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => valueString.hashCode;
-
-  @override
-  bool equalsDeep(FhirBaseBuilder? other) =>
-      other is FhirInstantBuilder &&
-      other.valueString == valueString &&
-      other.element == element;
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) => equals(other);
-
-  @override
-  bool equals(Object other) => isEqual(other) ?? false;
-
   /// Arithmetic
   ///
   /// Adds or subtracts an [ExtendedDuration] to/from this [FhirInstantBuilder].

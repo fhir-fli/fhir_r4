@@ -1,5 +1,21 @@
 # fhir_r4
 
+## [0.15.1]
+
+- A date, dateTime or instant that has only an id or extensions (the
+  `_birthDate` half of the JSON, no value) no longer throws from `==`, `<`,
+  `>` or `equalsDeep`. `equalsDeep` threw on any resource holding one, such
+  as a Patient with only `_birthDate`. Equality follows HL7's Java
+  `PrimitiveType.equalsDeep`: same type, same id and extensions, equal
+  values, two missing values equal.
+- Comparing (`<`, `>`, `<=`, `>=`) where either side has no value gives
+  null, as FHIRPath does (N1 section 6.2). A date with a value compared as
+  greater than one without.
+- `hashCode` agrees with `==`: the same moment written with different
+  offsets hashes alike, so a Set no longer keeps both.
+- A half-hour offset is applied in whole minutes: `-03:30` was moved by
+  four and a half hours.
+
 ## [0.15.0]
 
 - **Decimals keep their exact text in JSON.** `fromJsonString`, `toJsonString` and `prettyPrint` keep `1.50` as `1.50` and `0.010` as `0.010`; they used to give `1.5` and `0.01`. https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes". Round-tripping every published example of this version changed about 200 decimals before and none after. `toJson()` still returns a Dart number, so code reading `json['value'] as num` is unchanged; only text keeps the exact digits. The codec (`fhirJsonDecode`, `fhirJsonEncode`, `FhirJsonNumber`) is fhir_node 0.6.2's, re-exported here.

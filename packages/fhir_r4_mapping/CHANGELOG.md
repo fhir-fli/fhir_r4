@@ -1,5 +1,13 @@
 # fhir_r4_mapping
 
+## [0.15.1]
+
+- Builder dates follow fhir_r4 0.15.1. `==` threw "Unsupported type
+  FhirDateTime" on every pair of dates with values, and on a date with
+  only extensions; it now uses the same comparison as fhir_r4. A builder
+  copied from another dropped a half-hour offset to `:00`.
+- Requires fhir_r4 0.15.1.
+
 ## [0.15.0]
 
 - Builders follow fhir_r4 0.15.0: a decimal keeps its exact text through `fromJsonString` / `toJsonString`; two values for one choice element throw an `ArgumentError` in the constructor and in `copyWith`; `getChildrenByName('id')` with no id returns an empty list.
