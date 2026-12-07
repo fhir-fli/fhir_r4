@@ -160,7 +160,9 @@ void main() {
       // Should have error for invalid extension node type
       expect(
         validationResults.results.any(
-          (r) => r.diagnostics.contains('Extension must be an ObjectNode'),
+          (r) => r.diagnostics.contains(
+            'This property must be an object, not a Primitive property',
+          ),
         ),
         isTrue,
       );

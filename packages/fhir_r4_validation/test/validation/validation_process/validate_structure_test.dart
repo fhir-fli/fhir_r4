@@ -64,13 +64,20 @@ void main() {
               ..children.add(
                 ObjectNode(path: 'Patient.name[0]')
                   ..children.add(
+                    // HumanName.given repeats (max *, as the definition
+                    // below says), so its JSON is an array. The test gave a
+                    // bare string, which HL7's parser rejects ("must be a
+                    // JSON Array"), and fhir_validation 0.13.4 does too.
                     PropertyNode(path: 'Patient.name[0].given')
                       ..key = ValueNode('given', 'given')
-                      ..value = LiteralNode(
-                        'John',
-                        'John',
-                        path: 'Patient.name[0].given',
-                      ),
+                      ..value = (ArrayNode(path: 'Patient.name[0].given')
+                        ..children.add(
+                          LiteralNode(
+                            'John',
+                            'John',
+                            path: 'Patient.name[0].given[0]',
+                          ),
+                        )),
                   ),
               )),
         );
