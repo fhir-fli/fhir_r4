@@ -171,6 +171,26 @@ abstract class PrimitiveTypeBuilder extends DataTypeBuilder {
   @override
   PrimitiveTypeBuilder createProperty(String propertyName);
 
+  /// A primitive's children are an Element's, its id and its extensions,
+  /// as in fhir_r4's PrimitiveType: HL7's Java model lists `id` and
+  /// `extension` in Element.listChildren, which PrimitiveType does not
+  /// override (hapifhir/org.hl7.fhir.core 89a4df6d, read 2026-12-08).
+  @override
+  List<String> listChildrenNames() => const ['id', 'extension'];
+
+  @override
+  List<FhirBaseBuilder> getChildrenByName(
+    String name, [
+    bool checkValid = false,
+  ]) {
+    if (name == 'id') {
+      // fromJson keeps the id of `_name` in [element].
+      final id = this.id ?? element?.id;
+      return [if (id != null) id];
+    }
+    return super.getChildrenByName(name, checkValid);
+  }
+
   // --------------------------------------------------------------------------
   // Internal Utilities
   // --------------------------------------------------------------------------

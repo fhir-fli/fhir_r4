@@ -1,5 +1,11 @@
 # fhir_r4_mapping
 
+## [0.15.2]
+
+- Builder primitives list `id` and `extension` as their children and find
+  the id of `_name`, as fhir_r4 0.15.2's primitives do; the map engine walks a
+  source builder by these names.
+
 ## [0.15.1]
 
 - Builder dates follow fhir_r4 0.15.1. `==` threw "Unsupported type
