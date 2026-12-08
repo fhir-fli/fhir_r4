@@ -166,10 +166,21 @@ abstract class PrimitiveType extends DataType {
     return [...extension_!, ...elementExtensions];
   }
 
+  /// A primitive's children are an Element's: its id and its extensions;
+  /// its value is not a child. HL7's Java model lists `id` and `extension`
+  /// in Element.listChildren, which PrimitiveType does not override
+  /// (hapifhir/org.hl7.fhir.core 89a4df6d, org.hl7.fhir.r4b.model, read
+  /// 2026-12-08). FHIRPath's `children()` and `descendants()` read them
+  /// from here.
+  @override
+  List<String> listChildrenNames() => const ['id', 'extension'];
+
   @override
   List<FhirBase> getChildrenByName(String name, [bool checkValid = false]) {
     if (name == 'id') {
-      return [if (id != null) id!];
+      // fromJson keeps the id of `_name` in [element].
+      final id = this.id ?? element?.id;
+      return [if (id != null) id];
     } else if (name == 'extension') {
       return allExtensions ?? <FhirExtension>[];
     }
