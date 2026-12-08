@@ -1,5 +1,18 @@
 # fhir_r4
 
+## [0.15.2]
+
+- A primitive's id and extensions are its children, as an Element's are
+  (HL7's Java model lists `id` and `extension` in Element.listChildren,
+  which PrimitiveType does not override). `listChildrenNames()` on a
+  primitive was empty, so FHIRPath's `children()` and `descendants()`
+  skipped them: `Patient.birthDate.children()` was empty, and
+  `Patient.descendants()` missed every extension on a primitive. ele-1
+  (`hasValue() or (children().count() > id.count())`) failed on a value
+  given only by its extensions.
+- `getChildrenByName('id')` on a primitive finds the id that JSON puts in
+  `_name`: `Patient.birthDate.id` was empty.
+
 ## [0.15.1]
 
 - A date, dateTime or instant that has only an id or extensions (the

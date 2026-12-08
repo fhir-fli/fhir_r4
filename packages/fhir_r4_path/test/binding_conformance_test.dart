@@ -189,4 +189,76 @@ Future<void> main() async {
       expect(await check(p, 'text.div.htmlChecks2()'), isFalse);
     });
   });
+
+  // A primitive's id and extensions are its children, as an Element's are
+  // (HL7 Java org.hl7.fhir.r4b.model Element.listChildren, which
+  // PrimitiveType does not override; hapifhir/org.hl7.fhir.core 89a4df6d,
+  // read 2026-12-08). JSON puts them in `_birthDate`.
+  group("a primitive's id and extensions", () {
+    const birthTime =
+        'http://hl7.org/fhir/StructureDefinition/patient-birthTime';
+    final born = Patient.fromJson({
+      'resourceType': 'Patient',
+      'birthDate': '1974-12-25',
+      '_birthDate': {
+        'id': 'b1',
+        'extension': [
+          {'url': birthTime, 'valueDateTime': '1974-12-25T14:35:45-05:00'},
+        ],
+      },
+    });
+    Future<List<String?>> values(String expr) async =>
+        [for (final n in await eval(born, expr)) n.primitiveValue];
+
+    test('are found by name', () async {
+      expect(
+        await values("birthDate.extension('$birthTime').exists()"),
+        ['true'],
+      );
+      expect(await values('birthDate.extension.count()'), ['1']);
+      expect(await values('birthDate.id'), ['b1']);
+    });
+
+    test('are its children', () async {
+      expect(await values('birthDate.children().count()'), ['2']);
+      // id, the extension, and the extension's url and value.
+      expect(await values('birthDate.descendants().count()'), ['4']);
+      expect(
+        await values('Patient.descendants().ofType(Extension).count()'),
+        ['1'],
+      );
+    });
+
+    test(
+        'a value with only extensions has children; with only an id, the '
+        'id', () async {
+      final absent = Patient.fromJson({
+        'resourceType': 'Patient',
+        '_birthDate': {
+          'extension': [
+            {
+              'url':
+                  'http://hl7.org/fhir/StructureDefinition/data-absent-reason',
+              'valueCode': 'unknown',
+            },
+          ],
+        },
+      });
+      final idOnly = Patient.fromJson({
+        'resourceType': 'Patient',
+        '_birthDate': {'id': 'b1'},
+      });
+      // ele-1: hasValue() or (children().count() > id.count())
+      const ele1 = 'birthDate.all(hasValue() or '
+          '(children().count() > id.count()))';
+      expect(
+        [for (final n in await eval(absent, ele1)) n.primitiveValue],
+        ['true'],
+      );
+      expect(
+        [for (final n in await eval(idOnly, ele1)) n.primitiveValue],
+        ['false'],
+      );
+    });
+  });
 }
