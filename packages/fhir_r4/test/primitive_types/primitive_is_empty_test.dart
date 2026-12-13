@@ -28,8 +28,8 @@ void main() {
 
   test('a value is not empty, no value and nothing else is', () {
     expect(FhirCode('a').isEmpty(), isFalse);
-    expect(
-        FhirCode.fromJson({'_value': <String, dynamic>{}}).isEmpty(), isTrue);
+    final bare = FhirCode.fromJson({'_value': <String, dynamic>{}});
+    expect(bare.isEmpty(), isTrue);
   });
 
   test('an empty string is still a value', () {
