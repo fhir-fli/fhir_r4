@@ -490,11 +490,15 @@ void main() {
         resourceCache: resourceCache,
       );
 
+      // HL7's JsonParser, measured with validator_cli 7.0.10 on
+      // {"active":"yes"}: this, then "Boolean values must be 'true' or
+      // 'false'" (fhir_validation 0.13.17 on).
       expect(
         results.results.any(
           (r) =>
               r.severity == Severity.error &&
-              r.diagnostics.contains('Invalid value for primitive type'),
+              r.diagnostics ==
+                  'Error parsing JSON: the primitive value must be a boolean',
         ),
         isTrue,
       );
