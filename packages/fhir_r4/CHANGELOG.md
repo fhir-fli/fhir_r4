@@ -1,5 +1,13 @@
 # fhir_r4
 
+## [0.15.3]
+
+- A primitive with no value but an id or extensions is not empty
+  (`PrimitiveType.isEmpty`), as in HL7's Java model (PrimitiveType and
+  Element.isEmpty). FHIRPath's `exists()` now sees a value given only by
+  its `_name` part, so ext-1 holds for an extension whose value is only
+  extensions. An empty string still counts as a value.
+
 ## [0.15.2]
 
 - A primitive's id and extensions are its children, as an Element's are
