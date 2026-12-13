@@ -175,6 +175,23 @@ abstract class PrimitiveType extends DataType {
   @override
   List<String> listChildrenNames() => const ['id', 'extension'];
 
+  /// Empty when it has no value, no id and no extension, whether its own or
+  /// kept in [element] (where fromJson keeps a `_name` part's). HL7's Java
+  /// model (hapifhir/org.hl7.fhir.core master, org.hl7.fhir.r4b.model, read
+  /// 2026-12-12): PrimitiveType.isEmpty is `super.isEmpty() &&
+  /// StringUtils.isEmpty(getValueAsString())`, Element.isEmpty
+  /// `super.isEmpty() && ElementUtil.isEmpty(id, extension)`. A value given
+  /// only by its extensions exists, so FHIRPath's `exists()` sees it. An
+  /// empty string still counts as a value, as it did before and as HL7's
+  /// validator reads one (it reports "value cannot be empty", not a missing
+  /// element: bdl-15 holds for a Bundle.entry.fullUrl of "").
+  @override
+  bool isEmpty() =>
+      valueString == null &&
+      id == null &&
+      element?.id == null &&
+      (allExtensions?.isEmpty ?? true);
+
   @override
   List<FhirBase> getChildrenByName(String name, [bool checkValid = false]) {
     if (name == 'id') {
