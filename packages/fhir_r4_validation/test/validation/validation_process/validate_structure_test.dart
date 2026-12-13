@@ -162,10 +162,14 @@ void main() {
         resourceCache: resourceCache,
       );
 
-      expect(results.results, isNotEmpty);
+      // HL7, measured with validator_cli 7.0.10 on an empty id under this
+      // constraint: "value cannot be empty", then the constraint fails.
       expect(
-        results.results.first.diagnostics,
-        contains('ID must not be empty'),
+        results.results.map((r) => r.diagnostics),
+        containsAll([
+          'value cannot be empty',
+          contains('ID must not be empty'),
+        ]),
       );
     });
   });
