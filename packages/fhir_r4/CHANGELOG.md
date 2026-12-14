@@ -1,5 +1,35 @@
 # fhir_r4
 
+## [0.15.4]
+
+- `date`, `dateTime` and `instant` strings are read whole or refused. The
+  old pattern matched any start of the string: `2025-13-45` was read as
+  `2025`, `2025-1-01` as `2025`, `2025-03-07T10:30:00+05` as `10:30Z`. A
+  day the month lacks (`2025-02-30`) was refused only by an assert, so a
+  compiled app kept it; the parts are now checked in every build.
+- `fromJson` reads a time as HL7's Java parser does: hours and minutes,
+  then seconds or an offset. `fromString`, `tryParse`, `fromUnits` and
+  `adjustToPrecision` refuse the same times, so a value can no longer be
+  made, written into a resource and then fail to read back. FHIRPath's
+  shorter times (`2025-03-07T10`, `2025-03-07T10:30`, a trailing `T`) come
+  from the new `FhirDateTime.fromFhirPath` / `tryParseFhirPath`.
+- Adding months or years ends on the month's last day when it lacks the
+  day (FHIRPath N1 6.6): 2025-01-31 + 1 month is 2025-02-28 (was
+  2025-03-03). Arithmetic runs on the value's own clock, not the
+  machine's time zone.
+- Comparison and `compareTo` go by the moment: offsets, leap seconds and
+  digits below a millisecond (`.005006` was equal to `.011`).
+- Offsets are written in whole minutes with their sign (`-03:15` came back
+  `-03:45`, `+01:01` as `+01:00`); `-00:00` is kept.
+- A date is never written with an offset; an offset that cannot be
+  written is not kept in the fields.
+- `adjustToPrecision` keeps the offset and the fraction; an `instant` with
+  no offset is not given 0; `copyWith` keeps `id` and extensions;
+  `difference` reads offsets; `==` with a string that is not a date is
+  false, not an error.
+- Use with fhir_r4_path 0.15.1 or later: 0.15.0 builds FHIRPath's
+  shorter times with `fromString`, which now refuses them.
+
 ## [0.15.3]
 
 - A primitive with no value but an id or extensions is not empty

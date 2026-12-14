@@ -1,5 +1,13 @@
 # fhir_r4_mapping
 
+## [0.15.3]
+
+- Requires fhir_r4 0.15.4. Builder dates match it: read whole or refused,
+  the same time rule (so `build()` no longer throws on a value
+  `fromString` accepted), month-end and time-zone-free arithmetic
+  (2025-03-01 minus 1 day was 2025-03-01), comparison by moment, offsets
+  written in whole minutes, `adjustToPrecision` keeping the offset.
+
 ## [0.15.2]
 
 - Builder primitives list `id` and `extension` as their children and find
