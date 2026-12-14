@@ -37,7 +37,13 @@ void main() {
           ElementDefinitionConstraint(
             key: 'human'.toFhirId,
             human: 'Must be a valid string'.toFhirString,
-            expression: 'value.length() > 0'.toFhirString,
+            // 'wrong_value' is 11 characters. Its `value` is that text, as
+            // HL7's element model gives a primitive's value (measured with
+            // validator_cli 7.0.2: `id.select(value.length() > 0)` is true
+            // for this id, `id.select(value.length() > 20)` false). This
+            // was `> 0`, which failed only while fhir_path found no
+            // `value` on a primitive (fixed in fhir_path 0.15.14).
+            expression: 'value.length() > 20'.toFhirString,
             severity: ConstraintSeverity.error,
           ),
         ],
