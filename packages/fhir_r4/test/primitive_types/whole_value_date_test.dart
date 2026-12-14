@@ -11,7 +11,7 @@
 //
 // fhir_r4 0.15.3 read "2025-13-45" as "2025" and "2025-03-07T10:30:00+05"
 // as 10:30Z, and kept "2025-02-30" whenever asserts were off (measured
-// 2026-12-13, tool/date_probe.dart).
+// 2026-12-13).
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:test/test.dart';
 
@@ -286,8 +286,113 @@ void main() {
   test('== with a string that is not a date is false, not a throw', () {
     final date = FhirDate.fromString('2015-02-04');
     // The old parser read the date out of '@2015-02-04', so this was true.
-    expect(date == '@2015-02-04', isFalse);
-    expect(date == 'not a date', isFalse);
-    expect(date == '2015-02-04', isTrue);
+    expect(date.equals('@2015-02-04'), isFalse);
+    expect(date.equals('not a date'), isFalse);
+    expect(date.equals('2015-02-04'), isTrue);
+  });
+
+  // Second review, 2026-12-13. The time-zone cases fail on the old code
+  // only on a machine whose zone changes clocks that night (checked with
+  // TZ=America/New_York); the rest fail on the old code anywhere.
+  group('arithmetic and comparison', () {
+    FhirDateTime t(String s) => FhirDateTime.fromString(s);
+    test('a month that lacks the day ends on its last day', () {
+      // FHIRPath N1 6.6, month: "the last day of the resulting calendar
+      // month is used".
+      expect(
+        (FhirDate.fromString('2025-01-31') + ExtendedDuration(months: 1))
+            .toString(),
+        '2025-02-28',
+      );
+      expect(
+        (FhirDate.fromString('2024-02-29') + ExtendedDuration(years: 1))
+            .toString(),
+        '2025-02-28',
+      );
+      expect(
+        (FhirDate.fromString('2025-01-15') - ExtendedDuration(months: 13))
+            .toString(),
+        '2023-12-15',
+      );
+    });
+    test('the machine zone does not enter', () {
+      expect(
+          t('2025-03-09T11:30:00+09:00') < t('2025-03-09T03:00:00Z'), isTrue);
+      expect(
+          t('2025-03-09T07:30:00+05:00') == t('2025-03-09T02:30:00Z'), isTrue);
+      expect(
+        (t('2025-03-09T01:30:00-05:00') + ExtendedDuration(hours: 1))
+            .toString(),
+        '2025-03-09T02:30:00-05:00',
+      );
+    });
+    test('a leap second is the same moment at any offset', () {
+      expect(
+        t('2016-12-31T23:59:60+01:00') == t('2016-12-31T22:59:60Z'),
+        isTrue,
+      );
+    });
+    test('sorting is by moment', () {
+      final list = [t('2025-03-07T10:00:00+05:00'), t('2025-03-07T09:00:00Z')]
+        ..sort();
+      expect(list.first.toString(), '2025-03-07T10:00:00+05:00');
+    });
+    test('difference reads offsets and sub-millisecond digits', () {
+      expect(
+        t('2025-03-07T10:00:00.123456+05:00')
+            .difference(t('2025-03-07T05:00:00Z')),
+        const Duration(microseconds: 123456),
+      );
+    });
+  });
+
+  group('a value keeps what it was given', () {
+    test('every offset the spec allows reads back unchanged', () {
+      final changed = <String>[];
+      for (final sign in ['+', '-']) {
+        for (var h = 0; h <= 14; h++) {
+          for (var m = 0; m < 60; m++) {
+            if (h == 14 && m > 0) continue;
+            final value = '2025-03-07T10:30:00$sign'
+                '${'$h'.padLeft(2, '0')}:${'$m'.padLeft(2, '0')}';
+            if (FhirDateTime.fromJson({'value': value}).toString() != value) {
+              changed.add(value);
+            }
+          }
+        }
+      }
+      expect(changed, isEmpty);
+    });
+    test('a negative offset that is not a half hour compares right', () {
+      expect(
+        FhirDateTime.fromString('2025-03-07T10:30:00-03:15') ==
+            FhirDateTime.fromString('2025-03-07T13:45:00Z'),
+        isTrue,
+      );
+    });
+    test('adjustToPrecision keeps the offset and the fraction', () {
+      final value = FhirDateTime.fromString('2025-03-07T10:30:00.123456+05:00');
+      expect(
+        value.adjustToPrecision(TemporalPrecisionEnum.second).toString(),
+        '2025-03-07T10:30:00+05:00',
+      );
+      expect(
+        value.adjustToPrecision(TemporalPrecisionEnum.millisecond).toString(),
+        '2025-03-07T10:30:00.123456+05:00',
+      );
+    });
+    test('an instant with no offset is not given one', () {
+      final value = FhirInstant.fromString('2025-03-07T10:30:00');
+      expect(value.timeZoneOffset, isNull);
+      expect((value + ExtendedDuration()).toString(), '2025-03-07T10:30:00');
+    });
+    test('copyWith keeps id and extensions', () {
+      final value = FhirDateTime.fromString('2025-03-07T10:30:00Z').copyWith(
+        id: 'd1'.toFhirString,
+        extension_: [FhirExtension(url: 'http://example.org/x'.toFhirString)],
+      );
+      expect(value.id?.toString(), 'd1');
+      expect(value.extension_, hasLength(1));
+    });
   });
 }

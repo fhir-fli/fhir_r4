@@ -84,4 +84,44 @@ void main() {
       isFalse,
     );
   });
+
+  // Second review, 2026-12-13: the Builder's arithmetic matches the core's.
+  test('day and month arithmetic', () {
+    expect(
+      (FhirDateBuilder.fromString('2025-01-15') - ExtendedDuration(months: 1))
+          .toString(),
+      '2024-12-15',
+    );
+    expect(
+      (FhirDateBuilder.fromString('2025-03-01') - ExtendedDuration(days: 1))
+          .toString(),
+      '2025-02-28',
+    );
+    expect(
+      (FhirDateBuilder.fromString('2025-01-31') + ExtendedDuration(months: 1))
+          .toString(),
+      '2025-02-28',
+    );
+  });
+
+  test('offsets and the machine zone', () {
+    // Fails on the old code only where clocks change that night (checked
+    // with TZ=America/New_York).
+    expect(
+      (FhirDateTimeBuilder.fromString('2025-03-09T02:30:00Z') +
+              ExtendedDuration())
+          .toString(),
+      '2025-03-09T02:30:00Z',
+    );
+    expect(
+      FhirDateTimeBuilder.fromString('2025-03-07T10:30:00-03:15').toString(),
+      '2025-03-07T10:30:00-03:15',
+    );
+    expect(
+      FhirDateTimeBuilder.fromString('2025-03-07T10:30:00.123456+05:00')
+          .adjustToPrecision(TemporalPrecisionEnum.second)
+          .toString(),
+      '2025-03-07T10:30:00+05:00',
+    );
+  });
 }

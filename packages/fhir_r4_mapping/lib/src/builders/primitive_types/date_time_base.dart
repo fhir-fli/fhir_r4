@@ -239,6 +239,13 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
   /// Comparison and Comparator logic
   @override
   int compareTo(FhirDateTimeBaseBuilder other) {
+    // On the moment: field by field, 10:00+05:00 sorted after 09:00Z.
+    final a = _normalized(this) ?? this;
+    final b = _normalized(other) ?? other;
+    return a._compareFields(b);
+  }
+
+  int _compareFields(FhirDateTimeBaseBuilder other) {
     var result = _compareParts(year, other.year);
     if (result != 0) return result;
 
@@ -328,8 +335,10 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     // -03:30 back by 4:30, since Dart's % is never negative.
     // Only a value with a time is moved by its offset; an offset on a date
     // (R5 allows one) must not move it to another day.
-    final offset = dateTime.hour == null ? 0 : dateTime.timeZoneOffset ?? 0;
-    if (offset != 0) {
+    // Every value with a time goes through [plus], even at offset 0, so a
+    // leap second (second 60) rolls into the next minute on both sides.
+    if (dateTime.hour != null) {
+      final offset = dateTime.timeZoneOffset ?? 0;
       dateTime = dateTime + ExtendedDuration(minutes: -(offset * 60).round());
     }
     // Built from the parts as they are: through fromUnits' int the
@@ -530,6 +539,8 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
           timeZoneOffset: null,
           isUtc: false,
           element: element,
+          id: id,
+          extension_: extension_,
           disallowExtensions: disallowExtensions,
           objectPath: objectPath ?? 'DateTime',
         );
@@ -549,6 +560,8 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         timeZoneOffset: dateTimeMap['timeZoneOffset'] as num?,
         isUtc: dateTimeMap['isUtc'] == 0,
         element: element,
+        id: id,
+        extension_: extension_,
         disallowExtensions: disallowExtensions,
         objectPath: objectPath ?? 'DateTime',
       );
@@ -561,6 +574,8 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
           day: null,
           isUtc: false,
           element: element,
+          id: id,
+          extension_: extension_,
           disallowExtensions: disallowExtensions,
           objectPath: objectPath ?? 'Date',
         );
@@ -575,6 +590,8 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         timeZoneOffset: dateTimeMap['timeZoneOffset'] as num?,
         isUtc: dateTimeMap['isUtc'] == 0,
         element: element,
+        id: id,
+        extension_: extension_,
         disallowExtensions: disallowExtensions,
         objectPath: objectPath ?? 'Date',
       );
@@ -593,6 +610,8 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
           timeZoneOffset: null,
           isUtc: false,
           element: element,
+          id: id,
+          extension_: extension_,
           disallowExtensions: disallowExtensions,
           objectPath: objectPath ?? 'Instant',
         );
@@ -617,9 +636,13 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         second: dateTimeMap['second']! as int,
         millisecond: dateTimeMap['millisecond'] as int?,
         microsecond: dateTimeMap['microsecond'] as String?,
-        timeZoneOffset: dateTimeMap['timeZoneOffset'] as num? ?? 0,
+        // No offset stays none, as for a dateTime; 0 here made
+        // valueDateTime UTC while the string had no offset.
+        timeZoneOffset: dateTimeMap['timeZoneOffset'] as num?,
         isUtc: dateTimeMap['isUtc'] == 0,
         element: element,
+        id: id,
+        extension_: extension_,
         disallowExtensions: disallowExtensions,
         objectPath: objectPath ?? 'Instant',
       );
@@ -643,19 +666,29 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     final belowMicro =
         extra != null && extra.length > 3 ? extra.substring(3) : '';
 
-    // Construct a Dart DateTime to handle overflow corrections
-    final dateTime = DateTime(
-      (fhirDateTimeBase.year ?? 0) + o.years,
-      (fhirDateTimeBase.month ?? 0) + o.months == 0
-          ? 1
-          : (fhirDateTimeBase.month ?? 0) + o.months,
-      (fhirDateTimeBase.day ?? 0) + o.days == 0
-          ? 1
-          : (fhirDateTimeBase.day ?? 0) + o.days,
-      (fhirDateTimeBase.hour ?? 0) + o.hours,
-      (fhirDateTimeBase.minute ?? 0) + o.minutes,
-      (fhirDateTimeBase.second ?? 0) + o.seconds,
-      (fhirDateTimeBase.millisecond ?? 0) + o.milliseconds,
+    // As fhir_rN's FhirDateTimeBase.plus. FHIRPath N1 (hl7.org/fhirpath/N1,
+    // read 2026-12-13), 6.6 Date/Time Arithmetic, verbatim: "If the
+    // resulting date is not a valid date in the resulting year, the last
+    // day of the resulting calendar month is used." Years and months move
+    // the month, the day is clamped, the rest rolls over. On the value's
+    // own wall clock as UTC fields, never the machine's zone. This turned a
+    // day or month that summed to 0 into 1, so 2025-03-01 minus 1 day was
+    // 2025-03-01, and used a local DateTime.
+    final base = fhirDateTimeBase;
+    final monthIndex =
+        (base.year ?? 0) * 12 + (base.month ?? 1) - 1 + o.years * 12 + o.months;
+    final y = (monthIndex / 12).floor();
+    final m = monthIndex - y * 12 + 1;
+    final day = base.day ?? 1;
+    final lastDay = DateTime.utc(y, m + 1, 0).day;
+    final dateTime = DateTime.utc(
+      y,
+      m,
+      (day > lastDay ? lastDay : day) + o.days,
+      (base.hour ?? 0) + o.hours,
+      (base.minute ?? 0) + o.minutes,
+      (base.second ?? 0) + o.seconds,
+      (base.millisecond ?? 0) + o.milliseconds,
       normalizedMicrosecond + o.microseconds,
     );
 
@@ -949,38 +982,18 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
       throw ArgumentError('The year must be set to calculate the difference');
     }
 
-    final thisDateTime = DateTime(
-      year!,
-      month ?? 0,
-      day ?? 0,
-      hour ?? 0,
-      minute ?? 0,
-      second ?? 0,
-      millisecond ?? 0,
-      microsecond == null
-          ? 0
-          : ((num.tryParse(microsecond!) ?? 0) / 1000).toInt(),
-    );
-    final dateTimeBase = other is DateTime
-        ? FhirDateTimeBuilder.fromDateTime(other)
-        : other as FhirDateTimeBaseBuilder;
-
-    if (dateTimeBase.year == null) {
+    final dateTimeBase =
+        other is DateTime ? null : other as FhirDateTimeBaseBuilder;
+    if (dateTimeBase != null && dateTimeBase.year == null) {
       throw ArgumentError('The year must be set to calculate the difference');
     }
-    final otherDateTime = DateTime(
-      dateTimeBase.year!,
-      dateTimeBase.month ?? 0,
-      dateTimeBase.day ?? 0,
-      dateTimeBase.hour ?? 0,
-      dateTimeBase.minute ?? 0,
-      dateTimeBase.second ?? 0,
-      dateTimeBase.millisecond ?? 0,
-      dateTimeBase.microsecond == null
-          ? 0
-          : ((num.tryParse(dateTimeBase.microsecond!) ?? 0) / 1000).toInt(),
+    // Through [valueDateTime], which reads the offset and the digits after
+    // the millisecond. This built local DateTimes from the fields: offsets
+    // were ignored, a missing month or day was 0 (the month or day before),
+    // and .123456 added 456 ms.
+    return valueDateTime!.difference(
+      other is DateTime ? other : dateTimeBase!.valueDateTime!,
     );
-    return thisDateTime.difference(otherDateTime);
   }
 
   @override
@@ -1323,50 +1336,32 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
       throw ArgumentError('FhirDate cannot support precision beyond day.');
     }
 
-    if (this is FhirDateTimeBuilder) {
-      return FhirDateTimeBuilder.fromUnits(
-        year: year!,
-        month: precision.index >= TemporalPrecisionEnum.month.index
-            ? defaultOrError('month', month, 1)
-            : null,
-        day: precision.index >= TemporalPrecisionEnum.day.index
-            ? defaultOrError('day', day, 1)
-            : null,
-        hour: precision.index >= TemporalPrecisionEnum.hour.index
-            ? defaultOrError('hour', hour, 0)
-            : null,
-        minute: precision.index >= TemporalPrecisionEnum.minute.index
-            ? defaultOrError('minute', minute, 0)
-            : null,
-        second: precision.index >= TemporalPrecisionEnum.second.index
-            ? defaultOrError('second', second, 0)
-            : null,
-        millisecond: precision == TemporalPrecisionEnum.millisecond
-            ? defaultOrError('millisecond', millisecond, 0)
-            : null,
-        isUtc: isUtc,
-        element: element,
-      );
+    if (this is FhirInstantBuilder &&
+        precision.index < TemporalPrecisionEnum.second.index) {
+      throw ArgumentError('FhirInstant requires at least second precision.');
     }
-
-    if (this is FhirInstantBuilder) {
-      if (precision.index < TemporalPrecisionEnum.second.index) {
-        throw ArgumentError('FhirInstant requires at least second precision.');
-      }
-      return FhirInstantBuilder.fromUnits(
-        year: year!,
-        month: defaultOrError('month', month, 1),
-        day: defaultOrError('day', day, 1),
-        hour: defaultOrError('hour', hour, 0),
-        minute: defaultOrError('minute', minute, 0),
-        second: defaultOrError('second', second, 0),
-        millisecond: precision == TemporalPrecisionEnum.millisecond
-            ? defaultOrError('millisecond', millisecond, 0)
-            : null,
-        isUtc: isUtc,
-        element: element,
-        timeZoneOffset: timeZoneOffset ?? 0,
-      );
+    if (this is FhirDateTimeBuilder || this is FhirInstantBuilder) {
+      bool keeps(TemporalPrecisionEnum p) => precision.index >= p.index;
+      // Built from the parts so the offset and the digits below a
+      // millisecond stay; through fromUnits 10:30:00+05:00 at second
+      // precision became 10:30:00, read as local time.
+      final adjusted = <String, Object?>{
+        'year': year,
+        'month': keeps(TemporalPrecisionEnum.month) ? month ?? 1 : null,
+        'day': keeps(TemporalPrecisionEnum.day) ? day ?? 1 : null,
+        'hour': keeps(TemporalPrecisionEnum.hour) ? hour ?? 0 : null,
+        'minute': keeps(TemporalPrecisionEnum.minute) ? minute ?? 0 : null,
+        'second': keeps(TemporalPrecisionEnum.second) ? second ?? 0 : null,
+        'millisecond':
+            keeps(TemporalPrecisionEnum.millisecond) ? millisecond ?? 0 : null,
+        'microsecond':
+            keeps(TemporalPrecisionEnum.millisecond) ? microsecond : null,
+        'timeZoneOffset': timeZoneOffset,
+        'isUtc': isUtc ? 0 : 1,
+      };
+      return this is FhirInstantBuilder
+          ? _constructor<FhirInstantBuilder>(adjusted, null, true, element)
+          : _constructor<FhirDateTimeBuilder>(adjusted, null, true, element);
     }
 
     throw UnsupportedError('Unknown FhirDateTimeBaseBuilder subclass.');
@@ -1375,20 +1370,16 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
 
 /// [Date](https://www.hl7.org/fhir/datatypes.html#date)
 extension TimeZoneOffsetDouble on double {
-  /// Converts a double to a time zone offset string.
+  /// Converts an offset in hours to `+hh:mm` / `-hh:mm`.
+  ///
+  /// In whole minutes, from the absolute value: `this % 1` is never
+  /// negative in Dart, so -03:15 came back -03:45, and +01:01
+  /// (1.0166... hours) truncated to +01:00. -0.0 writes -00:00.
   String get timeZoneOffsetToString {
-    final offsetHours = toInt();
-
-    /// Extract hours from offset
-    final offsetMinutes = this % 1 * 60;
-
-    /// Extract remaining minutes from offset
-
-    final hoursString = offsetHours.abs().toString().padLeft(2, '0');
-    final minutesString =
-        offsetMinutes.abs().toInt().toString().padLeft(2, '0');
-
-    return '${this < 0 ? '-' : '+'}$hoursString:$minutesString';
+    final totalMinutes = (abs() * 60).round();
+    final hours = (totalMinutes ~/ 60).toString().padLeft(2, '0');
+    final minutes = (totalMinutes % 60).toString().padLeft(2, '0');
+    return '${isNegative ? '-' : '+'}$hours:$minutes';
   }
 }
 
