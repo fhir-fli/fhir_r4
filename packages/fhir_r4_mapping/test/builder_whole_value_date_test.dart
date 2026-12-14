@@ -2,6 +2,8 @@
 // dateTime or instant string is read whole or refused. The Builder matched
 // any prefix of its regex, so "2025-13-45" read as "2025" (the parts were
 // checked, but only the parts that matched).
+import 'dart:io';
+
 import 'package:fhir_r4_mapping/fhir_r4_mapping.dart';
 import 'package:test/test.dart';
 
@@ -146,5 +148,46 @@ void main() {
           .toString(),
       '2025-03-07T10:30:00+05:00',
     );
+  });
+  test(
+    'the machine zone does not enter (run in New York time)',
+    () async {
+      // In a CI runner's UTC the old code passed too; a child process with
+      // TZ set is the only way to test this here.
+      final result = await Process.run(
+        Platform.resolvedExecutable,
+        ['run', 'test/tz_probe.dart'],
+        environment: {'TZ': 'America/New_York'},
+      );
+      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      expect(result.stdout.toString().trim(), 'ok');
+    },
+    // A child `dart run` compiles the package first; under a full
+    // suite that took more than the 30 s default.
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
+
+  test(
+    'the year is checked when an element is given too',
+    () async {
+      // The range was skipped whenever an element was given; only an assert
+      // caught it, so a test run (asserts on) passed and an app kept year 0.
+      final result = await Process.run(
+        Platform.resolvedExecutable,
+        ['run', 'test/year_probe.dart'],
+      );
+      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+      expect(result.stdout.toString().trim(), 'ok');
+    },
+    // A child `dart run` compiles the package first; under a full
+    // suite that took more than the 30 s default.
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
+
+  test('a value moved past year 9999 compares', () {
+    final high = FhirDateTimeBuilder.fromString('9999-12-31T23:59:59-05:00');
+    final low = FhirDateTimeBuilder.fromString('0001-01-01T00:00:00+05:30');
+    expect(high.hashCode, isA<int>());
+    expect(([high, low]..sort()).first, same(low));
   });
 }

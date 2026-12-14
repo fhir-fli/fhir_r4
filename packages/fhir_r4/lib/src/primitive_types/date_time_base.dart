@@ -1,5 +1,20 @@
 part of 'primitive_types.dart';
 
+/// A value's parts moved to UTC, for comparing and hashing only. A plain
+/// record, never a checked value: moved to UTC, 9999-12-31T23:59:59-05:00
+/// is in year 10000, and building a checked value from it threw, so `==`,
+/// `hashCode` and `sort` threw on a value fromJson had read.
+typedef _Moment = ({
+  int? year,
+  int? month,
+  int? day,
+  int? hour,
+  int? minute,
+  int? second,
+  int? millisecond,
+  String? microsecond,
+});
+
 /// The most digits a fraction of a second may have, or null for no limit.
 /// R4B profiles-types.json 4.3.0, dateTime, instant and time: `[0-9]+`.
 const int? _maxFractionDigits = null;
@@ -348,55 +363,45 @@ abstract class FhirDateTimeBase extends PrimitiveType
   /// Comparison and Comparator logic
   @override
   int compareTo(FhirDateTimeBase other) {
-    // On the moment: compared field by field, 10:00+05:00 sorted after
-    // 09:00Z although it is four hours earlier.
-    final a = _normalized(this) ?? this;
-    final b = _normalized(other) ?? other;
-    return a._compareFields(b);
+    // On the moment: field by field, 10:00+05:00 sorted after 09:00Z.
+    final a = _normalized(this);
+    final b = _normalized(other);
+    if (a == null || b == null) {
+      return a == null ? (b == null ? 0 : -1) : 1;
+    }
+    for (final (x, y) in [
+      (a.year, b.year),
+      (a.month, b.month),
+      (a.day, b.day),
+      (a.hour, b.hour),
+      (a.minute, b.minute),
+      (a.second, b.second),
+    ]) {
+      if (x == y) continue;
+      if (x == null) return -1;
+      if (y == null) return 1;
+      return x.compareTo(y);
+    }
+    if (a.millisecond == null && b.millisecond == null) return 0;
+    return _compareFractions(_secondFraction(a), _secondFraction(b));
   }
 
-  int _compareFields(FhirDateTimeBase other) {
-    var result = _compareParts(year, other.year);
-    if (result != 0) return result;
-
-    result = _compareParts(month, other.month);
-    if (result != 0) return result;
-
-    result = _compareParts(day, other.day);
-    if (result != 0) return result;
-
-    result = _compareParts(hour, other.hour);
-    if (result != 0) return result;
-
-    result = _compareParts(minute, other.minute);
-    if (result != 0) return result;
-
-    result = _compareParts(second, other.second);
-    if (result != 0) return result;
-
-    result = _compareParts(millisecond, other.millisecond);
-    if (result != 0) return result;
-
-    return _compareMicroseconds(microsecond, other.microsecond);
+  /// The fraction of a second as its digits, trailing zeros dropped: the
+  /// millisecond's three, then any after them. `.5` and `.500000` are both
+  /// `5`; seconds and their fraction compare as one decimal (FHIRPath N1
+  /// 6.1, "decimal equality semantics").
+  static String _secondFraction(_Moment m) {
+    final digits =
+        '${(m.millisecond ?? 0).toString().padLeft(3, '0')}${m.microsecond ?? ''}';
+    return digits.replaceFirst(RegExp(r'0+$'), '');
   }
 
-  int _compareParts(num? part1, num? part2) {
-    if (part1 == null && part2 == null) return 0; // Both unspecified
-    if (part1 == null) return -1; // Only part1 unspecified
-    if (part2 == null) return 1; // Only part2 unspecified
-    return part1.compareTo(part2); // Compare specified parts
-  }
-
-  int _compareMicroseconds(String? micro1, String? micro2) {
-    if (micro1 == null && micro2 == null) return 0; // Both unspecified
-    if (micro1 == null) return -1; // Only micro1 unspecified
-    if (micro2 == null) return 1; // Only micro2 unspecified
-
-    // Normalize both strings to 6 characters for comparison
-    final paddedMicro1 = micro1.trim().padRight(6, '0');
-    final paddedMicro2 = micro2.trim().padRight(6, '0');
-
-    return paddedMicro1.compareTo(paddedMicro2);
+  /// Two [_secondFraction]s compared as decimals: padded to one length, digit
+  /// by digit. Joined and parsed as an int, a fraction of more digits
+  /// counted for more (.1000000001 > .2), and 20 digits overflowed.
+  static int _compareFractions(String a, String b) {
+    final length = a.length > b.length ? a.length : b.length;
+    return a.padRight(length, '0').compareTo(b.padRight(length, '0'));
   }
 
   bool? _compare(Comparator comparator, Object o) {
@@ -425,7 +430,7 @@ abstract class FhirDateTimeBase extends PrimitiveType
   /// compares as unknown, as a date with no value does: `==` must not
   /// throw. The old parser read a date off the middle of a string, so
   /// `FhirDate('2015-02-04') == '@2015-02-04'` was true.
-  static FhirDateTime? _normalizedOrNull(Object o) {
+  static _Moment? _normalizedOrNull(Object o) {
     try {
       return _normalized(
         constructor<FhirDateTime>(input: o, allowPartialTime: true),
@@ -435,45 +440,89 @@ abstract class FhirDateTimeBase extends PrimitiveType
     }
   }
 
-  /// [value] moved to UTC (no offset counts as UTC) at its own precision,
-  /// or null when it has no value.
-  static FhirDateTime? _normalized(FhirDateTimeBase value) {
-    if (value.valueString == null || value.year == null) {
-      return null;
+  /// [value]'s parts moved to UTC at its own precision, or null when it
+  /// has no value. Only a value with a time is moved: an offset on a date
+  /// (R5 allows one) does not make it another day. A time with no offset is
+  /// the machine's local time, as [valueDateTime] reads it. FHIRPath N1
+  /// (hl7.org/fhirpath/N1, read 2026-12-13), 6.1 Equality, verbatim: "In
+  /// the simplest case, it's the timezone offset of the local server." It
+  /// was taken as UTC here and as local time in [difference], so the two
+  /// disagreed. The local moment is DateTime(...).toUtc(), as
+  /// [valueDateTime] reads it: a time in the hour skipped when clocks go
+  /// forward is read an hour later (taking the zone's offset instead
+  /// made 02:30 equal 01:30). A leap second (second 60) rolls into the
+  /// next minute.
+  static _Moment? _normalized(FhirDateTimeBase value) {
+    final year = value.year;
+    if (value.valueString == null || year == null) return null;
+    final hour = value.hour;
+    if (hour == null) {
+      return (
+        year: year,
+        month: value.month,
+        day: value.day,
+        hour: null,
+        minute: null,
+        second: null,
+        millisecond: null,
+        microsecond: null,
+      );
     }
-    var dateTime = constructor<FhirDateTime>(input: value) as FhirDateTime;
-    // The offset in whole minutes. Splitting it into hours and `% 1` took
-    // -03:30 back by 4:30, since Dart's % is never negative.
-    // Only a value with a time is moved by its offset. An offset on a date
-    // (R5 allows one) moved 2025-03-07+05:00 to the 6th, and a negative one
-    // did not move it at all.
-    // Every value with a time goes through [plus], even at offset 0, so a
-    // leap second (second 60) rolls into the next minute on both sides:
-    // 23:59:60+01:00 and 22:59:60Z are the same moment.
-    if (dateTime.hour != null) {
-      final offset = dateTime.timeZoneOffset ?? 0;
-      dateTime = dateTime + ExtendedDuration(minutes: -(offset * 60).round());
-    }
-    // Built from the parts as they are: through fromUnits' int the
-    // microsecond string lost its leading zeros, so .005006 read as .0056.
-    return _constructor<FhirDateTime>(
-      <String, Object?>{
-        'year': dateTime.year,
-        'month': dateTime.month,
-        'day': dateTime.day,
-        'hour': dateTime.hour,
-        'minute': dateTime.minute,
-        'second': dateTime.second,
-        'millisecond': dateTime.millisecond,
-        'microsecond': dateTime.microsecond,
-        'isUtc': 1,
-      },
-      null,
-      true,
-    ) as FhirDateTime;
+    final extra = value.microsecond;
+    final micros =
+        extra == null ? 0 : int.parse(extra.padRight(3, '0').substring(0, 3));
+    final belowMicro =
+        extra != null && extra.length > 3 ? extra.substring(3) : '';
+    final parts = [
+      year,
+      value.month ?? 1,
+      value.day ?? 1,
+      hour,
+      value.minute ?? 0,
+      value.second ?? 0,
+      value.millisecond ?? 0,
+      micros,
+    ];
+    final wall = DateTime.utc(
+      parts[0],
+      parts[1],
+      parts[2],
+      parts[3],
+      parts[4],
+      parts[5],
+      parts[6],
+      parts[7],
+    );
+    final offset = value.isUtc
+        ? Duration.zero
+        : value.timeZoneOffset != null
+            ? Duration(minutes: (value.timeZoneOffset! * 60).round())
+            : wall.difference(DateTime(
+                parts[0],
+                parts[1],
+                parts[2],
+                parts[3],
+                parts[4],
+                parts[5],
+                parts[6],
+                parts[7],
+              ).toUtc());
+    final utc = wall.subtract(offset);
+    return (
+      year: utc.year,
+      month: value.month == null ? null : utc.month,
+      day: value.day == null ? null : utc.day,
+      hour: utc.hour,
+      minute: value.minute == null ? null : utc.minute,
+      second: value.second == null ? null : utc.second,
+      millisecond: value.millisecond == null ? null : utc.millisecond,
+      microsecond: extra == null
+          ? null
+          : '${utc.microsecond.toString().padLeft(3, '0')}$belowMicro',
+    );
   }
 
-  int? _compareWithPrecision(FhirDateTimeBase lhs, FhirDateTimeBase rhs) {
+  int? _compareWithPrecision(_Moment lhs, _Moment rhs) {
     if (lhs.year != null || rhs.year != null) {
       if (lhs.year == null || rhs.year == null) {
         return null;
@@ -528,17 +577,7 @@ abstract class FhirDateTimeBase extends PrimitiveType
     }
 
     if (lhs.millisecond != null || rhs.millisecond != null) {
-      final lhsMilliseconds = lhs.millisecond == null || lhs.millisecond == 0
-          ? '000'
-          : lhs.millisecond!.toString().padLeft(3, '0');
-      final rhsMilliseconds = rhs.millisecond == null || rhs.millisecond == 0
-          ? '000'
-          : rhs.millisecond!.toString().padLeft(3, '0');
-      final lhsMicroseconds = lhs.microsecond?.padRight(6, '0') ?? '000000';
-      final rhsMicroseconds = rhs.microsecond?.padRight(6, '0') ?? '000000';
-      final lhsPartialSeconds = int.parse('$lhsMilliseconds$lhsMicroseconds');
-      final rhsPartialSeconds = int.parse('$rhsMilliseconds$rhsMicroseconds');
-      return lhsPartialSeconds.compareTo(rhsPartialSeconds);
+      return _compareFractions(_secondFraction(lhs), _secondFraction(rhs));
     }
 
     return 0;
@@ -1025,10 +1064,6 @@ abstract class FhirDateTimeBase extends PrimitiveType
     // value hashes alike.
     final utc = _normalized(this);
     if (utc == null) return valueString.hashCode;
-    final fraction = utc.second == null
-        ? null
-        : '${utc.millisecond ?? 0}'.padLeft(3, '0') +
-            (utc.microsecond ?? '').padRight(6, '0');
     return Object.hash(
       utc.year,
       utc.month,
@@ -1036,7 +1071,7 @@ abstract class FhirDateTimeBase extends PrimitiveType
       utc.hour,
       utc.minute,
       utc.second,
-      fraction == null ? null : int.parse(fraction),
+      utc.second == null ? null : _secondFraction(utc),
     );
   }
 

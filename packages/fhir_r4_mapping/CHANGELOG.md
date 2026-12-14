@@ -7,6 +7,9 @@
   `fromString` accepted), month-end and time-zone-free arithmetic
   (2025-03-01 minus 1 day was 2025-03-01), comparison by moment, offsets
   written in whole minutes, `adjustToPrecision` keeping the offset.
+- A builder date's year is checked to be 1-9999 when an element is given
+  too (it was kept, and `build()` refused it); comparing and hashing no
+  longer throw near years 1 and 9999.
 
 ## [0.15.2]
 

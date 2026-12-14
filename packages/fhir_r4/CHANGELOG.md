@@ -19,6 +19,14 @@
   machine's time zone.
 - Comparison and `compareTo` go by the moment: offsets, leap seconds and
   digits below a millisecond (`.005006` was equal to `.011`).
+- `==`, `hashCode` and sorting no longer throw on a value whose moment in
+  UTC falls outside years 1-9999 (`9999-12-31T23:59:59-05:00`). A
+  fraction of a second compares as a decimal at any length
+  (`.1000000001` was after `.2`; 20 digits overflowed). A time with no
+  offset compares in the machine's zone, as `difference` and
+  `valueDateTime` read it (FHIRPath N1 6.1); it was taken as UTC. A time
+  in the hour skipped when clocks go forward reads an hour later, as
+  `valueDateTime` reads it.
 - Offsets are written in whole minutes with their sign (`-03:15` came back
   `-03:45`, `+01:01` as `+01:00`); `-00:00` is kept.
 - A date is never written with an offset; an offset that cannot be
