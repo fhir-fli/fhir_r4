@@ -58,58 +58,64 @@ void dateTimeTest() {
     // Test for year, month, day, and hour precision
     const yyyyMMddTHH = '2012-01-31T12';
     final yyyyMMddTHHDateTime = DateTime(2012, 1, 31, 12);
+    // An hour alone, or hours and minutes with no offset, is not a FHIR
+    // dateTime (profiles-types.json dateTime regex: a time has seconds;
+    // HL7's Java parser, BaseDateTimeType.parse read 2026-12-13, also takes
+    // hours and minutes with an offset). Such a value is refused when it is
+    // made, as fromJson refuses it; this used to make it, write it into a
+    // resource, and then fail to read the resource back. FHIRPath's partial
+    // times are made with fromFhirPath.
     test('dateyyyyMMddTHHFromString', () {
-      final dateyyyyMMddTHHFromString = FhirDateTime.fromString(yyyyMMddTHH);
-      expect(dateyyyyMMddTHHFromString.valueString, equals(yyyyMMddTHH));
-      expect(
-        dateyyyyMMddTHHFromString.valueDateTime,
-        equals(yyyyMMddTHHDateTime),
-      );
-      expect(dateyyyyMMddTHHFromString.toJson()['value'], equals(yyyyMMddTHH));
+      expect(() => FhirDateTime.fromString(yyyyMMddTHH), throwsArgumentError);
+      final fhirPath = FhirDateTime.fromFhirPath(yyyyMMddTHH);
+      expect(fhirPath.valueString, equals(yyyyMMddTHH));
+      expect(fhirPath.valueDateTime, equals(yyyyMMddTHHDateTime));
     });
     test('dateyyyyMMddTHHFromUnits', () {
-      final dateyyyyMMddTHHFromUnits =
-          FhirDateTime.fromUnits(year: 2012, month: 1, day: 31, hour: 12);
-      expect(dateyyyyMMddTHHFromUnits.valueString, equals(yyyyMMddTHH));
       expect(
-        dateyyyyMMddTHHFromUnits.valueDateTime,
-        equals(yyyyMMddTHHDateTime),
+        () => FhirDateTime.fromUnits(year: 2012, month: 1, day: 31, hour: 12),
+        throwsArgumentError,
       );
-      expect(dateyyyyMMddTHHFromUnits.toJson()['value'], equals(yyyyMMddTHH));
     });
 
     // Test for year, month, day, hour, and minute precision
     const yyyyMMddTHHmm = '2012-01-31T12:30';
     final yyyyMMddTHHmmDateTime = DateTime(2012, 1, 31, 12, 30);
     test('dateyyyyMMddTHHmmFromString', () {
-      final dateyyyyMMddTHHmmFromString =
-          FhirDateTime.fromString(yyyyMMddTHHmm);
-      expect(dateyyyyMMddTHHmmFromString.valueString, equals(yyyyMMddTHHmm));
       expect(
-        dateyyyyMMddTHHmmFromString.valueDateTime,
-        equals(yyyyMMddTHHmmDateTime),
+        () => FhirDateTime.fromString(yyyyMMddTHHmm),
+        throwsArgumentError,
       );
+      final fhirPath = FhirDateTime.fromFhirPath(yyyyMMddTHHmm);
+      expect(fhirPath.valueString, equals(yyyyMMddTHHmm));
+      expect(fhirPath.valueDateTime, equals(yyyyMMddTHHmmDateTime));
+      // With an offset, hours and minutes are read.
       expect(
-        dateyyyyMMddTHHmmFromString.toJson()['value'],
-        equals(yyyyMMddTHHmm),
+        FhirDateTime.fromString('${yyyyMMddTHHmm}Z').toJson()['value'],
+        equals('${yyyyMMddTHHmm}Z'),
       );
     });
     test('dateyyyyMMddTHHmmFromUnits', () {
-      final dateyyyyMMddTHHmmFromUnits = FhirDateTime.fromUnits(
-        year: 2012,
-        month: 1,
-        day: 31,
-        hour: 12,
-        minute: 30,
-      );
-      expect(dateyyyyMMddTHHmmFromUnits.valueString, equals(yyyyMMddTHHmm));
       expect(
-        dateyyyyMMddTHHmmFromUnits.valueDateTime,
-        equals(yyyyMMddTHHmmDateTime),
+        () => FhirDateTime.fromUnits(
+          year: 2012,
+          month: 1,
+          day: 31,
+          hour: 12,
+          minute: 30,
+        ),
+        throwsArgumentError,
       );
       expect(
-        dateyyyyMMddTHHmmFromUnits.toJson()['value'],
-        equals(yyyyMMddTHHmm),
+        FhirDateTime.fromUnits(
+          year: 2012,
+          month: 1,
+          day: 31,
+          hour: 12,
+          minute: 30,
+          isUtc: true,
+        ).valueString,
+        equals('${yyyyMMddTHHmm}Z'),
       );
     });
 

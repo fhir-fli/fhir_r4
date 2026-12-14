@@ -42,13 +42,36 @@ void main() {
       expect(FhirDateBuilder.fromString(value).valueString, value);
     }
     for (final value in [
-      '2025-03-07T10:30',
+      '2025-03-07T10:30Z',
       '2025-03-07T10:30:00',
       '2025-03-07T10:30:00+05:30',
       '2025-03-07T23:59:60Z',
     ]) {
       expect(FhirDateTimeBuilder.fromString(value).valueString, value);
+      // build() reads it back as a FhirDateTime.
+      expect(FhirDateTimeBuilder.fromString(value).build().valueString, value);
     }
+  });
+
+  test('a time fromJson refuses is refused when made', () {
+    // build() goes through FhirDateTime.fromJson; a Builder made from
+    // '2025-03-07T10:30' could not be built.
+    for (final value in ['2025-03-07T', '2025-03-07T10', '2025-03-07T10:30']) {
+      expect(
+        () => FhirDateTimeBuilder.fromString(value),
+        throwsArgumentError,
+        reason: value,
+      );
+    }
+    expect(
+      () => FhirDateTimeBuilder.fromUnits(
+        year: 2025,
+        month: 3,
+        day: 7,
+        hour: 10,
+      ),
+      throwsArgumentError,
+    );
   });
 
   test('a date from a UTC DateTime has no offset, and one Z otherwise', () {

@@ -90,7 +90,8 @@ class FhirValueFactory implements IFhirValueFactory {
         return disallowExtensions ? v.noExtensions() : v;
       case 'dateTime':
       default:
-        final v = FhirDateTime.fromString(value);
+        // FHIRPath values may be partial times, which fromString refuses.
+        final v = FhirDateTime.fromFhirPath(value);
         return disallowExtensions ? v.noExtensions() : v;
     }
   }
@@ -102,7 +103,7 @@ class FhirValueFactory implements IFhirValueFactory {
   /// what makes `@2015 is Date` true.
   @override
   FhirBase? tryDateTime(String? value) =>
-      FhirDateTime.tryParse(value)?.noExtensions();
+      FhirDateTime.tryParseFhirPath(value)?.noExtensions();
 
   /// Parses [value] as a `date`, returning null when invalid. Result is a
   /// System value (no extensions), per the Java reference.
@@ -117,7 +118,7 @@ class FhirValueFactory implements IFhirValueFactory {
   FhirBase? tryDate(String? value) {
     final date = FhirDate.tryParse(value);
     if (date != null) return date.noExtensions();
-    final dateTime = FhirDateTime.tryParse(value);
+    final dateTime = FhirDateTime.tryParseFhirPath(value);
     if (dateTime == null || dateTime.year == null) return null;
     return FhirDate.fromUnits(
       year: dateTime.year!,

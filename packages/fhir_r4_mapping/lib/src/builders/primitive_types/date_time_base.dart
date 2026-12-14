@@ -317,7 +317,9 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
   /// `FhirDate('2015-02-04') == '@2015-02-04'` was true.
   static FhirDateTimeBuilder? _normalizedOrNull(Object o) {
     try {
-      return _normalized(constructor<FhirDateTimeBuilder>(input: o));
+      return _normalized(
+        constructor<FhirDateTimeBuilder>(input: o, allowPartialTime: true),
+      );
     } on ArgumentError {
       return null;
     }
@@ -466,6 +468,7 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     List<dynamic>? annotations,
     bool? disallowExtensions,
     String? objectPath,
+    bool allowPartialTime = false,
   }) {
     // If input is null, return an instance with only the element
     if (input == null) {
@@ -474,11 +477,18 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     final Map<String, dynamic> dateTimeMap;
 
     if (input is String) {
-      dateTimeMap = formatDateTimeString<T>(_cleanInput(input));
+      dateTimeMap = formatDateTimeString<T>(
+        _cleanInput(input),
+        allowPartialTime: allowPartialTime,
+      );
     } else if (input is DateTime) {
       dateTimeMap = _mapFromDateTime<T>(input);
     } else if (input is FhirDateTimeBaseBuilder && input.valueString != null) {
-      dateTimeMap = formatDateTimeString<T>(_cleanInput(input.valueString!));
+      // An existing value keeps its precision.
+      dateTimeMap = formatDateTimeString<T>(
+        _cleanInput(input.valueString!),
+        allowPartialTime: true,
+      );
     } else {
       throw ArgumentError('Invalid input for FhirDateTimeBaseBuilder');
     }
@@ -804,6 +814,23 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
 
   /// Factory constructor to create a [FhirDateTimeBaseBuilder] from
   /// individual units.
+  /// A time has hours and minutes, and seconds unless it has an offset, as
+  /// fhir_rN's FhirDateTimeBase._checkWholeTime.
+  static void _checkWholeTime({
+    required int? hour,
+    required int? minute,
+    required int? second,
+    required bool hasOffset,
+  }) {
+    if (hour == null) return;
+    if (minute == null || (second == null && !hasOffset)) {
+      throw ArgumentError(
+        'A time needs hours and minutes, and seconds or an offset '
+        '(hour $hour, minute $minute, second $second)',
+      );
+    }
+  }
+
   static FhirDateTimeBaseBuilder fromUnits<T>({
     required int year,
     required bool isUtc,
@@ -823,6 +850,12 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         '(the microseconds after the millisecond).',
       );
     }
+    _checkWholeTime(
+      hour: hour,
+      minute: minute,
+      second: second,
+      hasOffset: isUtc || timeZoneOffset != null,
+    );
     final dateTimeMap = <String, Object?>{
       'year': year,
       'month': month,
@@ -1134,7 +1167,10 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
   /// Throws [ArgumentError] when it is not a value of type [T]: a value is
   /// never cut short to the part that matched (this matched any prefix, so
   /// `2025-13-45` read as `2025`).
-  static Map<String, dynamic> formatDateTimeString<T>(String dateTimeString) {
+  static Map<String, dynamic> formatDateTimeString<T>(
+    String dateTimeString, {
+    bool allowPartialTime = false,
+  }) {
     final match = (T == FhirDateBuilder ? dateExp : dateTimeExp)
         .firstMatch(dateTimeString);
     String? group(String name) =>
@@ -1154,6 +1190,21 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         !(_offsetWithoutTime && group('month') != null && group('t') == null)) {
       throw ArgumentError(
         'Invalid date-time string (an offset with no time): $dateTimeString',
+      );
+    }
+    // As fhir_rN's fromString and fromJson: a time has hours and minutes,
+    // and seconds unless an offset follows; no trailing `T` (HL7's Java
+    // parser, BaseDateTimeType.parse, read 2026-12-13). build() goes
+    // through FhirDateTime.fromJson, which refused what this made.
+    if (!allowPartialTime &&
+        T != FhirDateBuilder &&
+        ((group('t') != null && group('minute') == null) ||
+            (group('second') == null &&
+                group('minute') != null &&
+                group('timezone') == null))) {
+      throw ArgumentError(
+        'Invalid date-time string (a time needs hours and minutes, and '
+        'seconds or an offset): $dateTimeString',
       );
     }
 
@@ -1359,6 +1410,12 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         'timeZoneOffset': timeZoneOffset,
         'isUtc': isUtc ? 0 : 1,
       };
+      _checkWholeTime(
+        hour: adjusted['hour'] as int?,
+        minute: adjusted['minute'] as int?,
+        second: adjusted['second'] as int?,
+        hasOffset: isUtc || timeZoneOffset != null,
+      );
       return this is FhirInstantBuilder
           ? _constructor<FhirInstantBuilder>(adjusted, null, true, element)
           : _constructor<FhirDateTimeBuilder>(adjusted, null, true, element);

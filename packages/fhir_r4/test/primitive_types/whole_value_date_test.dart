@@ -82,13 +82,10 @@ void main() {
         expect(FhirDate.fromString(value).valueString, value);
       });
     }
-    // FHIRPath's partial times (an hour alone) and a trailing T are read by
-    // fromString (FHIRPath N1, DATETIME literal), not by fromJson.
+    // A time with seconds and no offset is read, as fromJson reads it.
     const dateTimes = [
       '2025',
       '2025-03-07',
-      '2025-03-07T10',
-      '2025-03-07T10:30',
       '2025-03-07T10:30:00',
       '2025-03-07T10:30:00Z',
       '2025-03-07T10:30:00+05:30',
@@ -101,8 +98,56 @@ void main() {
         expect(FhirDateTime.fromString(value).valueString, value);
       });
     }
-    test('a trailing T reads as the date (FHIRPath @2025-03-07T)', () {
-      expect(FhirDateTime.fromString('2025-03-07T').valueString, '2025-03-07');
+    test('what fromJson refuses, fromString refuses', () {
+      // Made here, such a value was written into a resource and then the
+      // resource did not read back.
+      for (final value in [
+        '2025-03-07T',
+        '2025-03-07T10',
+        '2025-03-07T10:30'
+      ]) {
+        expect(
+          () => FhirDateTime.fromString(value),
+          throwsArgumentError,
+          reason: value,
+        );
+        expect(FhirDateTime.tryParse(value), isNull, reason: value);
+      }
+    });
+    test("FHIRPath's partial times come from fromFhirPath", () {
+      // FHIRPath N1, DATETIME literal: '@' DATEFORMAT 'T' (TIMEFORMAT
+      // TIMEZONEOFFSETFORMAT?)?
+      expect(FhirDateTime.fromFhirPath('2025-03-07T10').valueString,
+          '2025-03-07T10');
+      expect(FhirDateTime.fromFhirPath('2025-03-07T10:30').valueString,
+          '2025-03-07T10:30');
+      expect(
+          FhirDateTime.fromFhirPath('2025-03-07T').valueString, '2025-03-07');
+      expect(FhirDateTime.tryParseFhirPath('2025-13-45'), isNull);
+      // Its own string kept through copyWith; a new one is checked.
+      final partial = FhirDateTime.fromFhirPath('2025-03-07T10');
+      expect(partial.copyWith().valueString, '2025-03-07T10');
+      expect(
+        () => partial.copyWith(newValue: '2025-03-07T11'),
+        throwsArgumentError,
+      );
+    });
+    test('adjustToPrecision refuses a time fromJson refuses', () {
+      final value = FhirDateTime.fromString('2025-03-07T10:30:00');
+      expect(
+        () => value.adjustToPrecision(TemporalPrecisionEnum.hour),
+        throwsArgumentError,
+      );
+      expect(
+        () => value.adjustToPrecision(TemporalPrecisionEnum.minute),
+        throwsArgumentError,
+      );
+      expect(
+        FhirDateTime.fromString('2025-03-07T10:30:00Z')
+            .adjustToPrecision(TemporalPrecisionEnum.minute)
+            .toString(),
+        '2025-03-07T10:30Z',
+      );
     });
     test('quotes and spaces round a value are dropped', () {
       expect(FhirDate.fromString('"2025-03-07"').valueString, '2025-03-07');

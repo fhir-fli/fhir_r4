@@ -368,6 +368,8 @@ class FhirDateTimeBuilder extends FhirDateTimeBaseBuilder
   }) {
     return FhirDateTimeBaseBuilder.constructor<FhirDateTimeBuilder>(
       input: newValue ?? valueString,
+      // The value's own string keeps its precision; a new one is checked.
+      allowPartialTime: newValue == null,
       element: (element ?? this.element)?.copyWith(
         userData: userData ?? this.element?.userData,
         formatCommentsPre: formatCommentsPre ?? this.element?.formatCommentsPre,
