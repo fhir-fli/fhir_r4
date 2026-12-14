@@ -56,6 +56,12 @@ void main() {
       if ((t('2025-03-08T12:00:00') + ExtendedDuration(days: 1)).toString() !=
           '2025-03-09T12:00:00-04:00')
         'a day across the skipped hour',
+      // A value with an offset adds on its own clock (N1 6.7 adds to the day
+      // component). HL7's Java adds in the machine's zone even here and
+      // gives 19:00:00Z.
+      if ((t('2025-03-08T20:00:00Z') + ExtendedDuration(days: 1)).toString() !=
+          '2025-03-09T20:00:00Z')
+        'a day with a fixed offset',
       if ((t('2025-11-02T00:30:00') + ExtendedDuration(hours: 2)).toString() !=
           '2025-11-02T01:30:00-05:00')
         'two hours into the repeated hour',

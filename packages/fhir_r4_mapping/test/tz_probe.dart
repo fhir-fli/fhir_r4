@@ -25,6 +25,12 @@ void main() {
       if ((t('2025-03-08T12:00:00') + ExtendedDuration(days: 1)).toString() !=
           '2025-03-09T12:00:00-04:00')
         'a day across the skipped hour',
+      // A value with an offset adds on its own clock (N1 6.7 adds to the day
+      // component). HL7's Java adds in the machine's zone even here and
+      // gives 19:00:00Z.
+      if ((t('2025-03-08T20:00:00Z') + ExtendedDuration(days: 1)).toString() !=
+          '2025-03-09T20:00:00Z')
+        'a day with a fixed offset',
       // No offset is New York time here: 10:00 is 15:00Z, after 13:00Z.
       if (t('2025-01-01T10:00:00') > t('2025-01-01T12:00:00-01:00') != true)
         'a time with no offset is local',
@@ -50,6 +56,12 @@ void main() {
     if (zone == 'Pacific/Kwajalein' &&
         t('1969-09-30T12:00:00') != t('1969-10-01T00:00:00Z'))
       'a day-long repeat',
+    // At UTC+0 a stamped offset is written +00:00, as the model and HL7's
+    // Java write it; the Builder wrote Z.
+    if (zone == 'UTC' &&
+        (t('2025-01-01T10:00:00') + ExtendedDuration(hours: 1)).toString() !=
+            '2025-01-01T11:00:00+00:00')
+      'a stamped zero offset is +00:00',
   ];
   stdout.writeln(wrong.isEmpty ? 'ok' : wrong.join('; '));
 }

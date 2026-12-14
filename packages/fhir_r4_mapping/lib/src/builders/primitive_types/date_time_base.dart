@@ -854,7 +854,9 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     // As fhir_rN's FhirDateTimeBase.plus: HL7's Java model
     // (BaseDateTimeType.add). Years and months keep the day or clamp it to
     // the month's last day (FHIRPath N1 6.7); weeks and days keep the time
-    // of day; hours and smaller move the moment. A value with no offset is
+    // of day; hours and smaller move the moment. A value with an offset is
+    // added on its own clock (Java uses the machine's zone even then; see
+    // fhir_rN's FhirDateTimeBase.plus). A value with no offset is
     // added in the machine's zone, and a result with a time carries the
     // machine's offset, as Java writes it.
     final extra = base.microsecond;
@@ -902,7 +904,10 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
               )
             : null,
         'timeZoneOffset': stamp ? offsetHours : base.timeZoneOffset,
-        'isUtc': (stamp ? offsetHours == 0 : base.isUtc) ? 0 : 1,
+        // A stamped offset is written as an offset, `+00:00` at UTC+0, as
+        // the model and HL7's Java write it; a Builder writes `Z` only for
+        // isUtc.
+        'isUtc': (!stamp && base.isUtc) ? 0 : 1,
       },
       null,
       true,

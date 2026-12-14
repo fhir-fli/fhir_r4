@@ -171,7 +171,7 @@ void main() {
       '2025-03-07T10:30:00+05:00',
     );
   });
-  for (final zone in ['America/New_York', 'Pacific/Kwajalein']) {
+  for (final zone in ['America/New_York', 'Pacific/Kwajalein', 'UTC']) {
     test(
       'offsets ignore the machine zone; no offset uses it ($zone)',
       () async {

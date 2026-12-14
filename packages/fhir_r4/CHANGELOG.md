@@ -28,9 +28,12 @@ Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
   day (FHIRPath N1 6.7): 2025-01-31 + 1 month is 2025-02-28 (was
   2025-03-03). Adding follows HL7's Java model (BaseDateTimeType.add):
   weeks and days keep the time of day, hours and smaller move the moment.
-  A value with an offset adds on its own clock. A value with no offset
-  adds in the machine's zone, and a result with a time carries the
-  machine's offset, as Java writes it: in New York
+  A value with an offset adds on its own clock; Java adds even these in
+  the machine's zone (in New York `2025-03-08T20:00:00Z` + 1 day is
+  `19:00:00Z` there and `20:00:00Z` here; FHIRPath N1 6.7 adds to the day
+  component). A value with no offset adds in the machine's zone, and a
+  result with a time carries the machine's offset, as Java writes it, so
+  it no longer equals a copy of the value with no offset: in New York
   `2025-03-09T01:30:00` + 1 hour is `2025-03-09T03:30:00-04:00` (it was
   02:30, a time the clocks skip). In Apia, 2011-12-29 + 1 day is
   2011-12-31 (Apia skipped the 30th).

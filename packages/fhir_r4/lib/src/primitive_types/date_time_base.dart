@@ -963,8 +963,11 @@ abstract class FhirDateTimeBase extends PrimitiveType
     // resulting date is not a valid date in the resulting year, the last
     // day of the resulting calendar month is used."); weeks and days move
     // the date and keep the time of day; hours and smaller move the moment.
-    // A value with an offset does this on its own clock. A value with no
-    // offset does it in the machine's zone, as Java reads it, and a result
+    // A value with an offset does this on its own clock, as N1 6.7 adds to
+    // the day component; Java adds in the machine's zone even then (in New
+    // York 2025-03-08T20:00:00Z + 1 day is 19:00:00Z in Java, a 23-hour day
+    // for a UTC value; measured with validator_cli, core 7.0.2). A value
+    // with no offset does it in the machine's zone, as Java reads it, and a result
     // with a time carries the machine's offset at that moment, as Java
     // writes it: in New York 2025-03-09T01:30:00 + 1 hour is
     // 2025-03-09T03:30:00-04:00 (it was 02:30, a time the clocks skip, and
