@@ -36,7 +36,10 @@ Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
   New York `2025-03-09T01:30:00` + 1 hour is `2025-03-09T03:30:00-04:00`
   (it was `03:30:00` with no offset; `==` still finds them equal), and
   + 24 hours is `2025-03-09T13:00:00-04:00` (it was `12:00:00`, a day). In
-  Apia, 2011-12-29 + 1 day is 2011-12-31 (Apia skipped the 30th).
+  Apia, 2011-12-29 + 1 day is still 2011-12-31 (Apia skipped the 30th).
+  FHIRPath's `+` (fhir_path 0.15.15) adds a value with no offset on its
+  own clock instead, as FHIRPath N1 6.7 says, so there
+  `@2025-03-08T12:00:00 + 24 hours` is `2025-03-09T12:00:00`.
 - `ExtendedDuration` keeps hours, days and weeks as given. It folded 24
   hours into a day, 7 days into a week that adding then dropped
   (2025-01-01 + 7 days gave 2025-01-01) and 4 weeks into a month (+ 28
