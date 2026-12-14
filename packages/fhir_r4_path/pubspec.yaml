@@ -28,7 +28,7 @@ environment:
 
 dependencies:
   fhir_node: ^0.6.2
-  fhir_path: ^0.15.13
+  fhir_path: ^0.15.14
   fhir_r4: ^0.15.4
 
 dev_dependencies:

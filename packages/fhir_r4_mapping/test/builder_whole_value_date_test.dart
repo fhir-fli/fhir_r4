@@ -149,23 +149,25 @@ void main() {
       '2025-03-07T10:30:00+05:00',
     );
   });
-  test(
-    'the machine zone does not enter (run in New York time)',
-    () async {
-      // In a CI runner's UTC the old code passed too; a child process with
-      // TZ set is the only way to test this here.
-      final result = await Process.run(
-        Platform.resolvedExecutable,
-        ['run', 'test/tz_probe.dart'],
-        environment: {'TZ': 'America/New_York'},
-      );
-      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
-      expect(result.stdout.toString().trim(), 'ok');
-    },
-    // A child `dart run` compiles the package first; under a full
-    // suite that took more than the 30 s default.
-    timeout: const Timeout(Duration(minutes: 5)),
-  );
+  for (final zone in ['America/New_York', 'Pacific/Kwajalein']) {
+    test(
+      'offsets ignore the machine zone; no offset uses it ($zone)',
+      () async {
+        // In a CI runner's UTC the old code passed too; a child process with
+        // TZ set is the only way to test this here.
+        final result = await Process.run(
+          Platform.resolvedExecutable,
+          ['run', 'test/tz_probe.dart'],
+          environment: {'TZ': zone},
+        );
+        expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+        expect(result.stdout.toString().trim(), 'ok');
+      },
+      // A child `dart run` compiles the package first; under a full
+      // suite that took more than the 30 s default.
+      timeout: const Timeout(Duration(minutes: 5)),
+    );
+  }
 
   test(
     'the year is checked when an element is given too',

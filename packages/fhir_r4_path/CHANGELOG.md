@@ -2,7 +2,7 @@
 
 ## [0.15.1]
 
-- Requires fhir_r4 0.15.4 and fhir_path 0.15.13. FHIRPath date-times are built with
+- Requires fhir_r4 0.15.4 and fhir_path 0.15.14. FHIRPath date-times are built with
   `FhirDateTime.fromFhirPath`, so partial times still parse.
 - `toDate()` of a DateTime gives its date (fhir_r4 0.15.4 no longer reads
   a date off the start of a longer string).

@@ -15,6 +15,67 @@ typedef _Moment = ({
   String? microsecond,
 });
 
+/// A wall clock with no offset as a moment in the machine's zone, read as
+/// HL7's Java parser reads it (BaseDateTimeType.parse sets the fields on a
+/// GregorianCalendar in the default zone). A time the clocks skip is read
+/// later by the gap, as Dart reads it (02:30 on 2025-03-09 in New York is
+/// 07:30Z in both). A time the clocks repeat is read as its second
+/// occurrence, with the offset after the change (01:30 on 2025-11-02 is
+/// 06:30Z in Java); Dart takes the first (05:30Z), so the later reading
+/// that keeps the same wall clock is chosen here.
+DateTime _localWallClock(
+  int year,
+  int month,
+  int day,
+  int hour,
+  int minute,
+  int second,
+  int millisecond,
+  int microsecond,
+) {
+  final first = DateTime(
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
+    millisecond,
+    microsecond,
+  );
+  final wall = DateTime.utc(
+    year,
+    month,
+    day,
+    hour,
+    minute,
+    second,
+    millisecond,
+    microsecond,
+  );
+  var chosen = first;
+  // The offsets near the wall clock: a repeat lasts from minutes to a day
+  // (Pacific/Kwajalein repeated 23 hours on 1969-09-30), so the offset
+  // after it is looked for 3 and 26 hours either side.
+  for (final hours in const [3, 26, -3, -26]) {
+    final near = first.add(Duration(hours: hours));
+    final candidate = DateTime.fromMicrosecondsSinceEpoch(
+      wall.subtract(near.timeZoneOffset).microsecondsSinceEpoch,
+    );
+    // The same wall clock as Dart's reading (a leap second already rolled
+    // into the next minute), at a later moment: the repeat's second time.
+    final sameClock = candidate.year == first.year &&
+        candidate.month == first.month &&
+        candidate.day == first.day &&
+        candidate.hour == first.hour &&
+        candidate.minute == first.minute &&
+        candidate.second == first.second &&
+        candidate.millisecond == first.millisecond;
+    if (sameClock && candidate.isAfter(chosen)) chosen = candidate;
+  }
+  return chosen;
+}
+
 /// The fraction-of-a-second digits in the version's regexes. R4B
 /// profiles-types.json 4.3.0, dateTime, instant and time: `[0-9]+`.
 const String _fractionDigits = '[0-9]+';
@@ -117,7 +178,7 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
       );
     }
     // No offset: no instant of its own; the local zone is assumed.
-    return DateTime(
+    return _localWallClock(
       year!,
       month ?? 1,
       day ?? 1,
@@ -334,9 +395,15 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
   /// [value]'s parts moved to UTC at its own precision, or null when it
   /// has no value. Only a value with a time is moved: an offset on a date
   /// (R5 allows one) does not make it another day. A time with no offset is
-  /// the machine's local time, as [valueDateTime] reads it. FHIRPath N1
-  /// (hl7.org/fhirpath/N1, read 2026-12-13), 6.1 Equality, verbatim: "In
-  /// the simplest case, it's the timezone offset of the local server." It
+  /// the machine's local time, as [valueDateTime] reads it (R4B search
+  /// 3.1.1.4.7: "the servers local time zone should be assumed"). FHIRPath
+  /// N1 (hl7.org/fhirpath/N1, read 2026-12-13), 6.1 Equality, verbatim:
+  /// "For DateTime values that do not have a timezone offsets, whether or
+  /// not to provide a default timezone offset is a policy decision. In the
+  /// simplest case, no default timezone offset is provided, but some
+  /// implementations may use the client's or the evaluating system's
+  /// timezone offset." HL7's Java engine uses the evaluating system's
+  /// (FHIRPathEngine.compareDateTimeElements), as fhir_path does. It
   /// was taken as UTC here and as local time in [difference], so the two
   /// disagreed. The local moment is DateTime(...).toUtc(), as
   /// [valueDateTime] reads it: a time in the hour skipped when clocks go
@@ -388,7 +455,7 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         ? Duration.zero
         : value.timeZoneOffset != null
             ? Duration(minutes: (value.timeZoneOffset! * 60).round())
-            : wall.difference(DateTime(
+            : wall.difference(_localWallClock(
                 parts[0],
                 parts[1],
                 parts[2],

@@ -368,7 +368,7 @@ void main() {
         '2023-12-15',
       );
     });
-    test('the machine zone does not enter', () {
+    test('a value with an offset ignores the machine zone', () {
       expect(
         t('2025-03-09T11:30:00+09:00') < t('2025-03-09T03:00:00Z'),
         isTrue,
@@ -452,23 +452,25 @@ void main() {
       expect(value.extension_, hasLength(1));
     });
   });
-  test(
-    'the machine zone does not enter (run in New York time)',
-    () async {
-      // In a CI runner's UTC the old code passed too; a child process with
-      // TZ set is the only way to test this here.
-      final result = await Process.run(
-        Platform.resolvedExecutable,
-        ['run', 'test/primitive_types/tz_probe.dart'],
-        environment: {'TZ': 'America/New_York'},
-      );
-      expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
-      expect(result.stdout.toString().trim(), 'ok');
-    },
-    // A child `dart run` compiles the package first; under a full
-    // suite that took more than the 30 s default.
-    timeout: const Timeout(Duration(minutes: 5)),
-  );
+  for (final zone in ['America/New_York', 'Pacific/Kwajalein']) {
+    test(
+      'offsets ignore the machine zone; no offset uses it ($zone)',
+      () async {
+        // In a CI runner's UTC the old code passed too; a child process with
+        // TZ set is the only way to test this here.
+        final result = await Process.run(
+          Platform.resolvedExecutable,
+          ['run', 'test/primitive_types/tz_probe.dart'],
+          environment: {'TZ': zone},
+        );
+        expect(result.exitCode, 0, reason: '${result.stdout}${result.stderr}');
+        expect(result.stdout.toString().trim(), 'ok');
+      },
+      // A child `dart run` compiles the package first; under a full
+      // suite that took more than the 30 s default.
+      timeout: const Timeout(Duration(minutes: 5)),
+    );
+  }
 
   group('comparing at the edges', () {
     FhirDateTime j(String s) => FhirDateTime.fromJson({'value': s});
