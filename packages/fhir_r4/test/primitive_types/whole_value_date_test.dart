@@ -150,11 +150,11 @@ void main() {
         () => value.adjustToPrecision(TemporalPrecisionEnum.minute),
         throwsArgumentError,
       );
+      // With an offset too: the dateTime regex requires seconds.
       expect(
-        FhirDateTime.fromString('2025-03-07T10:30:00Z')
-            .adjustToPrecision(TemporalPrecisionEnum.minute)
-            .toString(),
-        '2025-03-07T10:30Z',
+        () => FhirDateTime.fromString('2025-03-07T10:30:00Z')
+            .adjustToPrecision(TemporalPrecisionEnum.minute),
+        throwsArgumentError,
       );
     });
     test('quotes and spaces round a value are dropped', () {
@@ -167,16 +167,48 @@ void main() {
   // (org.hl7.fhir.r4b.model.BaseDateTimeType.parse, read 2026-12-13): a
   // time with no offset when it has seconds (fhir_r4_db searches such
   // values, search 3.1.1.4.7), but not an hour alone, hours and minutes
-  // with no offset, or a trailing T.
+  // (with or without an offset), or a trailing T.
+  group('adding a duration', () {
+    // Hours stay hours and days stay days (a day is not always 24 hours,
+    // a month is not 4 weeks). Folded, 7 days became a week that plus
+    // dropped, 28 days a month, and fromDuration counted a Duration's days
+    // twice.
+    test('days and weeks are added', () {
+      final d = FhirDate.fromString('2025-01-01');
+      expect((d + ExtendedDuration(days: 7)).toString(), '2025-01-08');
+      expect((d + ExtendedDuration(days: 28)).toString(), '2025-01-29');
+      expect((d + ExtendedDuration(weeks: 2)).toString(), '2025-01-15');
+      expect((d - ExtendedDuration(days: 7)).toString(), '2024-12-25');
+    });
+    test('a Duration is its exact length', () {
+      final e = ExtendedDuration.fromDuration(const Duration(hours: 25));
+      expect([e.days, e.hours], [0, 25]);
+      expect(
+        (FhirDateTime.fromString('2025-01-01T00:00:00Z') + e).toString(),
+        '2025-01-02T01:00:00Z',
+      );
+      final year = ExtendedDuration.fromDuration(const Duration(days: 365));
+      expect(
+        (FhirDateTime.fromString('2024-01-01T00:00:00Z') + year).toString(),
+        '2024-12-31T00:00:00Z',
+      );
+    });
+    test('a fraction keeps its own length', () {
+      // .1234 + 1 ms was written .124400.
+      expect(
+        (FhirDateTime.fromString('2025-03-07T10:00:00.1234Z') +
+                ExtendedDuration(milliseconds: 1))
+            .toString(),
+        '2025-03-07T10:00:00.1244Z',
+      );
+    });
+  });
+
   group('fromJson refuses what is not a whole value', () {
     test('a time with seconds and no offset is read', () {
       expect(
         FhirDateTime.fromJson({'value': '2025-03-07T10:30:00'}).valueString,
         '2025-03-07T10:30:00',
-      );
-      expect(
-        FhirDateTime.fromJson({'value': '2025-03-07T10:30+05:00'}).valueString,
-        '2025-03-07T10:30+05:00',
       );
     });
     test('a cut-off or impossible value is refused', () {
@@ -188,6 +220,11 @@ void main() {
         '2025T',
         '2025-03-07T10',
         '2025-03-07T10:30',
+        // Hours and minutes with an offset: the regex requires seconds, and
+        // HL7's Java model refuses it ("datatype DateTimeType does not
+        // support MINUTE precision", measured 2026-12-14). It was read.
+        '2025-03-07T10:30+05:00',
+        '2025-03-07T10:30Z',
       ]) {
         expect(
           () => FhirDateTime.fromJson({'value': value}),
@@ -350,7 +387,7 @@ void main() {
   group('arithmetic and comparison', () {
     FhirDateTime t(String s) => FhirDateTime.fromString(s);
     test('a month that lacks the day ends on its last day', () {
-      // FHIRPath N1 6.6, month: "the last day of the resulting calendar
+      // FHIRPath N1 6.7, month: "the last day of the resulting calendar
       // month is used".
       expect(
         (FhirDate.fromString('2025-01-31') + ExtendedDuration(months: 1))
@@ -438,10 +475,19 @@ void main() {
         '2025-03-07T10:30:00.123456+05:00',
       );
     });
-    test('an instant with no offset is not given one', () {
+    test('an instant with no offset is not given one when read', () {
       final value = FhirInstant.fromString('2025-03-07T10:30:00');
       expect(value.timeZoneOffset, isNull);
-      expect((value + ExtendedDuration()).toString(), '2025-03-07T10:30:00');
+      expect(value.isUtc, isFalse);
+      expect(value.toString(), '2025-03-07T10:30:00');
+      // Adding runs in the machine's zone and the result carries its
+      // offset, as HL7's Java model writes it; the moment is unchanged.
+      final added = value + ExtendedDuration();
+      expect(
+        added.valueDateTime!.isAtSameMomentAs(value.valueDateTime!),
+        isTrue,
+      );
+      expect(added.isUtc || added.timeZoneOffset != null, isTrue);
     });
     test('copyWith keeps id and extensions', () {
       final value = FhirDateTime.fromString('2025-03-07T10:30:00Z').copyWith(
@@ -452,7 +498,11 @@ void main() {
       expect(value.extension_, hasLength(1));
     });
   });
-  for (final zone in ['America/New_York', 'Pacific/Kwajalein']) {
+  for (final zone in [
+    'America/New_York',
+    'Pacific/Kwajalein',
+    'Pacific/Apia',
+  ]) {
     test(
       'offsets ignore the machine zone; no offset uses it ($zone)',
       () async {

@@ -1,22 +1,47 @@
 # fhir_r4
 
-## [0.15.4]
+## [0.16.0]
+
+Breaking: `fromString`, `tryParse`, `fromUnits` and `adjustToPrecision` now
+refuse values they used to accept (a cut-off date, a time without
+seconds), adding a duration follows HL7's Java model, and
+`ExtendedDuration` no longer folds hours into days or weeks into months.
+Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
+0.15 releases build FHIRPath's shorter times with `fromString`.
 
 - `date`, `dateTime` and `instant` strings are read whole or refused. The
   old pattern matched any start of the string: `2025-13-45` was read as
   `2025`, `2025-1-01` as `2025`, `2025-03-07T10:30:00+05` as `10:30Z`. A
   day the month lacks (`2025-02-30`) was refused only by an assert, so a
   compiled app kept it; the parts are now checked in every build.
-- `fromJson` reads a time as HL7's Java parser does: hours and minutes,
-  then seconds or an offset. `fromString`, `tryParse`, `fromUnits` and
-  `adjustToPrecision` refuse the same times, so a value can no longer be
+- A time needs hours, minutes and seconds, as the dateTime regex in
+  profiles-types.json requires, and HL7's Java model also refuses a time
+  without seconds ("datatype DateTimeType does not support MINUTE
+  precision"). `fromJson`
+  read hours and minutes with an offset (`2025-03-07T10:30Z`).
+  `fromString`, `tryParse`, `fromUnits` and `adjustToPrecision` refuse the
+  same times, so a value can no longer be
   made, written into a resource and then fail to read back. FHIRPath's
   shorter times (`2025-03-07T10`, `2025-03-07T10:30`, a trailing `T`) come
   from the new `FhirDateTime.fromFhirPath` / `tryParseFhirPath`.
 - Adding months or years ends on the month's last day when it lacks the
-  day (FHIRPath N1 6.6): 2025-01-31 + 1 month is 2025-02-28 (was
-  2025-03-03). Arithmetic runs on the value's own clock, not the
-  machine's time zone.
+  day (FHIRPath N1 6.7): 2025-01-31 + 1 month is 2025-02-28 (was
+  2025-03-03). Adding follows HL7's Java model (BaseDateTimeType.add):
+  weeks and days keep the time of day, hours and smaller move the moment.
+  A value with an offset adds on its own clock. A value with no offset
+  adds in the machine's zone, and a result with a time carries the
+  machine's offset, as Java writes it: in New York
+  `2025-03-09T01:30:00` + 1 hour is `2025-03-09T03:30:00-04:00` (it was
+  02:30, a time the clocks skip). In Apia, 2011-12-29 + 1 day is
+  2011-12-31 (Apia skipped the 30th).
+- `ExtendedDuration` keeps hours, days and weeks as given. It folded 24
+  hours into a day, 7 days into a week that adding then dropped
+  (2025-01-01 + 7 days gave 2025-01-01) and 4 weeks into a month (+ 28
+  days gave 2025-02-01). `ExtendedDuration.fromDuration` keeps a
+  Duration's exact length in hours and smaller; it counted the days twice
+  (25 hours became 2 days and 1 hour) and 365 days as a year.
+- Adding keeps a fraction of a second at its own length (`.1234` + 1 ms
+  is `.1244`; it was written `.124400`).
 - Comparison and `compareTo` go by the moment: offsets, leap seconds and
   digits below a millisecond (`.005006` was equal to `.011`).
 - `==`, `hashCode` and sorting no longer throw on a value whose moment in
@@ -39,9 +64,6 @@
   no offset is not given 0; `copyWith` keeps `id` and extensions;
   `difference` reads offsets; `==` with a string that is not a date is
   false, not an error.
-- Use with fhir_r4_path 0.15.1 or later: 0.15.0 builds FHIRPath's
-  shorter times with `fromString`, which now refuses them.
-
 ## [0.15.3]
 
 - A primitive with no value but an id or extensions is not empty

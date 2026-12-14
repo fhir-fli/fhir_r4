@@ -1,11 +1,13 @@
 # fhir_r4_mapping
 
-## [0.15.3]
+## [0.16.0]
 
-- Requires fhir_r4 0.15.4. Builder dates match it: read whole or refused,
+- Requires fhir_r4 0.16.0. Builder dates match it: read whole or refused,
   the same time rule (so `build()` no longer throws on a value
-  `fromString` accepted), month-end and time-zone-free arithmetic
-  (2025-03-01 minus 1 day was 2025-03-01), comparison by moment, offsets
+  `fromString` accepted; a time needs seconds), month-end arithmetic
+  done as HL7's Java model does it (2025-03-01 minus 1 day was
+  2025-03-01; a value with no offset adds in the machine's zone),
+  `ExtendedDuration` keeping days and hours as given, comparison by moment, offsets
   written in whole minutes, `adjustToPrecision` keeping the offset.
 - A builder date's year is checked to be 1-9999 when an element is given
   too (it was kept, and `build()` refused it); comparing and hashing no

@@ -1,5 +1,6 @@
-// Run by whole_value_date_test.dart with TZ=America/New_York, where clocks
-// go forward at 02:00 on 2025-03-09. Prints `ok`, or what went wrong.
+// Run by whole_value_date_test.dart with TZ set (New York, where clocks
+// go forward at 02:00 on 2025-03-09; Kwajalein; Apia). Prints `ok`, or what
+// went wrong.
 import 'dart:io';
 
 import 'package:fhir_r4/fhir_r4.dart';
@@ -41,10 +42,33 @@ void main() {
       // second time: 06:00Z, as Java reads it (the hour check missed it).
       if (t('2025-11-02T00:59:60') != t('2025-11-02T06:00:00Z'))
         'a leap second into a repeated hour',
+      // Adding to a value with no offset runs in the machine's zone and
+      // the result carries its offset, as HL7's Java model writes it
+      // (FHIRPath engine, validator_cli core 7.0.2): an hour moves the
+      // moment, a day keeps the time of day. 01:30 + 1 hour was 02:30, a
+      // time the clocks skip, and 24 hours were a day.
+      if ((t('2025-03-09T01:30:00') + ExtendedDuration(hours: 1)).toString() !=
+          '2025-03-09T03:30:00-04:00')
+        'an hour across the skipped hour',
+      if ((t('2025-03-08T12:00:00') + ExtendedDuration(hours: 24)).toString() !=
+          '2025-03-09T13:00:00-04:00')
+        '24 hours across the skipped hour',
+      if ((t('2025-03-08T12:00:00') + ExtendedDuration(days: 1)).toString() !=
+          '2025-03-09T12:00:00-04:00')
+        'a day across the skipped hour',
+      if ((t('2025-11-02T00:30:00') + ExtendedDuration(hours: 2)).toString() !=
+          '2025-11-02T01:30:00-05:00')
+        'two hours into the repeated hour',
     ],
     // Kwajalein repeated 23 hours on 1969-09-30. Java reads 12:00 that day
     // as its second time, 1969-10-01T00:00Z; looking 3 hours either side
     // found the first, 1969-09-30T01:00Z.
+    // Apia skipped 2011-12-30: Java's day after 2011-12-29 is 2011-12-31.
+    if (zone == 'Pacific/Apia' &&
+        (FhirDate.fromString('2011-12-29') + ExtendedDuration(days: 1))
+                .toString() !=
+            '2011-12-31')
+      'a day across a skipped day',
     if (zone == 'Pacific/Kwajalein' &&
         t('1969-09-30T12:00:00') != t('1969-10-01T00:00:00Z'))
       'a day-long repeat',

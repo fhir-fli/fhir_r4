@@ -76,6 +76,85 @@ DateTime _localWallClock(
   return chosen;
 }
 
+/// [digits] (a fraction's digits after the millisecond) cut back to
+/// [length], or to the last digit that is not zero if that is longer.
+String _keepFractionLength(String digits, int length) {
+  final trimmed = digits.replaceFirst(RegExp(r'0+$'), '');
+  final keep = trimmed.length > length ? trimmed.length : length;
+  return digits.length > keep ? digits.substring(0, keep) : digits;
+}
+
+/// [from] moved by [months], then by [days], as Java's
+/// GregorianCalendar.add does it. With [fixed], [from]'s fields are a wall
+/// clock at a fixed offset (UTC fields). Otherwise [from] is a local moment:
+/// a month keeps the time of day and reads that wall clock as a value with
+/// no offset is read ([_localWallClock]); a day keeps the time of day and
+/// [from]'s offset, and takes the new moment's offset only when that keeps
+/// the new date. Checked against HL7's Java at every offset change from
+/// 2000 to 2030 in seven zones (Havana and Sao Paulo change at midnight).
+DateTime _addToCalendar(
+  DateTime from,
+  int months,
+  int days, {
+  required bool fixed,
+}) {
+  var t = from;
+  if (months != 0) {
+    final monthIndex = t.year * 12 + t.month - 1 + months;
+    final y = (monthIndex / 12).floor();
+    final m = monthIndex - y * 12 + 1;
+    final lastDay = DateTime.utc(y, m + 1, 0).day;
+    final d = t.day > lastDay ? lastDay : t.day;
+    t = fixed
+        ? DateTime.utc(
+            y,
+            m,
+            d,
+            t.hour,
+            t.minute,
+            t.second,
+            t.millisecond,
+            t.microsecond,
+          )
+        : _localWallClock(
+            y,
+            m,
+            d,
+            t.hour,
+            t.minute,
+            t.second,
+            t.millisecond,
+            t.microsecond,
+          );
+  }
+  if (days != 0) {
+    final newDate = DateTime.utc(t.year, t.month, t.day + days);
+    final timeOfDay = Duration(
+      hours: t.hour,
+      minutes: t.minute,
+      seconds: t.second,
+      milliseconds: t.millisecond,
+      microseconds: t.microsecond,
+    );
+    if (fixed) return newDate.add(timeOfDay);
+    final oldOffset = t.timeZoneOffset;
+    final moment = DateTime.fromMicrosecondsSinceEpoch(
+      newDate.add(timeOfDay).subtract(oldOffset).microsecondsSinceEpoch,
+    );
+    final change = oldOffset - moment.timeZoneOffset;
+    if (change != Duration.zero) {
+      final moved = moment.add(change);
+      if (moved.year == newDate.year &&
+          moved.month == newDate.month &&
+          moved.day == newDate.day) {
+        return moved;
+      }
+    }
+    return moment;
+  }
+  return t;
+}
+
 /// The fraction-of-a-second digits in the version's regexes. R4B
 /// profiles-types.json 4.3.0, dateTime, instant and time: `[0-9]+`.
 const String _fractionDigits = '[0-9]+';
@@ -769,62 +848,61 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
 
   /// Math operations
   static FhirDateTimeBaseBuilder plus<T>(
-    FhirDateTimeBaseBuilder fhirDateTimeBase,
+    FhirDateTimeBaseBuilder base,
     ExtendedDuration o,
   ) {
-    // [microsecond] holds the fraction's digits after the first three: its
-    // first three are microseconds (0-999), any more are below that. This
-    // padded them to six, so .123456 added 456000 microseconds.
-    final extra = fhirDateTimeBase.microsecond;
-    final normalizedMicrosecond =
+    // As fhir_rN's FhirDateTimeBase.plus: HL7's Java model
+    // (BaseDateTimeType.add). Years and months keep the day or clamp it to
+    // the month's last day (FHIRPath N1 6.7); weeks and days keep the time
+    // of day; hours and smaller move the moment. A value with no offset is
+    // added in the machine's zone, and a result with a time carries the
+    // machine's offset, as Java writes it.
+    final extra = base.microsecond;
+    final micros =
         extra == null ? 0 : int.parse(extra.padRight(3, '0').substring(0, 3));
     final belowMicro =
         extra != null && extra.length > 3 ? extra.substring(3) : '';
-
-    // As fhir_rN's FhirDateTimeBase.plus. FHIRPath N1 (hl7.org/fhirpath/N1,
-    // read 2026-12-13), 6.6 Date/Time Arithmetic, verbatim: "If the
-    // resulting date is not a valid date in the resulting year, the last
-    // day of the resulting calendar month is used." Years and months move
-    // the month, the day is clamped, the rest rolls over. On the value's
-    // own wall clock as UTC fields, never the machine's zone. This turned a
-    // day or month that summed to 0 into 1, so 2025-03-01 minus 1 day was
-    // 2025-03-01, and used a local DateTime.
-    final base = fhirDateTimeBase;
-    final monthIndex =
-        (base.year ?? 0) * 12 + (base.month ?? 1) - 1 + o.years * 12 + o.months;
-    final y = (monthIndex / 12).floor();
-    final m = monthIndex - y * 12 + 1;
-    final day = base.day ?? 1;
-    final lastDay = DateTime.utc(y, m + 1, 0).day;
-    final dateTime = DateTime.utc(
-      y,
-      m,
-      (day > lastDay ? lastDay : day) + o.days,
-      (base.hour ?? 0) + o.hours,
-      (base.minute ?? 0) + o.minutes,
-      (base.second ?? 0) + o.seconds,
-      (base.millisecond ?? 0) + o.milliseconds,
-      normalizedMicrosecond + o.microseconds,
+    final months = o.years * 12 + o.months;
+    final days = o.weeks * 7 + o.days;
+    final time = Duration(
+      hours: o.hours,
+      minutes: o.minutes,
+      seconds: o.seconds,
+      milliseconds: o.milliseconds,
+      microseconds: o.microseconds,
     );
+    final fixed = base.isUtc || base.timeZoneOffset != null;
+    final y = base.year ?? 0;
+    final mo = base.month ?? 1;
+    final d = base.day ?? 1;
+    final h = base.hour ?? 0;
+    final mi = base.minute ?? 0;
+    final s = base.second ?? 0;
+    final ms = base.millisecond ?? 0;
+    final start = fixed
+        ? DateTime.utc(y, mo, d, h, mi, s, ms, micros)
+        : _localWallClock(y, mo, d, h, mi, s, ms, micros);
+    final dt = _addToCalendar(start, months, days, fixed: fixed).add(time);
+    final stamp = !fixed && T != FhirDateBuilder && base.hour != null;
+    final offsetHours = dt.timeZoneOffset.inMinutes / Duration.minutesPerHour;
 
-    // Map the adjusted values back to a FhirDateTimeBaseBuilder,
-    // respecting original precision
     return _constructor<T>(
       <String, Object?>{
-        'year': dateTime.year,
-        'month': fhirDateTimeBase.month != null ? dateTime.month : null,
-        'day': fhirDateTimeBase.day != null ? dateTime.day : null,
-        'hour': fhirDateTimeBase.hour != null ? dateTime.hour : null,
-        'minute': fhirDateTimeBase.minute != null ? dateTime.minute : null,
-        'second': fhirDateTimeBase.second != null ? dateTime.second : null,
-        'millisecond':
-            fhirDateTimeBase.millisecond != null ? dateTime.millisecond : null,
-        // A duration has no part below a microsecond, so those digits stay.
+        'year': dt.year,
+        'month': base.month != null ? dt.month : null,
+        'day': base.day != null ? dt.day : null,
+        'hour': base.hour != null ? dt.hour : null,
+        'minute': base.minute != null ? dt.minute : null,
+        'second': base.second != null ? dt.second : null,
+        'millisecond': base.millisecond != null ? dt.millisecond : null,
         'microsecond': extra != null
-            ? '${dateTime.microsecond.toString().padLeft(3, '0')}$belowMicro'
+            ? _keepFractionLength(
+                '${dt.microsecond.toString().padLeft(3, '0')}$belowMicro',
+                extra.length,
+              )
             : null,
-        'timeZoneOffset': fhirDateTimeBase.timeZoneOffset,
-        'isUtc': fhirDateTimeBase.isUtc ? 0 : 1,
+        'timeZoneOffset': stamp ? offsetHours : base.timeZoneOffset,
+        'isUtc': (stamp ? offsetHours == 0 : base.isUtc) ? 0 : 1,
       },
       null,
       true,
@@ -842,6 +920,7 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         ExtendedDuration(
           years: -o.years,
           months: -o.months,
+          weeks: -o.weeks,
           days: -o.days,
           hours: -o.hours,
           minutes: -o.minutes,
@@ -925,12 +1004,11 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
     required int? hour,
     required int? minute,
     required int? second,
-    required bool hasOffset,
   }) {
     if (hour == null) return;
-    if (minute == null || (second == null && !hasOffset)) {
+    if (minute == null || second == null) {
       throw ArgumentError(
-        'A time needs hours and minutes, and seconds or an offset '
+        'A time needs hours, minutes and seconds '
         '(hour $hour, minute $minute, second $second)',
       );
     }
@@ -959,7 +1037,6 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
       hour: hour,
       minute: minute,
       second: second,
-      hasOffset: isUtc || timeZoneOffset != null,
     );
     final dateTimeMap = <String, Object?>{
       'year': year,
@@ -1297,19 +1374,17 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         'Invalid date-time string (an offset with no time): $dateTimeString',
       );
     }
-    // As fhir_rN's fromString and fromJson: a time has hours and minutes,
-    // and seconds unless an offset follows; no trailing `T` (HL7's Java
-    // parser, BaseDateTimeType.parse, read 2026-12-13). build() goes
+    // As fhir_rN's fromString and fromJson: a time has hours, minutes and
+    // seconds, as the version's dateTime regex requires; no trailing `T`.
+    // build() goes
     // through FhirDateTime.fromJson, which refused what this made.
     if (!allowPartialTime &&
         T != FhirDateBuilder &&
         ((group('t') != null && group('minute') == null) ||
-            (group('second') == null &&
-                group('minute') != null &&
-                group('timezone') == null))) {
+            (group('second') == null && group('minute') != null))) {
       throw ArgumentError(
-        'Invalid date-time string (a time needs hours and minutes, and '
-        'seconds or an offset): $dateTimeString',
+        'Invalid date-time string (a time needs hours, minutes and '
+        'seconds): $dateTimeString',
       );
     }
 
@@ -1519,7 +1594,6 @@ abstract class FhirDateTimeBaseBuilder extends PrimitiveTypeBuilder
         hour: adjusted['hour'] as int?,
         minute: adjusted['minute'] as int?,
         second: adjusted['second'] as int?,
-        hasOffset: isUtc || timeZoneOffset != null,
       );
       return this is FhirInstantBuilder
           ? _constructor<FhirInstantBuilder>(adjusted, null, true, element)

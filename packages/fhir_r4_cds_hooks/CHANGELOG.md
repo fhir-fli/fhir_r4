@@ -1,5 +1,10 @@
 # fhir_r4_cds_hooks
 
+## [0.16.0]
+
+- Requires fhir_r4 0.16.0, which reads dates whole or refuses them and adds
+  durations as HL7's Java model does. No code change.
+
 ## [0.15.0]
 
 - Requires fhir_r4 0.15.0. No code change.

@@ -89,9 +89,15 @@ void dateTimeTest() {
       final fhirPath = FhirDateTime.fromFhirPath(yyyyMMddTHHmm);
       expect(fhirPath.valueString, equals(yyyyMMddTHHmm));
       expect(fhirPath.valueDateTime, equals(yyyyMMddTHHmmDateTime));
-      // With an offset, hours and minutes are read.
+      // With an offset too: the dateTime regex requires seconds, and HL7's
+      // Java model refuses it ("datatype DateTimeType does not support
+      // MINUTE precision"). FHIRPath reads it.
       expect(
-        FhirDateTime.fromString('${yyyyMMddTHHmm}Z').toJson()['value'],
+        () => FhirDateTime.fromString('${yyyyMMddTHHmm}Z'),
+        throwsArgumentError,
+      );
+      expect(
+        FhirDateTime.fromFhirPath('${yyyyMMddTHHmm}Z').valueString,
         equals('${yyyyMMddTHHmm}Z'),
       );
     });
@@ -107,15 +113,15 @@ void dateTimeTest() {
         throwsArgumentError,
       );
       expect(
-        FhirDateTime.fromUnits(
+        () => FhirDateTime.fromUnits(
           year: 2012,
           month: 1,
           day: 31,
           hour: 12,
           minute: 30,
           isUtc: true,
-        ).valueString,
-        equals('${yyyyMMddTHHmm}Z'),
+        ),
+        throwsArgumentError,
       );
     });
 

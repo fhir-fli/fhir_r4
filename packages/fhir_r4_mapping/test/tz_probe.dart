@@ -13,6 +13,18 @@ void main() {
   final wrong = <String>[
     if (zone == 'America/New_York') ...[
       if (moved != '2025-03-09T02:30:00Z') 'Z + 0 gave $moved',
+      // Adding to a value with no offset runs in the machine's zone and the
+      // result carries its offset, as HL7's Java model writes it. 01:30 +
+      // 1 hour was 02:30, a time the clocks skip.
+      if ((t('2025-03-09T01:30:00') + ExtendedDuration(hours: 1)).toString() !=
+          '2025-03-09T03:30:00-04:00')
+        'an hour across the skipped hour',
+      if ((t('2025-03-08T12:00:00') + ExtendedDuration(hours: 24)).toString() !=
+          '2025-03-09T13:00:00-04:00')
+        '24 hours across the skipped hour',
+      if ((t('2025-03-08T12:00:00') + ExtendedDuration(days: 1)).toString() !=
+          '2025-03-09T12:00:00-04:00')
+        'a day across the skipped hour',
       // No offset is New York time here: 10:00 is 15:00Z, after 13:00Z.
       if (t('2025-01-01T10:00:00') > t('2025-01-01T12:00:00-01:00') != true)
         'a time with no offset is local',

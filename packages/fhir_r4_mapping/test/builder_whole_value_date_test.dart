@@ -30,6 +30,10 @@ void main() {
       '2025-03-07TZ',
       '2025T10', // an hour with no day
       '2025-03T10:30',
+      // Hours and minutes with an offset: the dateTime regex requires
+      // seconds, and HL7's Java model refuses it. It was read.
+      '2025-03-07T10:30Z',
+      '2025-03-07T10:30+05:00',
     ]) {
       expect(
         () => FhirDateTimeBuilder.fromString(value),
@@ -44,7 +48,6 @@ void main() {
       expect(FhirDateBuilder.fromString(value).valueString, value);
     }
     for (final value in [
-      '2025-03-07T10:30Z',
       '2025-03-07T10:30:00',
       '2025-03-07T10:30:00+05:30',
       '2025-03-07T23:59:60Z',
@@ -53,6 +56,25 @@ void main() {
       // build() reads it back as a FhirDateTime.
       expect(FhirDateTimeBuilder.fromString(value).build().valueString, value);
     }
+  });
+
+  test('adding a duration', () {
+    // Hours stay hours, days stay days: 7 days became a week that plus
+    // dropped, and 28 days a month.
+    final d = FhirDateBuilder.fromString('2025-01-01');
+    expect((d + ExtendedDuration(days: 7)).toString(), '2025-01-08');
+    expect((d + ExtendedDuration(days: 28)).toString(), '2025-01-29');
+    expect((d + ExtendedDuration(weeks: 2)).toString(), '2025-01-15');
+    expect((d - ExtendedDuration(days: 7)).toString(), '2024-12-25');
+    final e = ExtendedDuration.fromDuration(const Duration(hours: 25));
+    expect([e.days, e.hours], [0, 25]);
+    // .1234 + 1 ms was written .124400.
+    expect(
+      (FhirDateTimeBuilder.fromString('2025-03-07T10:00:00.1234Z') +
+              ExtendedDuration(milliseconds: 1))
+          .toString(),
+      '2025-03-07T10:00:00.1244Z',
+    );
   });
 
   test('a time fromJson refuses is refused when made', () {
