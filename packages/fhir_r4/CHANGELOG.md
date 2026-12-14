@@ -52,7 +52,8 @@ Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
 - `==`, `hashCode` and sorting no longer throw on a value whose moment in
   UTC falls outside years 1-9999 (`9999-12-31T23:59:59-05:00`). A
   fraction of a second compares as a decimal at any length
-  (`.1000000001` was after `.2`; 20 digits overflowed). A time with no
+  (past nine digits, reading failed an assertion; with assertions off,
+  `.12345678901234567890` came out after `.1234567890123456789`). A time with no
   offset compares in the machine's zone, as `difference` and
   `valueDateTime` read it, and as HL7's Java FHIRPath engine does
   (FHIRPath N1 6.1 leaves the default offset to the implementation); it
