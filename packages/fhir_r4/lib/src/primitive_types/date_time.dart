@@ -116,6 +116,17 @@ class FhirDateTime extends FhirDateTimeBase
     List<FhirExtension>? extension_,
     bool? disallowExtensions,
   }) {
+    FhirDateTimeBase._checkUnits(
+      year: year,
+      month: month,
+      day: day,
+      hour: hour,
+      minute: minute,
+      second: second,
+      millisecond: millisecond,
+      microsecond: microsecond,
+      timeZoneOffset: timeZoneOffset,
+    );
     return FhirDateTime._(
       valueString: valueString,
       year: year,
@@ -199,10 +210,12 @@ class FhirDateTime extends FhirDateTimeBase
         : null;
 
     if (value is String) {
-      return FhirDateTime.fromString(
-        value,
+      // Refused unless HL7's Java parser would read it too.
+      return FhirDateTimeBase.constructor<FhirDateTime>(
+        input: value,
         element: element,
-      );
+        fromResource: true,
+      ) as FhirDateTime;
     } else if (value is DateTime) {
       return FhirDateTime.fromDateTime(value, element: element);
     } else if (value == null) {

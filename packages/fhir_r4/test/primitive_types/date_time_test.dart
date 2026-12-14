@@ -416,9 +416,12 @@ void dateTimeTest() {
         FhirDateTime.fromString('2020-12').valueDateTime,
         DateTime(2020, 12),
       );
-      expect(() => FhirDateTime.fromString('2020-Bla'), returnsNormally);
-      expect(FhirDateTime.fromString('2020-Bla').valueString, '2020');
-      expect(FhirDateTime.fromString('2020-Bla').valueDateTime, DateTime(2020));
+      // Not a dateTime (R4B profiles-types.json 4.3.0 regex). This was read
+      // as "2020", cutting off what did not match.
+      expect(
+        () => FhirDateTime.fromString('2020-Bla'),
+        throwsA(isA<ArgumentError>()),
+      );
     });
     test('fdtdatetime', () {
       expect(
