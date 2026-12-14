@@ -32,19 +32,21 @@ Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
   the machine's zone (in New York `2025-03-08T20:00:00Z` + 1 day is
   `19:00:00Z` there and `20:00:00Z` here; FHIRPath N1 6.7 adds to the day
   component). A value with no offset adds in the machine's zone, and a
-  result with a time carries the machine's offset, as Java writes it, so
-  it no longer equals a copy of the value with no offset: in New York
-  `2025-03-09T01:30:00` + 1 hour is `2025-03-09T03:30:00-04:00` (it was
-  02:30, a time the clocks skip). In Apia, 2011-12-29 + 1 day is
-  2011-12-31 (Apia skipped the 30th).
+  result with a time carries the machine's offset, as Java writes it: in
+  New York `2025-03-09T01:30:00` + 1 hour is `2025-03-09T03:30:00-04:00`
+  (it was `03:30:00` with no offset; `==` still finds them equal), and
+  + 24 hours is `2025-03-09T13:00:00-04:00` (it was `12:00:00`, a day). In
+  Apia, 2011-12-29 + 1 day is 2011-12-31 (Apia skipped the 30th).
 - `ExtendedDuration` keeps hours, days and weeks as given. It folded 24
   hours into a day, 7 days into a week that adding then dropped
   (2025-01-01 + 7 days gave 2025-01-01) and 4 weeks into a month (+ 28
   days gave 2025-02-01). `ExtendedDuration.fromDuration` keeps a
   Duration's exact length in hours and smaller; it counted the days twice
   (25 hours became 2 days and 1 hour) and 365 days as a year.
-- Adding keeps a fraction of a second at its own length (`.1234` + 1 ms
-  is `.1244`; it was written `.124400`).
+- Adding to a fraction of a second longer than milliseconds adds to the
+  right digits and keeps its length: `.1234` + 1 ms is `.1244` (it was
+  `.5240`: the digits after the millisecond were read as microseconds
+  padded to six).
 - Comparison and `compareTo` go by the moment: offsets, leap seconds and
   digits below a millisecond (`.005006` was equal to `.011`).
 - `==`, `hashCode` and sorting no longer throw on a value whose moment in
