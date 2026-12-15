@@ -56,16 +56,13 @@ void dateTest() {
       expect(dateyyyyMMddFromString.toJson()['value'], equals(yyyyMMdd));
     });
 
+    // A date has no time and no offset (R4B profiles-types.json 4.3.0,
+    // date: "There is no time zone"). These were read as the date, cutting
+    // off the rest.
     test('yyyyMMddFromString with Offset', () {
-      final dateyyyyMMddFromString = FhirDate.fromString(yyyyMMddOffset);
       expect(
-        dateyyyyMMddFromString.valueString,
-        equals(yyyyMMddOffset.substring(0, 10)),
-      );
-      expect(dateyyyyMMddFromString.valueDateTime, equals(yyyyMMddDateTime));
-      expect(
-        dateyyyyMMddFromString.toJson()['value'],
-        equals(yyyyMMddOffset.substring(0, 10)),
+        () => FhirDate.fromString(yyyyMMddOffset),
+        throwsA(isA<ArgumentError>()),
       );
     });
 
@@ -80,21 +77,15 @@ void dateTest() {
 
     const leapYearDate = '2020-02-29';
     final leapYearDateWithOffset = '${leapYearDate}T$offset';
-    final leapYearDateTime = DateTime.parse('2020-02-29T00:00:00$offset');
 
     test('Leap Year Date from String with Offset', () {
-      final leapYearFromString = FhirDate.fromString(leapYearDateWithOffset);
       expect(
-        leapYearFromString.valueString,
-        equals(leapYearDateWithOffset.substring(0, 10)),
+        () => FhirDate.fromString(leapYearDateWithOffset),
+        throwsA(isA<ArgumentError>()),
       );
       expect(
-        leapYearFromString.valueDateTime,
-        equals(leapYearDateTime.toLocal()),
-      );
-      expect(
-        leapYearFromString.toJson()['value'],
-        equals(leapYearDateWithOffset.substring(0, 10)),
+        FhirDate.fromString(leapYearDate).valueDateTime,
+        equals(DateTime(2020, 2, 29)),
       );
     });
 

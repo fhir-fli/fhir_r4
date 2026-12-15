@@ -90,7 +90,8 @@ class FhirValueFactory implements IFhirValueFactory {
         return disallowExtensions ? v.noExtensions() : v;
       case 'dateTime':
       default:
-        final v = FhirDateTime.fromString(value);
+        // FHIRPath values may be partial times, which fromString refuses.
+        final v = FhirDateTime.fromFhirPath(value);
         return disallowExtensions ? v.noExtensions() : v;
     }
   }
@@ -102,12 +103,29 @@ class FhirValueFactory implements IFhirValueFactory {
   /// what makes `@2015 is Date` true.
   @override
   FhirBase? tryDateTime(String? value) =>
-      FhirDateTime.tryParse(value)?.noExtensions();
+      FhirDateTime.tryParseFhirPath(value)?.noExtensions();
 
   /// Parses [value] as a `date`, returning null when invalid. Result is a
   /// System value (no extensions), per the Java reference.
+  ///
+  /// The engine's `toDate()` passes a DateTime's own string here. FHIRPath
+  /// Normative Release v2.0.0 (hl7.org/fhirpath/N1, read 2026-12-13),
+  /// toDate(), verbatim: "this function will return a single date if: ...
+  /// the item is a DateTime". FhirDate used to read the date off the front
+  /// of any string; it now reads only a whole date, so a dateTime is read
+  /// as one and its date taken here.
   @override
-  FhirBase? tryDate(String? value) => FhirDate.tryParse(value)?.noExtensions();
+  FhirBase? tryDate(String? value) {
+    final date = FhirDate.tryParse(value);
+    if (date != null) return date.noExtensions();
+    final dateTime = FhirDateTime.tryParseFhirPath(value);
+    if (dateTime == null || dateTime.year == null) return null;
+    return FhirDate.fromUnits(
+      year: dateTime.year!,
+      month: dateTime.month,
+      day: dateTime.day,
+    ).noExtensions();
+  }
 
   /// Parses [value] as a `time`, returning null when invalid. Result is a
   /// System value (no extensions), per the Java reference.

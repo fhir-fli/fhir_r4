@@ -603,14 +603,22 @@ class R4ModelResolver implements ModelResolver {
       }
     }
     if (value is CqlDateTime) {
+      // A CQL DateTime may be partial (2012-01-01T10), which fromString
+      // refuses as fromJson does; fromFhirPath keeps it, as before.
       return value.valueString == null
           ? null
-          : r4.FhirDateTime.fromString(value.valueString!);
+          : r4.FhirDateTime.fromFhirPath(value.valueString!);
     }
     if (value is CqlDate) {
-      return value.valueString == null
+      // From the parts: a CqlDate built from a UTC DateTime writes its
+      // string as `2025-03-07TZ`, which is not a date.
+      return value.year == null
           ? null
-          : r4.FhirDate.fromString(value.valueString!);
+          : r4.FhirDate.fromUnits(
+              year: value.year!,
+              month: value.month,
+              day: value.day,
+            );
     }
     if (value is CqlTime) return r4.FhirTime(value.valueString);
     return value;
