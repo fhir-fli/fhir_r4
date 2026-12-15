@@ -17,6 +17,26 @@ import 'dart:io';
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:test/test.dart';
 
+/// The SDK's `dart`, for the child processes. Under `flutter test` this
+/// process is `flutter_tester`, which takes `run <file>` as its own
+/// arguments and never exits: every child-process test here timed out on
+/// CI at 5 minutes (fhir-fli/fhir_r4#73, 2026-12-15), as fhir_r4_db's zone
+/// test did before it got the same fix. `flutter test` sets FLUTTER_ROOT;
+/// the SDK's own `dart` is under it (not `bin/dart`, a wrapper that takes
+/// Flutter's lock).
+String _dartExecutable() {
+  final self = Platform.resolvedExecutable;
+  final name = self.split(Platform.pathSeparator).last;
+  if (name == 'dart' || name == 'dart.exe') return self;
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root == null) {
+    throw StateError('running under $self with no FLUTTER_ROOT');
+  }
+  final exe = Platform.isWindows ? 'dart.exe' : 'dart';
+  return [root, 'bin', 'cache', 'dart-sdk', 'bin', exe]
+      .join(Platform.pathSeparator);
+}
+
 void main() {
   group('fromString refuses what is not a whole value', () {
     const notDates = [
@@ -509,7 +529,7 @@ void main() {
         // In a CI runner's UTC the old code passed too; a child process with
         // TZ set is the only way to test this here.
         final result = await Process.run(
-          Platform.resolvedExecutable,
+          _dartExecutable(),
           ['run', 'test/primitive_types/tz_probe.dart'],
           environment: {'TZ': zone},
         );
