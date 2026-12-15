@@ -65,6 +65,10 @@ Use fhir_r4_path, fhir_r4_cql and fhir_r4_mapping 0.16.0 or later; their
   time they repeat reads as its second occurrence, with the offset after
   the change, as HL7's Java parser reads both;
   `valueDateTime` reads them the same way (it took the first).
+  FHIRPath's comparisons (fhir_path 0.15.15) read a time with no offset
+  at one offset instead, the machine's when the evaluation starts (N1
+  6.1, "a common timezone offset"), so its order does not jump an hour
+  across a clock change.
 - Offsets are written in whole minutes with their sign (`-03:15` came back
   `-03:45`, `+01:01` as `+01:00`); `-00:00` is kept.
 - A date is never written with an offset; an offset that cannot be
