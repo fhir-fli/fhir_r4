@@ -34,17 +34,11 @@ class ExtendedDuration {
     hours += minutes ~/ 60;
     minutes = minutes.abs() % 60 * isNegative(minutes);
 
-    // Hours to days conversion.
-    days += hours ~/ 24;
-    hours = hours.abs() % 24 * isNegative(hours);
-
-    // Days to weeks conversion.
-    weeks += days ~/ 7;
-    days = days.abs() % 7 * isNegative(days);
-
-    // Weeks to months conversion.
-    months += weeks ~/ 4; // Approximate conversion
-    weeks = weeks.abs() % 4 * isNegative(weeks);
+    // Hours stay hours, days stay days and weeks stay weeks: a day is not
+    // always 24 hours (the clocks change), and a month is not 4 weeks.
+    // Folded, 24 hours were added as a day, 28 days as a month (2025-01-01
+    // + 28 days gave 2025-02-01), and 7 days as a week that plus then
+    // dropped (2025-01-01 + 7 days gave 2025-01-01).
 
     // Months to years conversion.
     years += months ~/ 12;
@@ -63,16 +57,13 @@ class ExtendedDuration {
     var minutes = seconds ~/ 60;
     seconds %= 60;
 
+    // A Duration is an exact length of time, so it stays in hours and
+    // smaller. This also counted its days as days and as hours (25 hours
+    // became 2 days and 1 hour) and 365 days as a year.
     final hours = minutes ~/ 60;
     minutes %= 60;
 
-    final totalDays = duration.inDays;
-    final years = totalDays ~/ 365;
-    final remainingDays = totalDays % 365;
-
     return ExtendedDuration(
-      years: years,
-      days: remainingDays,
       hours: hours,
       minutes: minutes,
       seconds: seconds,

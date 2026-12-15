@@ -1,5 +1,14 @@
 # fhir_r4_cql
 
+## [0.16.0]
+
+- Requires fhir_r4 0.16.0. A CqlDate becomes a FhirDate from its parts:
+  a CqlDate from a UTC DateTime writes `2025-03-07TZ`, which fhir_r4
+  0.16.0 refuses.
+- A partial CqlDateTime (`2012-01-01T10`) becomes a FhirDateTime through
+  `FhirDateTime.fromFhirPath`, keeping its precision; `fromString` now
+  refuses it.
+
 ## [0.15.0]
 
 - Requires fhir_r4 0.15.0. No code change.

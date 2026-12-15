@@ -1,5 +1,14 @@
 # fhir_r4_path
 
+## [0.16.0]
+
+- Requires fhir_r4 0.16.0 and fhir_path 0.15.15 (its date fixes: toDate,
+  convertsToDateTime, date arithmetic, comparisons at one shared offset).
+  FHIRPath date-times are built with
+  `FhirDateTime.fromFhirPath`, so partial times still parse.
+- `toDate()` of a DateTime gives its date (fhir_r4 0.16.0 no longer reads
+  a date off the start of a longer string).
+
 ## [0.15.0]
 
 - Requires fhir_r4 0.15.0. No code change.

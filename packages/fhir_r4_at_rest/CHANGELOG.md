@@ -1,5 +1,10 @@
 # fhir_r4_at_rest
 
+## [0.17.0]
+
+- Requires fhir_r4 0.16.0, which reads dates whole or refuses them and adds
+  durations as HL7's Java model does. No code change.
+
 ## [0.16.0]
 
 - **Breaking:** requires fhir_at_rest 0.15.0, where a request takes the resource as JSON text: `resource: patient.toJsonString()`, `bundle: bundle.toJsonString()`, `body: parameters.toJsonString()`. A map from `toJson()` cannot carry a decimal's exact text, so `1.50` was sent as `1.5`; responses were read as `1.5` the same way. Both now keep it. https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes".

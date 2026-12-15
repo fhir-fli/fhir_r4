@@ -1,5 +1,10 @@
 # fhir_r4_validation
 
+## [0.16.0]
+
+- Requires fhir_r4 0.16.0, which reads dates whole or refuses them and adds
+  durations as HL7's Java model does. No code change.
+
 ## [0.15.1]
 
 - Requires fhir_validation 0.13.4, which checks a resource by walking it

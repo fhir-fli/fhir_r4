@@ -1,5 +1,10 @@
 # fhir_r4_db
 
+## [0.16.0]
+
+- Requires fhir_r4 0.16.0, which reads dates whole or refuses them and adds
+  durations as HL7's Java model does. No code change.
+
 ## [0.15.0]
 
 - The text kept for a Period or Timing in the search index is written with `toJsonString`, so a decimal (`Timing.repeat.duration`) keeps its exact text. Resources were already stored that way. https://hl7.org/fhir/R4B/datatypes.html#decimal: "Implementations SHALL handle decimal values in ways that preserve and respect the precision of the value as represented for presentation purposes".
