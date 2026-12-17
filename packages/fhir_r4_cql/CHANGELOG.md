@@ -1,5 +1,12 @@
 # fhir_r4_cql
 
+## [0.17.0]
+
+- **Re-exports cql 0.9.0** (breaking there: an identifier nothing declares
+  is a translation error and its define is Null, as the reference
+  translator does).
+- **Requires ucum 0.10.0**, its port of Ucum-java 1.0.11 and 1.0.12.
+
 ## [0.16.0]
 
 - Requires fhir_r4 0.16.0. A CqlDate becomes a FhirDate from its parts:
