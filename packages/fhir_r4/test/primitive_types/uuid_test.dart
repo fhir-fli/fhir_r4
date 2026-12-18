@@ -4,10 +4,23 @@ import 'package:uuid/uuid.dart';
 
 void uuidTest() {
   group('FhirUuid Tests', () {
-    const validUuidString = '550e8400-e29b-41d4-a716-446655440000';
+    // FHIR's uuid is a URI: "A UUID (aka GUID) represented as a URI
+    // (RFC 4122); e.g. urn:uuid:c757873d-ec9a-4326-a141-556f43239520", with
+    // the regex urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-
+    // [0-9a-f]{12} (R4B datatypes.html and profiles-types.json uuid.value,
+    // read 2026-12-17). HL7's validator: "UUIDs must start with urn:uuid:",
+    // "UUIDs must be valid and lowercase" (org.hl7.fhir.core
+    // Messages.properties, read 2026-12-17).
+    const bareUuid = '550e8400-e29b-41d4-a716-446655440000';
+    const validUuidString = 'urn:uuid:$bareUuid';
     const invalidUuidString = 'invalid-uuid';
-    const anotherValidUuid = 'e7dd2a50-2b3e-4bcd-b2f0-31c65794eb84';
-    final validUuidValue = UuidValue.fromString(validUuidString);
+    const anotherBareUuid = 'e7dd2a50-2b3e-4bcd-b2f0-31c65794eb84';
+    const anotherValidUuid = 'urn:uuid:$anotherBareUuid';
+    final validUuidValue = UuidValue.fromString(bareUuid);
+    final fhirForm = RegExp(
+      '^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-'
+      r'[0-9a-f]{4}-[0-9a-f]{12}$',
+    );
     final element = Element(id: 'testElement'.toFhirString);
 
     // Basic FhirUuid creation and validation
@@ -59,17 +72,29 @@ void uuidTest() {
     // UUID generation factories
     test('FhirUuid.v1 generates a valid UUID', () {
       final fhirUuid = FhirUuid.v1();
-      expect(Uuid.isValidUUID(fromString: fhirUuid.toString()), isTrue);
+      expect(fhirUuid.toString(), matches(fhirForm));
+      expect(
+        Uuid.isValidUUID(fromString: fhirUuid.valueUuid.toString()),
+        isTrue,
+      );
     });
 
     test('FhirUuid.v4 generates a valid UUID', () {
       final fhirUuid = FhirUuid.v4();
-      expect(Uuid.isValidUUID(fromString: fhirUuid.toString()), isTrue);
+      expect(fhirUuid.toString(), matches(fhirForm));
+      expect(
+        Uuid.isValidUUID(fromString: fhirUuid.valueUuid.toString()),
+        isTrue,
+      );
     });
 
     test('FhirUuid.v5 generates a valid UUID based on namespace and name', () {
-      final fhirUuid = FhirUuid.v5(namespace: validUuidString, name: 'name');
-      expect(Uuid.isValidUUID(fromString: fhirUuid.toString()), isTrue);
+      final fhirUuid = FhirUuid.v5(namespace: bareUuid, name: 'name');
+      expect(fhirUuid.toString(), matches(fhirForm));
+      expect(
+        Uuid.isValidUUID(fromString: fhirUuid.valueUuid.toString()),
+        isTrue,
+      );
     });
 
     // Equality and comparison tests
@@ -108,16 +133,18 @@ void uuidTest() {
 
     test('FhirUuid parseUuid parses a UUID into a list of bytes', () {
       final uuidBytes = FhirUuid.parseUuid(validUuidString);
-      expect(uuidBytes, isNotEmpty);
-      expect(Uuid.unparse(uuidBytes), equals(validUuidString));
+      expect(uuidBytes, hasLength(16));
+      expect(Uuid.unparse(uuidBytes), equals(bareUuid));
     });
 
-    test('FhirUuid unparseUuid unparses a list of bytes into a UUID string',
-        () {
-      final uuidBytes = FhirUuid.parseUuid(validUuidString);
-      final uuidString = FhirUuid.unparseUuid(uuidBytes);
-      expect(uuidString, equals(validUuidString));
-    });
+    test(
+      'FhirUuid unparseUuid unparses a list of bytes into a UUID string',
+      () {
+        final uuidBytes = FhirUuid.parseUuid(validUuidString);
+        final uuidString = FhirUuid.unparseUuid(uuidBytes);
+        expect(uuidString, equals(validUuidString));
+      },
+    );
 
     // FhirUuid-specific methods inherited from PrimitiveType
     test('FhirUuid clone', () {
@@ -131,11 +158,12 @@ void uuidTest() {
     test('FhirUuid copyWith new value', () {
       final originalUuid = FhirUuid(validUuidString);
       final copiedUuid = originalUuid.copyWith(
-        newValue: UuidValue.fromString(anotherValidUuid),
+        newValue: UuidValue.fromString(anotherBareUuid),
       );
+      expect(copiedUuid.toString(), equals(anotherValidUuid));
       expect(
         copiedUuid.valueUuid,
-        equals(UuidValue.fromString(anotherValidUuid)),
+        equals(UuidValue.fromString(anotherBareUuid)),
       );
       expect(
         originalUuid.valueUuid,
@@ -146,6 +174,86 @@ void uuidTest() {
     test('FhirUuid with Element', () {
       final fhirUuid = FhirUuid(validUuidString, element: element);
       expect(fhirUuid.element?.id, equals('testElement'.toFhirString));
+    });
+
+    test('a bare UUID is not a FHIR uuid', () {
+      expect(() => FhirUuid(bareUuid), throwsFormatException);
+      expect(FhirUuid.tryParse(bareUuid), isNull);
+      expect(FhirUuid.isValidUuid(bareUuid), isFalse);
+    });
+
+    test('upper-case hex is not a FHIR uuid', () {
+      expect(
+        () => FhirUuid(
+          validUuidString.toUpperCase().replaceFirst('URN:UUID:', 'urn:uuid:'),
+        ),
+        throwsFormatException,
+      );
+      expect(() => FhirUuid('URN:UUID:$bareUuid'), throwsFormatException);
+    });
+
+    test('a value past the 36 characters is not a FHIR uuid', () {
+      expect(() => FhirUuid('${validUuidString}0'), throwsFormatException);
+      expect(() => FhirUuid(' $validUuidString'), throwsFormatException);
+    });
+
+    test('a UuidValue in upper case becomes the lower-case FHIR form', () {
+      // UuidValue.fromString lower-cases already; .raw keeps the case.
+      final upper = UuidValue.raw(bareUuid.toUpperCase());
+      expect(FhirUuid.fromUuid(upper).toString(), equals(validUuidString));
+      expect(FhirUuid(upper).toString(), equals(validUuidString));
+    });
+
+    test('a UuidValue that is not a UUID is refused', () {
+      // UuidValue.fromString does not check its input (uuid 4.x).
+      final notUuid = UuidValue.fromString('xyz');
+      final noDashes = UuidValue.fromString(bareUuid.replaceAll('-', ''));
+      expect(() => FhirUuid.fromUuid(notUuid), throwsFormatException);
+      expect(() => FhirUuid(notUuid), throwsFormatException);
+      expect(() => FhirUuid.fromUuid(noDashes), throwsFormatException);
+      expect(
+        () => FhirUuid(validUuidString).copyWith(newValue: notUuid),
+        throwsFormatException,
+      );
+    });
+
+    test('fromUuid with no value keeps the element alone', () {
+      final fhirUuid = FhirUuid.fromUuid(null, element: element);
+      expect(fhirUuid.valueString, isNull);
+      expect(fhirUuid.valueUuid, isNull);
+      expect(fhirUuid.element?.id, equals('testElement'.toFhirString));
+    });
+
+    test('a Parameters valueUuid in the FHIR form loads and round-trips', () {
+      final json = {
+        'resourceType': 'Parameters',
+        'parameter': [
+          {'name': 'X', 'valueUuid': validUuidString},
+        ],
+      };
+      final parameters = Parameters.fromJson(json);
+      expect(
+        parameters.parameter!.first.valueUuid?.toString(),
+        validUuidString,
+      );
+      expect(parameters.toJson(), equals(json));
+    });
+
+    test('bitwise results are in the FHIR form', () {
+      final a = FhirUuid(validUuidString);
+      expect((a & anotherValidUuid).toString(), matches(fhirForm));
+      expect((a | FhirUuid(anotherValidUuid)).toString(), matches(fhirForm));
+      expect(
+        (a ^ a).toString(),
+        'urn:uuid:00000000-0000-0000-0000-000000000000',
+      );
+      expect(() => a & anotherBareUuid, throwsArgumentError);
+    });
+
+    test('equality with a UuidValue and a bare string', () {
+      final fhirUuid = FhirUuid(validUuidString);
+      expect(fhirUuid.equals(validUuidValue), isTrue);
+      expect(fhirUuid.equals(bareUuid), isFalse);
     });
 
     test('FhirUuid toJsonString', () {
