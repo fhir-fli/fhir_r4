@@ -321,13 +321,26 @@ void main() {
     });
 
     group('uuid', () {
-      test('valid UUID (plain format)', () {
+      // FHIR's uuid is a URI, urn:uuid: and lower-case hex (regex
+      // urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12},
+      // profiles-types.json uuid.value; R4B datatypes.html, read 2026-12-17).
+      test('valid UUID (urn:uuid: form)', () {
+        expect(
+          isValueAValidPrimitive(
+            'uuid',
+            'urn:uuid:550e8400-e29b-41d4-a716-446655440000',
+          ),
+          isTrue,
+        );
+      });
+
+      test('a bare UUID is not a FHIR uuid', () {
         expect(
           isValueAValidPrimitive(
             'uuid',
             '550e8400-e29b-41d4-a716-446655440000',
           ),
-          isTrue,
+          isFalse,
         );
       });
 

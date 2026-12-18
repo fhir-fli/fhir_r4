@@ -1,5 +1,25 @@
 # fhir_r4
 
+## Unreleased
+
+Breaking: a `uuid` value must be `urn:uuid:` and lower-case hex, and is
+generated in that form. A bare UUID is refused.
+
+- FHIR's uuid is "A UUID (aka GUID) represented as a URI (RFC 4122); e.g.
+  urn:uuid:c757873d-ec9a-4326-a141-556f43239520", its value matching
+  `urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
+  (R4B profiles-types.json uuid.value; R4B datatypes.html, read 2026-12-17).
+  HL7's validator refuses anything else ("UUIDs must start with urn:uuid:",
+  "UUIDs must be valid and lowercase"). `FhirUuid` accepted only the bare
+  form, so a valid `valueUuid` failed to load (`Parameters.fromJson`
+  threw "Invalid UUID"), and `v1`, `v4`, `v5` and `fromUuid` produced
+  values no FHIR server accepts.
+- `FhirUuid(String)`, `fromJson`, `tryParse` and `isValidUuid` take only
+  the FHIR form; a `UuidValue` is checked and written in it.
+  `parseUuid` takes and `unparseUuid` gives the FHIR form; `valueUuid`
+  still gives the 16 bytes. `v5`'s namespace stays a bare UUID, as the
+  `uuid` package takes it.
+
 ## [0.16.0]
 
 Breaking: `fromString`, `tryParse`, `fromUnits` and `adjustToPrecision` now
