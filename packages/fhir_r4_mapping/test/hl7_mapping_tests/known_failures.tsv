@@ -1,0 +1,5 @@
+qr2patassignment	map: Message: Position 8, 2 Cause: FormatException: Invalid FhirId: Simple Assignment
+qr2patgender	expected {"resourceType":"Patient","gender":"female"}, got {"resourceType":"Patient"}
+qr2pathumannametwice	expected {"resourceType":"Patient","name":[{"family":"Brönnimann-Bertholet"},{"given":["Elisabeth"]}],"gender":"female"}, got {"resourceType":"Patient"}
+qr2pathumannameshared	expected {"resourceType":"Patient","name":[{"family":"Brönnimann-Bertholet","given":["Elisabeth"]}],"gender":"female"}, got {"resourceType":"Patient"}
+qr2pat-gender-conformstoqr	transform: UnimplementedError
