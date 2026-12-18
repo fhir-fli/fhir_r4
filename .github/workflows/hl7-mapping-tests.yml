@@ -4,6 +4,8 @@ name: HL7 mapping tests, latest
 # HL7 test shows up as a red run here; then refresh the copy with
 # packages/fhir_r4_mapping/tool/update_hl7_mapping_tests.sh and update
 # known_failures.tsv.
+# Scheduled workflows run from the default branch (main), so this file is
+# on main too; it tests dev.
 on:
   schedule:
     - cron: '23 6 * * 1'
@@ -19,9 +21,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: dev
-      - uses: dart-lang/setup-dart@v1
+      # Flutter, as in ci.yml: the sibling overrides bring in packages that
+      # depend on it.
+      - uses: subosito/flutter-action@v2
         with:
-          sdk: stable
+          channel: stable
       - name: Resolve sibling packages from this checkout
         working-directory: .
         run: |
@@ -44,6 +48,6 @@ jobs:
             } > "${d}pubspec_overrides.yaml"
           done
           echo "Overrides written for $(ls -d packages/*/ | wc -l) packages"
-      - run: dart pub get
+      - run: flutter pub get
       - run: tool/update_hl7_mapping_tests.sh master
       - run: dart test test/hl7_mapping_tests/hl7_mapping_tests_test.dart

@@ -81,13 +81,6 @@ Future<Hl7MapResult> runTest(
   Hl7MapTest t, {
   String dir = suiteDir,
 }) async {
-  if (!t.output.endsWith('.json')) {
-    return Hl7MapResult(
-      t,
-      Hl7MapOutcome.notRun,
-      'XML output ${t.output}: needs the CDA logical models',
-    );
-  }
   Map<String, dynamic> readJson(String file) =>
       jsonDecode(File('$dir/$file').readAsStringSync()) as Map<String, dynamic>;
   // Each step reports its own failure: reading the map, reading the
@@ -103,9 +96,21 @@ Future<Hl7MapResult> runTest(
   } catch (e) {
     return Hl7MapResult(t, Hl7MapOutcome.fail, 'map: ${_oneLine(e)}');
   }
-  final Resource source;
+  // The map is read for every test; only the transform and comparison of
+  // an XML (CDA) output are not run.
+  if (!t.output.endsWith('.json')) {
+    return Hl7MapResult(
+      t,
+      Hl7MapOutcome.notRun,
+      'XML output ${t.output}: needs the CDA logical models',
+    );
+  }
+  // HL7's runner parses the source into its element model, which does not
+  // check cardinality (StructureMappingTests.java); the builder reads it
+  // the same way.
+  final ResourceBuilder source;
   try {
-    source = Resource.fromJson(readJson(t.source));
+    source = ResourceBuilder.fromJson(readJson(t.source));
   } catch (e) {
     return Hl7MapResult(
       t,
@@ -115,7 +120,7 @@ Future<Hl7MapResult> runTest(
   }
   try {
     final result = await fhirMappingEngine(
-      source.toBuilder,
+      source,
       map,
       CanonicalResourceCache(),
       null,

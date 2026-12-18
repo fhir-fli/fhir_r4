@@ -3,3 +3,4 @@ qr2patgender	expected {"resourceType":"Patient","gender":"female"}, got {"resour
 qr2pathumannametwice	expected {"resourceType":"Patient","name":[{"family":"Brönnimann-Bertholet"},{"given":["Elisabeth"]}],"gender":"female"}, got {"resourceType":"Patient"}
 qr2pathumannameshared	expected {"resourceType":"Patient","name":[{"family":"Brönnimann-Bertholet","given":["Elisabeth"]}],"gender":"female"}, got {"resourceType":"Patient"}
 qr2pat-gender-conformstoqr	transform: UnimplementedError
+qr2cd-eval-json	map: Null check operator used on a null value
