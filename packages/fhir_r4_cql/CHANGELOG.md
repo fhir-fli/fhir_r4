@@ -1,5 +1,14 @@
 # fhir_r4_cql
 
+## [0.17.1]
+
+- **Requires cql 0.9.1** (CQL 2.0.0): quantity sums and differences are in
+  the more granular unit (`1 'm' + 1 'cm'` is 101 'cm'); arithmetic with
+  UCUM special units (Cel, [degF], [pH]) is null, and so are width, Size,
+  expand and Sum built from it; calendar years and months convert only to
+  each other (`1 year + 1 day` is null).
+- **Requires ucum 0.10.1.**
+
 ## [0.17.0]
 
 - **Re-exports cql 0.9.0** (breaking there: an identifier nothing declares
