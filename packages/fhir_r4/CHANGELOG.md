@@ -1,6 +1,6 @@
 # fhir_r4
 
-## Unreleased
+## [0.17.0]
 
 Breaking: a `uuid` value must be `urn:uuid:` and lower-case hex, and is
 generated in that form. A bare UUID is refused.
