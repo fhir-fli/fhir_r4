@@ -14,6 +14,15 @@ extension FhirUuidValueExtension on UuidValue {
 
 /// A FHIR primitive type representing a UUID (`uuid`).
 ///
+/// FHIR's uuid is "A UUID (aka GUID) represented as a URI (RFC 4122); e.g.
+/// urn:uuid:c757873d-ec9a-4326-a141-556f43239520", its value matching
+/// `urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
+/// (datatypes.html and profiles-types.json uuid.value, R4B, R5 and R6, read
+/// 2026-12-17). HL7's validator refuses anything else: "UUIDs must start
+/// with urn:uuid:", "UUIDs must be valid and lowercase" (org.hl7.fhir.core
+/// Messages.properties). So [valueString] is always that form; a bare UUID
+/// or upper-case hex is refused. [valueUuid] gives the 16 bytes.
+///
 /// Internally extends [FhirUri], but adds specialized UUID logic:
 /// - Validation of UUID format
 /// - Helper methods for bitwise ops (`&`, `|`, `^`)
@@ -50,7 +59,7 @@ class FhirUuid extends FhirUri
 
   /// Creates a [FhirUuid] from [rawValue], which can be:
   /// - `null` (element-only usage if [element] is non-null),
-  /// - A [String] (validated UUID),
+  /// - A [String] (a FHIR uuid: `urn:uuid:` and lower-case hex),
   /// - A [Uuid] (from the `uuid` package).
   ///
   /// If [rawValue] is a string, we validate it with [_validateUuid].
@@ -68,7 +77,7 @@ class FhirUuid extends FhirUri
       throw ArgumentError('A value or element is required for FhirUuid.');
     }
     if (rawValue is UuidValue) {
-      parsedValue = rawValue.toString();
+      parsedValue = _fromUuidValue(rawValue);
     } else if (rawValue is String) {
       parsedValue = _validateUuid(rawValue);
     } else if (rawValue != null) {
@@ -97,7 +106,7 @@ class FhirUuid extends FhirUri
     bool? disallowExtensions,
   }) {
     return FhirUuid._(
-      valueString: uuidValue?.toString(),
+      valueString: uuidValue == null ? null : _fromUuidValue(uuidValue),
       element: element,
       id: id,
       extension_: extension_,
@@ -147,23 +156,24 @@ class FhirUuid extends FhirUri
   /// Generates a version 1 (time-based) UUID and wraps it in [FhirUuid].
   factory FhirUuid.v1([Element? element]) {
     const uuid = Uuid();
-    return FhirUuid(uuid.v1(), element: element);
+    return FhirUuid('$_prefix${uuid.v1()}', element: element);
   }
 
   /// Generates a version 4 (random) UUID and wraps it in [FhirUuid].
   factory FhirUuid.v4([Element? element]) {
     const uuid = Uuid();
-    return FhirUuid(uuid.v4(), element: element);
+    return FhirUuid('$_prefix${uuid.v4()}', element: element);
   }
 
   /// Generates a version 5 (namespace + name) UUID and wraps it in [FhirUuid].
+  /// [namespace] is a bare UUID, as the `uuid` package takes it.
   factory FhirUuid.v5({
     required String namespace,
     required String name,
     Element? element,
   }) {
     const uuid = Uuid();
-    return FhirUuid(uuid.v5(namespace, name), element: element);
+    return FhirUuid('$_prefix${uuid.v5(namespace, name)}', element: element);
   }
 
   // --------------------------------------------------------------------------
@@ -180,22 +190,43 @@ class FhirUuid extends FhirUri
     }
   }
 
+  /// What every FHIR uuid starts with.
+  static const String _prefix = 'urn:uuid:';
+
+  /// The uuid regex of the specification (profiles-types.json uuid.value).
+  static final RegExp _fhirUuid = RegExp(
+    '^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-'
+    r'[0-9a-f]{4}-[0-9a-f]{12}$',
+  );
+
+  /// [value] in the FHIR form, the hex in lower case as the specification
+  /// asks. A [UuidValue] is not checked when it is made (`uuid` package,
+  /// `UuidValue.fromString`), so the result is: throws [FormatException]
+  /// for one that is not a UUID.
+  static String _fromUuidValue(UuidValue value) =>
+      _validateUuid('$_prefix${value.uuid.toLowerCase()}');
+
   /// Validates a string-based [uuid]. Throws [FormatException] if invalid.
   static String _validateUuid(String uuid) {
-    if (Uuid.isValidUUID(fromString: uuid)) {
+    if (isValidUuid(uuid)) {
       return uuid;
     }
-    throw FormatException('Invalid UUID: $uuid');
+    throw FormatException(
+      'Invalid FHIR uuid (urn:uuid: and lower-case hex): $uuid',
+    );
   }
 
-  /// Checks if [uuid] is a valid UUID (without throwing).
-  static bool isValidUuid(String uuid) => Uuid.isValidUUID(fromString: uuid);
+  /// Checks if [uuid] is a valid FHIR uuid (without throwing).
+  static bool isValidUuid(String uuid) => _fhirUuid.hasMatch(uuid);
 
-  /// Parses [uuid] into its 16-byte representation.
-  static List<int> parseUuid(String uuid) => Uuid.parse(uuid);
+  /// Parses the FHIR uuid [uuid] into its 16-byte representation. Throws
+  /// [FormatException] for anything but a FHIR uuid.
+  static List<int> parseUuid(String uuid) =>
+      Uuid.parse(_validateUuid(uuid).substring(_prefix.length));
 
-  /// Converts a 16-byte list [buffer] into a UUID string.
-  static String unparseUuid(List<int> buffer) => Uuid.unparse(buffer);
+  /// Converts a 16-byte list [buffer] into a FHIR uuid string.
+  static String unparseUuid(List<int> buffer) =>
+      '$_prefix${Uuid.unparse(buffer)}';
 
   // --------------------------------------------------------------------------
   // Additional Utilities (Bitwise Operators)
@@ -207,7 +238,7 @@ class FhirUuid extends FhirUri
     final bytes2 = _parseToBytes(other);
     final result =
         List<int>.generate(bytes1.length, (i) => bytes1[i] & bytes2[i]);
-    return FhirUuid(Uuid.unparse(result));
+    return FhirUuid(unparseUuid(result));
   }
 
   /// Bitwise OR operation (`this | other`).
@@ -216,7 +247,7 @@ class FhirUuid extends FhirUri
     final bytes2 = _parseToBytes(other);
     final result =
         List<int>.generate(bytes1.length, (i) => bytes1[i] | bytes2[i]);
-    return FhirUuid(Uuid.unparse(result));
+    return FhirUuid(unparseUuid(result));
   }
 
   /// Bitwise XOR operation (`this ^ other`).
@@ -225,7 +256,7 @@ class FhirUuid extends FhirUri
     final bytes2 = _parseToBytes(other);
     final result =
         List<int>.generate(bytes1.length, (i) => bytes1[i] ^ bytes2[i]);
-    return FhirUuid(Uuid.unparse(result));
+    return FhirUuid(unparseUuid(result));
   }
 
   /// Ensures [uuidString] is non-null and valid, returning its byte list.
@@ -233,20 +264,20 @@ class FhirUuid extends FhirUri
     if (uuidString == null) {
       throw ArgumentError('Cannot perform bitwise operations on null UUIDs.');
     }
-    return Uuid.parse(uuidString);
+    return parseUuid(uuidString);
   }
 
   /// Parses [other] into a byte list, supporting [FhirUuid], [Uuid], or
-  /// valid [String].
+  /// a FHIR uuid [String].
   List<int> _parseToBytes(dynamic other) {
     if (other == null) {
       throw ArgumentError('Cannot perform bitwise operations with null.');
     }
     if (other is String) {
-      if (!Uuid.isValidUUID(fromString: other)) {
-        throw ArgumentError('Invalid UUID string: $other');
+      if (!isValidUuid(other)) {
+        throw ArgumentError('Invalid FHIR uuid string: $other');
       }
-      return Uuid.parse(other);
+      return parseUuid(other);
     } else if (other is Uuid) {
       // Example usage: we just generate a new random v4 from the Uuid object.
       return Uuid.parse(other.v4());
@@ -254,7 +285,7 @@ class FhirUuid extends FhirUri
       if (other.valueString == null) {
         throw ArgumentError('Cannot perform bitwise operations on null UUIDs.');
       }
-      return Uuid.parse(other.valueString!);
+      return parseUuid(other.valueString!);
     } else {
       throw ArgumentError(
         'Bitwise operations only support FhirUuid, Uuid, or UUID strings.',
@@ -275,8 +306,9 @@ class FhirUuid extends FhirUri
   String toString() => valueString ?? '';
 
   /// Returns the 16-byte representation of this UUID, or null if no value.
-  UuidValue? get valueUuid =>
-      valueString == null ? null : UuidValue.fromString(valueString!);
+  UuidValue? get valueUuid => valueString == null
+      ? null
+      : UuidValue.fromString(valueString!.substring(_prefix.length));
 
   /// Deep equality check (compares string and element).
   @override
@@ -285,7 +317,8 @@ class FhirUuid extends FhirUri
           other.valueString == valueString &&
           ((element == null && other.element == null) ||
               (element != null && element!.equalsDeep(other.element)))) ||
-      (other is UuidValue && other.toString() == valueString);
+      (other is UuidValue &&
+          '$_prefix${other.toString().toLowerCase()}' == valueString);
 
   /// Shallow equality for convenience (also checks [UuidValue]
   /// or a valid string).
@@ -298,10 +331,10 @@ class FhirUuid extends FhirUri
     }
     // Compare with UuidValue
     if (other is UuidValue) {
-      return other.toString() == valueString;
+      return _fromUuidValue(other) == valueString;
     }
-    // Compare with raw string (but only if valid UUID)
-    if (other is String && Uuid.isValidUUID(fromString: other)) {
+    // Compare with raw string (but only if a valid FHIR uuid)
+    if (other is String && isValidUuid(other)) {
       return other == valueString;
     }
     return false;

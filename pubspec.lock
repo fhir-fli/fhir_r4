@@ -85,10 +85,10 @@ packages:
     dependency: transitive
     description:
       name: cql
-      sha256: b24771719a3d9140fd0a82393318afd4ca92424cb6184829fbcbfae901db9129
+      sha256: "2057dc28fed8d2c35b15544eb9e923c68eb832587cd38779f49fac62cfba85dc"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0"
+    version: "0.9.1"
   crypto:
     dependency: transitive
     description:
@@ -181,10 +181,10 @@ packages:
     dependency: transitive
     description:
       name: fhir_db
-      sha256: "08be5620a1ed7f1d540748194edc4eaa0d31646fe0bfb01187df328e4d1f56d6"
+      sha256: "119f9dbcb37182e788cf5dc02ed3b1d7087426aa3b20c0ee924c088566b3fbb1"
       url: "https://pub.dev"
     source: hosted
-    version: "0.16.5"
+    version: "0.16.6"
   fhir_mapping:
     dependency: transitive
     description:
@@ -197,32 +197,32 @@ packages:
     dependency: transitive
     description:
       name: fhir_node
-      sha256: bd5995322cec96a7048e90389c0c1505b734e1016d36e24cb60b658a75fd8a2f
+      sha256: "31f89ac6c9118d8dfbfc1fc14a2a44184cd2a8108321a4602150dd1b872b2f93"
       url: "https://pub.dev"
     source: hosted
-    version: "0.6.2"
+    version: "0.6.3"
   fhir_path:
     dependency: transitive
     description:
       name: fhir_path
-      sha256: ff6180e3908da8ea515ef73c299543bfbcd5cd4b11c20a13521a1020003b04db
+      sha256: "534d7237291452da1d8e9011cb790394367390262ad19ab816d8a221aecf844b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.15.3"
+    version: "0.15.26"
   fhir_r4:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_at_rest:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_at_rest"
       relative: true
     source: path
-    version: "0.16.0"
+    version: "0.18.0"
   fhir_r4_auth:
     dependency: "direct overridden"
     description:
@@ -236,57 +236,57 @@ packages:
       path: "packages/fhir_r4_bulk"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_cds_hooks:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_cds_hooks"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_cql:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_cql"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.18.0"
   fhir_r4_db:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_db"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_mapping:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_mapping"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_path:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_path"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_r4_validation:
     dependency: "direct overridden"
     description:
       path: "packages/fhir_r4_validation"
       relative: true
     source: path
-    version: "0.15.0"
+    version: "0.17.0"
   fhir_validation:
     dependency: transitive
     description:
       name: fhir_validation
-      sha256: b9c463f3358792b42433d205b9150e5d12aeab0241901f4ff41fc1508ad31518
+      sha256: "9de67630c4ba46d00e4e9b52b1a7dac7d9cbef17abecfdb48098c7e6b6da199b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.13.2"
+    version: "0.13.29"
   file:
     dependency: transitive
     description:
@@ -730,10 +730,10 @@ packages:
     dependency: transitive
     description:
       name: ucum
-      sha256: "9e4730ee9b6a847aea20fbbbb4e11eeee0ac14205e1ed70cd3f6ba7a0c87121f"
+      sha256: "08d0629568effbe351cd0e35a8a373e7c4e3be1381014c0ddc8e9ed882c3bf4d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.1"
+    version: "0.10.1"
   url_launcher:
     dependency: transitive
     description:

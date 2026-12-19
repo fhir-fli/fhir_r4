@@ -1,5 +1,11 @@
 # fhir_r4_mapping
 
+## [0.17.0]
+
+- Breaking: `FhirUuidBuilder` holds a uuid as FHIR defines it,
+  `urn:uuid:` and lower-case hex, as `FhirUuid` in fhir_r4 does; a bare
+  UUID is refused and `v1`, `v4`, `v5` generate the FHIR form.
+
 ## [0.16.0]
 
 - Requires fhir_r4 0.16.0. Builder dates match it: read whole or refused,
