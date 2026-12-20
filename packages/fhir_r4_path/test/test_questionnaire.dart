@@ -141,12 +141,39 @@ Future<void> testQuestionnaire() async {
               ' today().toString().substring(0, 4).toInteger() '
               '-'
               " %resource.repeat(item).where(linkId='4.2.b.5')."
-              'answer.(value as Date).toString().substring(0, 4).toInteger() '
+              'answer.(value as date).toString().substring(0, 4).toInteger() '
               '>='
               ' 40',
           resource: questionnaireResponse2,
         ),
         [false.toFhirBoolean],
+      );
+    });
+
+    // `Date` is System.Date: FHIRPath 3.0.0 (hl7.org/fhirpath/STU3, Models)
+    // looks a bare name up in FHIR first, and FHIR's type is `date`. A FHIR
+    // date read from a resource is not a System.Date, so `as Date` is empty.
+    // Measured 2026-12-20 on `(Patient.birthDate as Date)`: empty in HL7
+    // Java 7.0.10 (R4B loaded), fhirpath.js 6.0.0, fhirpathpy, Firely and
+    // fhir_path 0.15.31; `as date` gives the date in all five.
+    test('EnableWhen using the System type name Date', () async {
+      expect(
+        await walkFhirPath(
+          context: questionnaireResponse2,
+          pathExpression: "%resource.repeat(item).where(linkId='4.2.b.1')."
+              'answer.(value as Coding).code '
+              '='
+              "'female' "
+              'and'
+              ' today().toString().substring(0, 4).toInteger() '
+              '-'
+              " %resource.repeat(item).where(linkId='4.2.b.5')."
+              'answer.(value as Date).toString().substring(0, 4).toInteger() '
+              '>='
+              ' 40',
+          resource: questionnaireResponse2,
+        ),
+        <FhirBase>[],
       );
     });
   });
