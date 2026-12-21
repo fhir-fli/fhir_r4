@@ -139,16 +139,18 @@ class FhirValueFactory implements IFhirValueFactory {
         year: instant.year,
         month: instant.month,
         day: instant.day,
-      );
+      ).noExtensions();
 
   /// The `now()` value — a `dateTime` for [instant].
   @override
-  FhirBase nowFrom(DateTime instant) => FhirDateTime.fromDateTime(instant);
+  FhirBase nowFrom(DateTime instant) =>
+      FhirDateTime.fromDateTime(instant).noExtensions();
 
   /// The `timeOfDay()` value — a `time` for the time-of-day of [instant].
   @override
   FhirBase timeOfDayFrom(DateTime instant) =>
-      FhirTime.tryParse(instant.toIso8601String().split('T').last)!;
+      FhirTime.tryParse(instant.toIso8601String().split('T').last)!
+          .noExtensions();
 
   /// Builds a `Quantity` result from model-independent scalar parts. The engine
   /// reads quantities via the node contract and produces them here, never
@@ -193,7 +195,8 @@ class FhirValueFactory implements IFhirValueFactory {
   /// `unsignedInt`/`positiveInt` are returned unchanged). The per-subtype
   /// construction is FHIR-model knowledge, so it lives at the binding seam.
   @override
-  FhirBase numericAbs(FhirNode number) {
+  FhirBase numericAbs(FhirNode node) {
+    final number = _model(node);
     if (number is FhirDecimal) {
       return FhirDecimal(number.abs()).noExtensions();
     } else if (number is FhirInteger) {
@@ -213,8 +216,10 @@ class FhirValueFactory implements IFhirValueFactory {
   /// binding seam.
   @override
   FhirBase quantityWithValue(FhirNode quantity, num? value) {
-    return (quantity as Quantity).copyWith(
+    // FHIRPath 3.0.0 abs() : ... | Quantity, a System Quantity.
+    return (_model(quantity) as Quantity).copyWith(
       value: value == null ? null : FhirDecimal(value),
+      disallowExtensions: true,
     );
   }
 
@@ -222,7 +227,7 @@ class FhirValueFactory implements IFhirValueFactory {
   /// zeros preserved) — used by the boundary functions.
   @override
   FhirBase quantityWithValueString(FhirNode quantity, String? value) {
-    return (quantity as Quantity).copyWith(
+    return (_model(quantity) as Quantity).copyWith(
       value: value == null ? null : FhirDecimal(value),
     );
   }
@@ -234,6 +239,49 @@ class FhirValueFactory implements IFhirValueFactory {
   /// seam.
   @override
   FhirBase classTypeInfo(FhirNode instance) {
-    return ClassTypeInfo(instance as FhirBase);
+    // A node of another class (fhir_node's JsonNode) is FHIR content, never
+    // a System value: the rule fhir_path's `is` and `ofType` use.
+    if (instance is FhirBase) return ClassTypeInfo(instance);
+    return ClassTypeInfo.named(
+      name: instance.fhirType,
+      namespace: 'FHIR',
+    );
+  }
+
+  /// [node] as this model's class. Another node class (fhir_node's
+  /// [JsonNode], which fhir_validation evaluates on) is rebuilt from its
+  /// JSON, so a value read from JSON content works as one read from the
+  /// model's own objects.
+  FhirBase _model(FhirNode node) {
+    if (node is FhirBase) return node;
+    if (node is JsonNode && node.value is Map<String, dynamic>) {
+      final json = node.value! as Map<String, dynamic>;
+      switch (node.fhirType) {
+        case 'Quantity':
+        case 'SimpleQuantity':
+        case 'Age':
+        case 'Count':
+        case 'Distance':
+        case 'Duration':
+        case 'MoneyQuantity':
+          return Quantity.fromJson(json);
+      }
+    }
+    final text = node.primitiveValue;
+    switch (node.fhirType) {
+      case 'decimal':
+        return FhirDecimal(text);
+      case 'integer':
+        return FhirInteger(text);
+      case 'unsignedInt':
+        return FhirUnsignedInt(text);
+      case 'positiveInt':
+        return FhirPositiveInt(text);
+    }
+    throw ArgumentError.value(
+      node.fhirType,
+      'node',
+      'not a $runtimeType value',
+    );
   }
 }

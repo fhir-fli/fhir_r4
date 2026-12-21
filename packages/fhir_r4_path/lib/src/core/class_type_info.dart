@@ -3,10 +3,34 @@
 import 'package:fhir_r4/fhir_r4.dart';
 import 'package:fhir_r4_path/fhir_r4_path.dart';
 
+/// The value `type()` returns: a System.ClassInfo with a name and a
+/// namespace (FHIRPath 3.0.0, Reflection; Java ClassTypeInfo).
 class ClassTypeInfo extends FhirBase {
-  ClassTypeInfo(this.instance);
+  /// The type of [instance], decided as Java's ClassTypeInfo does: a
+  /// resource is FHIR; a value that is not an Element, or that is marked as
+  /// a System value (disallowExtensions), is System; any other Element is
+  /// FHIR.
+  factory ClassTypeInfo(FhirBase instance) {
+    final system = instance is! Resource &&
+        (instance is! Element || (instance.disallowExtensions ?? false));
+    return ClassTypeInfo.named(
+      name: system ? instance.fhirType.capitalize()! : instance.fhirType,
+      namespace: system ? 'System' : 'FHIR',
+      instance: instance,
+    );
+  }
 
-  final FhirBase instance;
+  /// A type the engine has already named; [instance] is kept when known.
+  ClassTypeInfo.named({
+    required String name,
+    required String namespace,
+    this.instance,
+  })  : _name = name,
+        _namespace = namespace;
+
+  final FhirBase? instance;
+  final String _name;
+  final String _namespace;
   final String? idBase = null;
 
   @override
@@ -22,32 +46,16 @@ class ClassTypeInfo extends FhirBase {
     }
   }
 
-  String getNamespace() {
-    if (instance is Resource) {
-      return 'FHIR';
-    } else if (instance is! Element ||
-        ((instance as Element).disallowExtensions ?? false)) {
-      return 'System';
-    } else {
-      return 'FHIR';
-    }
-  }
+  String getNamespace() => _namespace;
 
-  String getName() {
-    if (instance is Resource) {
-      return instance.fhirType;
-    } else if (instance is! Element ||
-        ((instance as Element).disallowExtensions ?? false)) {
-      return instance.fhirType.capitalize()!;
-    } else {
-      return instance.fhirType;
-    }
-  }
+  String getName() => _name;
 
   @override
-  FhirBase clone() {
-    return ClassTypeInfo(instance);
-  }
+  FhirBase clone() => ClassTypeInfo.named(
+        name: _name,
+        namespace: _namespace,
+        instance: instance,
+      );
 
   @override
   List<FhirBase> getChildrenByName(String name, [bool checkValid = false]) {
