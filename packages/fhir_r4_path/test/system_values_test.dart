@@ -67,6 +67,18 @@ void main() {
       ('(Observation.value as Quantity).abs().code', 'mg'),
       ('Observation.component.value.abs()', '3'),
       ('(Observation.value as Quantity).lowBoundary().code', 'mg'),
+      // FHIRPath 3.0.0 signatures: each gives a new System Quantity.
+      (
+        '(Observation.value as Quantity).toQuantity() is System.Quantity',
+        'true'
+      ),
+      ('(Observation.value as Quantity).toQuantity().value', '-5.5'),
+      ('(Observation.value as Quantity).sum() is System.Quantity', 'true'),
+      (
+        '(Observation.value as Quantity).lowBoundary() is System.Quantity',
+        'true'
+      ),
+      ('Observation.value is System.Quantity', 'false'),
     ]) {
       test(expression, () async {
         expect(await run(observation, expression), [expected]);

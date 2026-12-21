@@ -227,8 +227,11 @@ class FhirValueFactory implements IFhirValueFactory {
   /// zeros preserved) — used by the boundary functions.
   @override
   FhirBase quantityWithValueString(FhirNode quantity, String? value) {
+    // A System Quantity: the boundaries, sum(), toQuantity() and the
+    // arithmetic operators return one (FHIRPath 3.0.0 signatures).
     return (_model(quantity) as Quantity).copyWith(
       value: value == null ? null : FhirDecimal(value),
+      disallowExtensions: true,
     );
   }
 
@@ -239,12 +242,14 @@ class FhirValueFactory implements IFhirValueFactory {
   /// seam.
   @override
   FhirBase classTypeInfo(FhirNode instance) {
-    // A node of another class (fhir_node's JsonNode) is FHIR content, never
-    // a System value: the rule fhir_path's `is` and `ofType` use.
+    // fhir_node's JsonNode is FHIR content, never a System value; any
+    // other node is as R4ModelBinding.isSystemValue says. The rule
+    // fhir_path's `is` and `ofType` use (FhirWorkerContext._isSystemValue).
     if (instance is FhirBase) return ClassTypeInfo(instance);
+    final system = instance is! JsonNode;
     return ClassTypeInfo.named(
-      name: instance.fhirType,
-      namespace: 'FHIR',
+      name: system ? instance.fhirType.capitalize()! : instance.fhirType,
+      namespace: system ? 'System' : 'FHIR',
     );
   }
 

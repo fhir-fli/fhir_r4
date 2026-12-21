@@ -7,8 +7,9 @@
 - `today()`, `now()` and `timeOfDay()` are System values, as FHIRPath
   3.0.0 types them (`now() : DateTime`, `timeOfDay() : Time`,
   `today() : Date`). HL7 Java 7.0.10 marks `today()` only.
-- `abs()` of a Quantity is a System Quantity (FHIRPath 3.0.0
-  `abs() : ... | Quantity`).
+- A Quantity from `abs()`, `lowBoundary()`/`highBoundary()`, `sum()`,
+  `toQuantity()` or the arithmetic operators is a System Quantity, as their
+  FHIRPath 3.0.0 signatures say.
 - `type()`, `abs()` and the boundary functions work on content held in
   fhir_node's `JsonNode` (fhir_validation's), which crashed on a cast to
   this package's classes. `ClassTypeInfo` gains `ClassTypeInfo.named`, and

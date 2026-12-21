@@ -10,15 +10,11 @@ class ClassTypeInfo extends FhirBase {
   /// resource is FHIR; a value that is not an Element, or that is marked as
   /// a System value (disallowExtensions), is System; any other Element is
   /// FHIR.
-  factory ClassTypeInfo(FhirBase instance) {
-    final system = instance is! Resource &&
-        (instance is! Element || (instance.disallowExtensions ?? false));
-    return ClassTypeInfo.named(
-      name: system ? instance.fhirType.capitalize()! : instance.fhirType,
-      namespace: system ? 'System' : 'FHIR',
-      instance: instance,
-    );
-  }
+  ClassTypeInfo(FhirBase this.instance)
+      : _name = _isSystem(instance)
+            ? instance.fhirType.capitalize()!
+            : instance.fhirType,
+        _namespace = _isSystem(instance) ? 'System' : 'FHIR';
 
   /// A type the engine has already named; [instance] is kept when known.
   ClassTypeInfo.named({
@@ -28,7 +24,13 @@ class ClassTypeInfo extends FhirBase {
   })  : _name = name,
         _namespace = namespace;
 
+  /// The value typed; null when the engine named the type for content held
+  /// in another node class (fhir_node's JsonNode).
   final FhirBase? instance;
+
+  static bool _isSystem(FhirBase instance) =>
+      instance is! Resource &&
+      (instance is! Element || (instance.disallowExtensions ?? false));
   final String _name;
   final String _namespace;
   final String? idBase = null;
