@@ -1,5 +1,20 @@
 # fhir_r4_path
 
+## [0.17.1]
+
+- Requires fhir_path 0.15.33: what the engine makes is a FHIRPath System
+  value, as in HL7's Java engine.
+- `today()`, `now()` and `timeOfDay()` are System values, as FHIRPath
+  3.0.0 types them (`now() : DateTime`, `timeOfDay() : Time`,
+  `today() : Date`). HL7 Java 7.0.10 marks `today()` only.
+- A Quantity from `abs()`, `lowBoundary()`/`highBoundary()`, `sum()`,
+  `toQuantity()` or the arithmetic operators is a System Quantity, as their
+  FHIRPath 3.0.0 signatures say.
+- `type()`, `abs()` and the boundary functions work on content held in
+  fhir_node's `JsonNode` (fhir_validation's), which crashed on a cast to
+  this package's classes. `ClassTypeInfo` gains `ClassTypeInfo.named`, and
+  its `instance` may be null for such content.
+
 ## [0.17.0]
 
 - Requires fhir_r4 0.17.0, whose `uuid` is FHIR's: `urn:uuid:` and
