@@ -217,7 +217,7 @@ class FhirValueFactory implements IFhirValueFactory {
   @override
   FhirBase quantityWithValue(FhirNode quantity, num? value) {
     // FHIRPath 3.0.0 abs() : ... | Quantity, a System Quantity.
-    return (_model(quantity) as Quantity).copyWith(
+    return _plainQuantity(quantity).copyWith(
       value: value == null ? null : FhirDecimal(value),
       disallowExtensions: true,
     );
@@ -229,7 +229,7 @@ class FhirValueFactory implements IFhirValueFactory {
   FhirBase quantityWithValueString(FhirNode quantity, String? value) {
     // A System Quantity: the boundaries, sum(), toQuantity() and the
     // arithmetic operators return one (FHIRPath 3.0.0 signatures).
-    return (_model(quantity) as Quantity).copyWith(
+    return _plainQuantity(quantity).copyWith(
       value: value == null ? null : FhirDecimal(value),
       disallowExtensions: true,
     );
@@ -251,6 +251,15 @@ class FhirValueFactory implements IFhirValueFactory {
       name: system ? instance.fhirType.capitalize()! : instance.fhirType,
       namespace: system ? 'System' : 'FHIR',
     );
+  }
+
+  /// [node] as a plain `Quantity`: an Age, Duration, Count, Distance,
+  /// SimpleQuantity or MoneyQuantity is rebuilt from its JSON, so a System
+  /// value made from it is System.Quantity (FHIRPath has no System.Age).
+  Quantity _plainQuantity(FhirNode node) {
+    final q = _model(node);
+    if (q.runtimeType == Quantity) return q as Quantity;
+    return Quantity.fromJson(q.toJson());
   }
 
   /// [node] as this model's class. Another node class (fhir_node's

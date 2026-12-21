@@ -41,6 +41,38 @@ void main() {
     }
   });
 
+  group('a Quantity subtype gives a System.Quantity', () {
+    final condition = Resource.fromJson(const {
+      'resourceType': 'Condition',
+      'clinicalStatus': {
+        'coding': [
+          {
+            'system':
+                'http://terminology.hl7.org/CodeSystem/condition-clinical',
+            'code': 'active',
+          },
+        ],
+      },
+      'subject': {'reference': 'Patient/p1'},
+      'onsetAge': {
+        'value': 40.5,
+        'unit': 'a',
+        'system': 'http://unitsofmeasure.org',
+        'code': 'a',
+      },
+    });
+    for (final (expression, expected) in const [
+      ('Condition.onset.sum() is System.Quantity', 'true'),
+      ('Condition.onset.sum().type().name', 'Quantity'),
+      ('Condition.onset.sum().value', '40.5'),
+      ('Condition.onset is FHIR.Age', 'true'),
+    ]) {
+      test(expression, () async {
+        expect(await run(condition, expression), [expected]);
+      });
+    }
+  });
+
   group('JSON content (fhir_validation evaluates on JsonNode)', () {
     final observation = JsonNode.resource(const {
       'resourceType': 'Observation',
