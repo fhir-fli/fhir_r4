@@ -1,5 +1,12 @@
 # fhir_r4_path
 
+## [0.17.2]
+
+- Allows fhir_path 0.16.0, whose host interface lets `conformsTo()` be
+  answered by a profile check that takes time (a validator) and lets the
+  host say it could not find the profile. The binding itself does not
+  implement that interface, so nothing else changes here.
+
 ## [0.17.1]
 
 - Requires fhir_path 0.15.33: what the engine makes is a FHIRPath System
