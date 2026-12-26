@@ -9,7 +9,7 @@ part of 'patient.dart';
 abstract class $PatientCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -73,7 +73,7 @@ class _$PatientCopyWithImpl<T> implements $PatientCopyWith<T> {
   }) {
     return _then(
       Patient(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

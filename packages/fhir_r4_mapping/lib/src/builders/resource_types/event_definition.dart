@@ -77,10 +77,10 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
   ) {
     const objectPath = 'EventDefinition';
     return EventDefinitionBuilder(
-      id: JsonParser.parsePrimitive<FhirStringBuilder>(
+      id: JsonParser.parsePrimitive<FhirIdBuilder>(
         json,
         'id',
-        FhirStringBuilder.fromJson,
+        FhirIdBuilder.fromJson,
         '$objectPath.id',
       ),
       meta: JsonParser.parseObject<FhirMetaBuilder>(
@@ -818,14 +818,14 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
     switch (childName) {
       case 'id':
         {
-          if (child is FhirStringBuilder) {
+          if (child is FhirIdBuilder) {
             id = child;
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
             try {
               final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
+              final converted = FhirIdBuilder.tryParse(stringValue);
               if (converted != null) {
                 id = converted;
                 return;
@@ -1477,7 +1477,7 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
   List<String> typeByElementName(String fieldName) {
     switch (fieldName) {
       case 'id':
-        return ['FhirStringBuilder'];
+        return ['FhirIdBuilder'];
       case 'meta':
         return ['FhirMetaBuilder'];
       case 'implicitRules':
@@ -1568,7 +1568,7 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
     switch (propertyName) {
       case 'id':
         {
-          id = FhirStringBuilder.empty();
+          id = FhirIdBuilder.empty();
           return;
         }
       case 'meta':
@@ -1762,7 +1762,7 @@ class EventDefinitionBuilder extends CanonicalResourceBuilder {
   EventDefinitionBuilder clone() => throw UnimplementedError();
   @override
   EventDefinitionBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     CommonLanguagesBuilder? language,

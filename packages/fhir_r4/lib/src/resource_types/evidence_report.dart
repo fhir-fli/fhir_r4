@@ -54,10 +54,10 @@ class EvidenceReport extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return EvidenceReport(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

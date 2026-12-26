@@ -139,10 +139,10 @@ class FhirExtension extends DataType {
             ),
           )
           .toList(),
-      url: JsonParser.parsePrimitive<FhirString>(
+      url: JsonParser.parsePrimitive<FhirUri>(
         json,
         'url',
-        FhirString.fromJson,
+        FhirUri.fromJson,
       )!,
       valueX: JsonParser.parsePolymorphic<ValueXExtension>(
         json,
@@ -248,7 +248,7 @@ class FhirExtension extends DataType {
   /// [url]
   /// Source of the definition for the extension code - a logical name or a
   /// URL.
-  final FhirString url;
+  final FhirUri url;
 
   /// [valueX]
   /// Value of extension - must be one of a constrained set of the data types

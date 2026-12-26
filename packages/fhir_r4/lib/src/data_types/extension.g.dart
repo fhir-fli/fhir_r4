@@ -11,7 +11,7 @@ abstract class $FhirExtensionCopyWith<T> extends $DataTypeCopyWith<T> {
   T call({
     FhirString? id,
     List<FhirExtension>? extension_,
-    FhirString? url,
+    FhirUri? url,
     ValueXExtension? valueX,
     bool? disallowExtensions,
   });
@@ -39,7 +39,7 @@ class _$FhirExtensionCopyWithImpl<T> implements $FhirExtensionCopyWith<T> {
             : extension_ as List<FhirExtension>?,
         url: identical(url, fhirSentinel)
             ? _value.url
-            : (url as FhirString?) ?? _value.url,
+            : (url as FhirUri?) ?? _value.url,
         valueX: identical(valueX, fhirSentinel)
             ? _value.valueX
             : valueX as ValueXExtension?,

@@ -83,10 +83,10 @@ class ServiceRequest extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return ServiceRequest(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

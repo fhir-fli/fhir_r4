@@ -9,7 +9,7 @@ part of 'flag.dart';
 abstract class $FlagCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -57,7 +57,7 @@ class _$FlagCopyWithImpl<T> implements $FlagCopyWith<T> {
   }) {
     return _then(
       Flag(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

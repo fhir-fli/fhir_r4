@@ -1,5 +1,10 @@
 # fhir_r4_bulk
 
+## [0.18.0]
+
+- Requires fhir_r4 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
+- No code change.
+
 ## [0.17.0]
 
 - Requires fhir_r4 0.17.0, whose `uuid` is FHIR's: `urn:uuid:` and

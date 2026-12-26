@@ -134,7 +134,7 @@ abstract class DomainResource extends Resource {
 abstract class $DomainResourceCopyWith<T> extends $ResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,

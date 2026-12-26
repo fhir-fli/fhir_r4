@@ -11,9 +11,9 @@ extension FhirIdExtension on String {
 /// According to FHIR, an `id` is a string of length 1..64 matching
 /// the pattern:
 ///
-///   `[A-Za-z0-9\-\.]{1}[A-Za-z0-9\-\.]{0,63}`
+///   `[A-Za-z0-9\-\.]{1,64}`
 ///
-/// (with a slight variation for underscores).
+/// Any text is accepted; [isValidId] checks the rule.
 class FhirId extends FhirUri
     implements
         ValueXParametersParameter,
@@ -47,9 +47,10 @@ class FhirId extends FhirUri
   /// Creates a [FhirId] by validating [rawValue] as a [String] or [Uri].
   ///
   /// - If [rawValue] is `null`, then [element] must be non-null (element-only).
-  /// - If [rawValue] is a [String], it must pass [_validateId].
+  /// - If [rawValue] is a [String], any text is kept ([isValidId] checks
+  ///   the FHIR `id` rule).
   /// - If [rawValue] is a [Uri], we convert it to a string and validate.
-  /// - Otherwise, an [ArgumentError] is thrown.
+  /// - Any other value (a JSON number or boolean) is kept as its text.
   // ignore: sort_unnamed_constructors_first
   factory FhirId(
     dynamic rawValue, {
@@ -66,10 +67,9 @@ class FhirId extends FhirUri
     } else if (rawValue is Uri) {
       parsedValue = _validateId(rawValue.toString());
     } else if (rawValue != null) {
-      throw ArgumentError(
-        'FhirId cannot be constructed from provided input. '
-        'It must be a String or Uri. Got: $rawValue',
-      );
+      // A JSON number or boolean is kept as its text, as FhirString kept
+      // it and HL7's Java parser stores it (reporting it when validating).
+      parsedValue = _validateId(rawValue.toString());
     }
 
     return FhirId._(
@@ -127,17 +127,21 @@ class FhirId extends FhirUri
   // Validation
   // --------------------------------------------------------------------------
 
-  /// Validates the string against the FHIR `id` pattern:
-  ///   `[A-Za-z0-9\-\.]{1}[A-Za-z0-9\-._]{0,63}`
+  /// The FHIR `id` rule, `[A-Za-z0-9\-\.]{1,64}` (the regex extension on
+  /// `id.value` in id.profile.json, the same in R4B, R5 and R6).
+  static final RegExp idPattern = RegExp(r'^[A-Za-z0-9\-\.]{1,64}$');
+
+  /// Whether [input] meets the FHIR `id` rule ([idPattern]).
   ///
-  /// Throws a [FormatException] if it fails.
-  static String _validateId(String input) {
-    final pattern = RegExp(r'^[A-Za-z0-9\-\.][A-Za-z0-9\-._]{0,63}$');
-    if (pattern.hasMatch(input)) {
-      return input;
-    }
-    throw FormatException('Invalid FhirId: $input');
-  }
+  /// Reading does not enforce the rule. HL7's Java `IdType.setValue` accepts
+  /// any text ("TODO: add validation"), and HL7 publishes ids that break it:
+  /// a 67-character SearchParameter id in the R4B core package, mapping rule
+  /// names with underscores.
+  /// The validator reports an id that breaks it.
+  static bool isValidId(String input) => idPattern.hasMatch(input);
+
+  /// Returns [input] unchanged: see [isValidId].
+  static String _validateId(String input) => input;
 
   // --------------------------------------------------------------------------
   // FHIR Overrides

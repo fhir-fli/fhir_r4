@@ -135,7 +135,7 @@ abstract class CanonicalResourceBuilder extends DomainResourceBuilder {
 
   @override
   CanonicalResourceBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     CommonLanguagesBuilder? language,

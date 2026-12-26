@@ -135,7 +135,7 @@ abstract class $CanonicalResourceCopyWith<T>
     extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,

@@ -53,10 +53,10 @@ class ImmunizationEvaluation extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return ImmunizationEvaluation(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

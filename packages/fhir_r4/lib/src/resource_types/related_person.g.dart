@@ -9,7 +9,7 @@ part of 'related_person.dart';
 abstract class $RelatedPersonCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -65,7 +65,7 @@ class _$RelatedPersonCopyWithImpl<T> implements $RelatedPersonCopyWith<T> {
   }) {
     return _then(
       RelatedPerson(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

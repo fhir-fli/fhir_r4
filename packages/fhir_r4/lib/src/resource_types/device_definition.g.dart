@@ -9,7 +9,7 @@ part of 'device_definition.dart';
 abstract class $DeviceDefinitionCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -86,7 +86,7 @@ class _$DeviceDefinitionCopyWithImpl<T>
   }) {
     return _then(
       DeviceDefinition(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

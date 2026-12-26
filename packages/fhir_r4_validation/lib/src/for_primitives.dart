@@ -63,10 +63,10 @@ bool isValueAValidPrimitive(String primitiveClass, dynamic value) {
           FhirUrl(value);
         }
       case 'id':
-        if (value is! String) {
+        // FhirId keeps any text when read (as HL7's Java IdType does);
+        // the id rule is checked here.
+        if (value is! String || !FhirId.isValidId(value)) {
           return false;
-        } else {
-          FhirId(value);
         }
       case 'instant':
         if (value is String) {
