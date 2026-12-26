@@ -238,6 +238,45 @@ void narrativeRulesTest() {
       );
     });
 
+    test('a script link is refused however a browser would read it', () {
+      // InstanceValidator.checkReferences and browserScheme (HL7 validator
+      // releases 7.0.7 and 7.0.10, read 2026-12-26).
+      String area(String href) => 'Map<map name="m"><area shape="rect" '
+          'coords="0,0,1,1" href="$href" alt="x"/></map>';
+      for (final inner in [
+        '<a href="java&#9;script:alert(1)">x</a>',
+        '<a href="java&#10;script:alert(1)">x</a>',
+        '<a href="vb&#13;script:msgbox(1)">x</a>',
+        '<a href="&#9; JAVA&#10;SCRIPT:alert(1)">x</a>',
+        '<a href="&#1;javascript:alert(1)">x</a>',
+        area('javascript:alert(1)'),
+        area('VBScript:msgbox(1)'),
+      ]) {
+        expect(
+          FhirXhtml.narrativeProblems(div(inner)),
+          isNotEmpty,
+          reason: inner,
+        );
+        expect(
+          () => FhirXhtml(div(inner)),
+          throwsFormatException,
+          reason: inner,
+        );
+      }
+      for (final inner in [
+        '<a href="https://hl7.org/fhir&#9;x">x</a>',
+        '<a href="javascript-guide.html">x</a>',
+        area('https://hl7.org'),
+        area('#a'),
+      ]) {
+        expect(
+          FhirXhtml.narrativeProblems(div(inner)),
+          isEmpty,
+          reason: inner,
+        );
+      }
+    });
+
     test('the root must be a div', () {
       expect(
         FhirXhtml.narrativeProblems(div('x', root: 'p')),
