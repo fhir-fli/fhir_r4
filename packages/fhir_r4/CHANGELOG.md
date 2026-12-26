@@ -1,5 +1,15 @@
 # fhir_r4
 
+## [0.19.1]
+
+- The narrative check (txt-1) now reads a link's scheme the way a browser
+  does, as HL7's validator has since release 7.0.7: leading spaces and
+  control characters are dropped and tabs and newlines are removed before
+  the scheme is read, so `java&#9;script:` and `java&#10;script:` are
+  refused like `javascript:`. It also checks `area href`, not only
+  `a href`, as HL7's validator has since release 7.0.10. Every narrative
+  in the publisher's examples still passes.
+
 ## [0.19.0]
 
 Breaking: backbone fields that share a name with another backbone of the
