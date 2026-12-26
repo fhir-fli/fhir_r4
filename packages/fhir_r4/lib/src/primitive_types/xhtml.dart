@@ -151,13 +151,19 @@ class FhirXhtml extends PrimitiveType {
   ///   [_attributes], an `xmlns` declaration, or an element-and-attribute
   ///   pair of [_elementAttributes] (`XhtmlValidator`'s three lists;
   ///   `xml:space` is a hint there, not an error, and is allowed here).
-  /// - No `javascript:` or `vbscript:` link in `a href`
-  ///   (`InstanceValidator.isActiveScheme`).
+  /// - No `javascript:` or `vbscript:` link in `a href` or `area href`,
+  ///   with the scheme read the way a browser reads it
+  ///   (`InstanceValidator.checkReferences`, `isActiveScheme`,
+  ///   `browserScheme`; HL7 validator releases 7.0.7 and 7.0.10, read
+  ///   2026-12-26).
   /// - Some non-whitespace text, or an image
   ///   (`FHIRPathEngine.checkForContent`, behind `htmlChecks2()`).
   ///
-  /// HL7's further checks on link and image addresses (`UrlUtil`) and on
-  /// internal references are not part of txt-1 and are not made here.
+  /// HL7's further checks on link and image addresses (`UrlUtil`), on
+  /// internal references, and `checkReferences`' refusal of an empty
+  /// `href` and of `urn:` and `cid:` links are not part of txt-1 and are not
+  /// made here: a transaction Bundle's narrative may link to a `urn:uuid:`
+  /// entry that the server rewrites (R4B http.html 3.1.0.11.2).
   ///
   /// With [requireContent] false the last rule is left out: what
   /// FHIRPath's `htmlChecks()` asks of the markup alone (HL7's
@@ -216,7 +222,9 @@ class FhirXhtml extends PrimitiveType {
           a == 'xml:space' ||
           _attributes.contains(a) ||
           _elementAttributes.contains('$name.$a')) {
-        if (name == 'a' && a == 'href' && _isActiveScheme(attribute.value)) {
+        if ((name == 'a' || name == 'area') &&
+            a == 'href' &&
+            _isActiveScheme(attribute.value)) {
           problems.add('a link to "${attribute.value}" is not allowed');
         }
         continue;
@@ -228,12 +236,25 @@ class FhirXhtml extends PrimitiveType {
     }
   }
 
-  /// `InstanceValidator.isActiveScheme`: the scheme of an absolute URL is
-  /// `javascript` or `vbscript`.
+  /// `InstanceValidator.isActiveScheme` applied to `browserScheme` (HL7
+  /// validator, in every release since 7.0.7; master read 2026-12-26): the
+  /// scheme of [href], as a browser
+  /// reads it, is `javascript` or `vbscript`. The WHATWG URL Standard strips
+  /// leading C0 controls and spaces and removes every tab and newline before
+  /// it finds the scheme, and schemes are case-insensitive, so
+  /// " JavaScript:" and "java&#9;script:" are both `javascript`.
   static bool _isActiveScheme(String href) {
-    final colon = href.indexOf(':');
+    final read = StringBuffer();
+    for (final c in href.codeUnits) {
+      if (c == 0x09 || c == 0x0A || c == 0x0D || (read.isEmpty && c <= 0x20)) {
+        continue;
+      }
+      read.writeCharCode(c);
+    }
+    final url = read.toString();
+    final colon = url.indexOf(':');
     if (colon < 0) return false;
-    final scheme = href.substring(0, colon).trim().toLowerCase();
+    final scheme = url.substring(0, colon).toLowerCase();
     return scheme == 'javascript' || scheme == 'vbscript';
   }
 
