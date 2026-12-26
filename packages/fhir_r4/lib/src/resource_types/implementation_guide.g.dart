@@ -452,7 +452,7 @@ abstract class $ImplementationGuideResourceCopyWith<T>
     List<FHIRVersion>? fhirVersion,
     FhirString? name,
     FhirString? description,
-    ExampleXImplementationGuideResource? exampleX,
+    ExampleXImplementationGuideDefinitionResource? exampleX,
     FhirId? groupingId,
     bool? disallowExtensions,
   });
@@ -499,7 +499,7 @@ class _$ImplementationGuideResourceCopyWithImpl<T>
             : description as FhirString?,
         exampleX: identical(exampleX, fhirSentinel)
             ? _value.exampleX
-            : exampleX as ExampleXImplementationGuideResource?,
+            : exampleX as ExampleXImplementationGuideDefinitionResource?,
         groupingId: identical(groupingId, fhirSentinel)
             ? _value.groupingId
             : groupingId as FhirId?,
@@ -806,7 +806,7 @@ abstract class $ImplementationGuideResource1CopyWith<T>
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
     Reference? reference,
-    ExampleXImplementationGuideResource1? exampleX,
+    ExampleXImplementationGuideManifestResource? exampleX,
     FhirUrl? relativePath,
     bool? disallowExtensions,
   });
@@ -843,7 +843,7 @@ class _$ImplementationGuideResource1CopyWithImpl<T>
             : (reference as Reference?) ?? _value.reference,
         exampleX: identical(exampleX, fhirSentinel)
             ? _value.exampleX
-            : exampleX as ExampleXImplementationGuideResource1?,
+            : exampleX as ExampleXImplementationGuideManifestResource?,
         relativePath: identical(relativePath, fhirSentinel)
             ? _value.relativePath
             : relativePath as FhirUrl?,

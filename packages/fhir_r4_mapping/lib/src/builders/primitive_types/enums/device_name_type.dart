@@ -45,9 +45,7 @@ enum DeviceNameTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceNameTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceNameTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum DeviceNameTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceNameTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceNameTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

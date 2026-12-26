@@ -10,7 +10,7 @@ part 'identifier.g.dart';
 class Identifier extends DataType
     implements
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         TargetXCompositionRelatesTo,
         TargetXEvidenceReportRelatesTo,
         ValueXParametersParameter,

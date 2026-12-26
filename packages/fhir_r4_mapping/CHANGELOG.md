@@ -1,5 +1,14 @@
 # fhir_r4_mapping
 
+## Unreleased
+
+- Builders regenerated from fhir_generator: the same backbone and
+  choice-interface types as fhir_r4 (see its changelog); copyWith takes
+  every base-class parameter; builder primitives import the JSON number
+  helpers the decimal builder uses.
+- parser_test pins the id of the one example map with no id line to
+  HL7's makeId(name), which fhir_mapping 0.13.4 follows.
+
 ## [0.18.0]
 
 - Requires fhir_r4 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.

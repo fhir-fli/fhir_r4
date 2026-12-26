@@ -30,9 +30,7 @@ enum ReferenceVersionRulesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ReferenceVersionRulesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ReferenceVersionRulesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ReferenceVersionRulesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ReferenceVersionRulesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ReferenceVersionRulesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

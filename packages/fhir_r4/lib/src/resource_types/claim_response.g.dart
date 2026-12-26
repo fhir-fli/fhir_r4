@@ -507,7 +507,7 @@ abstract class $ClaimResponseAddItemCopyWith<T>
     List<CodeableConcept>? subSite,
     List<FhirPositiveInt>? noteNumber,
     List<ClaimResponseAdjudication>? adjudication,
-    List<ClaimResponseDetail>? detail,
+    List<ClaimResponseDetail1>? detail,
     bool? disallowExtensions,
   });
 }
@@ -605,7 +605,7 @@ class _$ClaimResponseAddItemCopyWithImpl<T>
                 _value.adjudication,
         detail: identical(detail, fhirSentinel)
             ? _value.detail
-            : detail as List<ClaimResponseDetail>?,
+            : detail as List<ClaimResponseDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -637,7 +637,7 @@ abstract class $ClaimResponseDetail1CopyWith<T>
     Money? net,
     List<FhirPositiveInt>? noteNumber,
     List<ClaimResponseAdjudication>? adjudication,
-    List<ClaimResponseSubDetail>? subDetail,
+    List<ClaimResponseSubDetail1>? subDetail,
     bool? disallowExtensions,
   });
 }
@@ -699,7 +699,7 @@ class _$ClaimResponseDetail1CopyWithImpl<T>
                 _value.adjudication,
         subDetail: identical(subDetail, fhirSentinel)
             ? _value.subDetail
-            : subDetail as List<ClaimResponseSubDetail>?,
+            : subDetail as List<ClaimResponseSubDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

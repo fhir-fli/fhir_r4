@@ -25,9 +25,7 @@ enum AssertionDirectionTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AssertionDirectionTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AssertionDirectionTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum AssertionDirectionTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AssertionDirectionTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AssertionDirectionTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

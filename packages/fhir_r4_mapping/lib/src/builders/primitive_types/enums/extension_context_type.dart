@@ -30,9 +30,7 @@ enum ExtensionContextTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ExtensionContextTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ExtensionContextTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ExtensionContextTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ExtensionContextTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ExtensionContextTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

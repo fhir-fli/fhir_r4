@@ -1060,9 +1060,7 @@ enum FHIRAllTypesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FHIRAllTypesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FHIRAllTypesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -1070,9 +1068,7 @@ enum FHIRAllTypesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FHIRAllTypesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FHIRAllTypesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

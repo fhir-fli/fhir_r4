@@ -25,9 +25,7 @@ enum BiologicallyDerivedProductStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static BiologicallyDerivedProductStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static BiologicallyDerivedProductStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -36,8 +34,7 @@ enum BiologicallyDerivedProductStatusBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static BiologicallyDerivedProductStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

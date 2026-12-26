@@ -40,9 +40,7 @@ enum StructureMapSourceListModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StructureMapSourceListModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StructureMapSourceListModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum StructureMapSourceListModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StructureMapSourceListModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StructureMapSourceListModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

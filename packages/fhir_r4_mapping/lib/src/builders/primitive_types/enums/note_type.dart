@@ -30,9 +30,7 @@ enum NoteTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static NoteTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static NoteTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum NoteTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static NoteTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static NoteTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

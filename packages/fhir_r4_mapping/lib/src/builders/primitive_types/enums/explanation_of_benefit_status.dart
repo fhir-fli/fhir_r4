@@ -35,9 +35,7 @@ enum ExplanationOfBenefitStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ExplanationOfBenefitStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ExplanationOfBenefitStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum ExplanationOfBenefitStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ExplanationOfBenefitStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ExplanationOfBenefitStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

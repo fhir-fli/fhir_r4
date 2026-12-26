@@ -30,9 +30,7 @@ enum TestReportResultBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TestReportResultBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TestReportResultBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum TestReportResultBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TestReportResultBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TestReportResultBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

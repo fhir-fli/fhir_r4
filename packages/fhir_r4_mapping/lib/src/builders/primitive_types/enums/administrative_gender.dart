@@ -35,9 +35,7 @@ enum AdministrativeGenderBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AdministrativeGenderBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AdministrativeGenderBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum AdministrativeGenderBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AdministrativeGenderBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AdministrativeGenderBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

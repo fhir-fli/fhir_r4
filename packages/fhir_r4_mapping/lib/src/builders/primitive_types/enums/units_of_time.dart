@@ -50,9 +50,7 @@ enum UnitsOfTimeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static UnitsOfTimeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static UnitsOfTimeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum UnitsOfTimeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static UnitsOfTimeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static UnitsOfTimeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

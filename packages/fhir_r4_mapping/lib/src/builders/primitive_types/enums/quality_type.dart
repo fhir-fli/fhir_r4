@@ -30,9 +30,7 @@ enum QualityTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QualityTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QualityTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum QualityTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QualityTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QualityTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

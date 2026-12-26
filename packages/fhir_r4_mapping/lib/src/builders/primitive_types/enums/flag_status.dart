@@ -30,9 +30,7 @@ enum FlagStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FlagStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FlagStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum FlagStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FlagStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FlagStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -2178,12 +2178,12 @@ class ImplementationGuideResource extends BackboneElement {
     this.fhirVersion,
     this.name,
     this.description,
-    ExampleXImplementationGuideResource? exampleX,
+    ExampleXImplementationGuideDefinitionResource? exampleX,
     FhirBoolean? exampleBoolean,
     FhirCanonical? exampleCanonical,
     this.groupingId,
     super.disallowExtensions,
-  })  : exampleX = singleChoice<ExampleXImplementationGuideResource>(
+  })  : exampleX = singleChoice<ExampleXImplementationGuideDefinitionResource>(
             'ImplementationGuideResource.example[x]',
             [exampleX, exampleBoolean, exampleCanonical]),
         super();
@@ -2232,8 +2232,8 @@ class ImplementationGuideResource extends BackboneElement {
         'description',
         FhirString.fromJson,
       ),
-      exampleX:
-          JsonParser.parsePolymorphic<ExampleXImplementationGuideResource>(
+      exampleX: JsonParser.parsePolymorphic<
+          ExampleXImplementationGuideDefinitionResource>(
         json,
         {
           'exampleBoolean': FhirBoolean.fromJson,
@@ -2315,7 +2315,7 @@ class ImplementationGuideResource extends BackboneElement {
   /// If true or a reference, indicates the resource is an example instance.
   /// If a reference is present, indicates that the example is an example of
   /// the specified profile.
-  final ExampleXImplementationGuideResource? exampleX;
+  final ExampleXImplementationGuideDefinitionResource? exampleX;
 
   /// Getter for [exampleBoolean] as a FhirBoolean
   FhirBoolean? get exampleBoolean => exampleX?.isAs<FhirBoolean>();
@@ -3988,12 +3988,12 @@ class ImplementationGuideResource1 extends BackboneElement {
     super.extension_,
     super.modifierExtension,
     required this.reference,
-    ExampleXImplementationGuideResource1? exampleX,
+    ExampleXImplementationGuideManifestResource? exampleX,
     FhirBoolean? exampleBoolean,
     FhirCanonical? exampleCanonical,
     this.relativePath,
     super.disallowExtensions,
-  })  : exampleX = singleChoice<ExampleXImplementationGuideResource1>(
+  })  : exampleX = singleChoice<ExampleXImplementationGuideManifestResource>(
             'ImplementationGuideResource1.example[x]',
             [exampleX, exampleBoolean, exampleCanonical]),
         super();
@@ -4027,8 +4027,8 @@ class ImplementationGuideResource1 extends BackboneElement {
         'reference',
         Reference.fromJson,
       )!,
-      exampleX:
-          JsonParser.parsePolymorphic<ExampleXImplementationGuideResource1>(
+      exampleX: JsonParser.parsePolymorphic<
+          ExampleXImplementationGuideManifestResource>(
         json,
         {
           'exampleBoolean': FhirBoolean.fromJson,
@@ -4093,7 +4093,7 @@ class ImplementationGuideResource1 extends BackboneElement {
   /// If true or a reference, indicates the resource is an example instance.
   /// If a reference is present, indicates that the example is an example of
   /// the specified profile.
-  final ExampleXImplementationGuideResource1? exampleX;
+  final ExampleXImplementationGuideManifestResource? exampleX;
 
   /// Getter for [exampleBoolean] as a FhirBoolean
   FhirBoolean? get exampleBoolean => exampleX?.isAs<FhirBoolean>();

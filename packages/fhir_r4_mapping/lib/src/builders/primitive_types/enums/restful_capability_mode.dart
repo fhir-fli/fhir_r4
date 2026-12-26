@@ -25,9 +25,7 @@ enum RestfulCapabilityModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static RestfulCapabilityModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static RestfulCapabilityModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum RestfulCapabilityModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static RestfulCapabilityModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static RestfulCapabilityModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

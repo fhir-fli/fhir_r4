@@ -30,9 +30,7 @@ enum ConditionalDeleteStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConditionalDeleteStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConditionalDeleteStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ConditionalDeleteStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConditionalDeleteStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConditionalDeleteStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -25,9 +25,7 @@ enum EventCapabilityModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EventCapabilityModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EventCapabilityModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum EventCapabilityModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EventCapabilityModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EventCapabilityModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

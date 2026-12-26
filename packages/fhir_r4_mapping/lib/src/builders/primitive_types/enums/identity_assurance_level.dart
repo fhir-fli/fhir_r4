@@ -35,9 +35,7 @@ enum IdentityAssuranceLevelBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static IdentityAssuranceLevelBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static IdentityAssuranceLevelBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum IdentityAssuranceLevelBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static IdentityAssuranceLevelBuilderEnum? fromString(
-    String? value,
-  ) {
+  static IdentityAssuranceLevelBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

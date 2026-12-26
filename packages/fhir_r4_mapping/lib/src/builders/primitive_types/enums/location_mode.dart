@@ -25,9 +25,7 @@ enum LocationModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static LocationModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static LocationModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum LocationModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static LocationModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static LocationModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

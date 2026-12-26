@@ -2624,8 +2624,8 @@ class ClaimResponseAddItem extends BackboneElement {
           )
           .toList(),
       detail: (json['detail'] as List<dynamic>?)
-          ?.map<ClaimResponseDetail>(
-            (v) => ClaimResponseDetail.fromJson(
+          ?.map<ClaimResponseDetail1>(
+            (v) => ClaimResponseDetail1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2776,7 +2776,7 @@ class ClaimResponseAddItem extends BackboneElement {
 
   /// [detail]
   /// The second-tier service adjudications for payor added services.
-  final List<ClaimResponseDetail>? detail;
+  final List<ClaimResponseDetail1>? detail;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -3238,7 +3238,7 @@ class ClaimResponseAddItem extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<ClaimResponseDetail>(
+    if (!FhirBase.listEquals<ClaimResponseDetail1>(
       detail,
       o.detail,
     )) {
@@ -3339,8 +3339,8 @@ class ClaimResponseDetail1 extends BackboneElement {
           )
           .toList(),
       subDetail: (json['subDetail'] as List<dynamic>?)
-          ?.map<ClaimResponseSubDetail>(
-            (v) => ClaimResponseSubDetail.fromJson(
+          ?.map<ClaimResponseSubDetail1>(
+            (v) => ClaimResponseSubDetail1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -3434,7 +3434,7 @@ class ClaimResponseDetail1 extends BackboneElement {
 
   /// [subDetail]
   /// The third-tier service adjudications for payor added services.
-  final List<ClaimResponseSubDetail>? subDetail;
+  final List<ClaimResponseSubDetail1>? subDetail;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -3725,7 +3725,7 @@ class ClaimResponseDetail1 extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<ClaimResponseSubDetail>(
+    if (!FhirBase.listEquals<ClaimResponseSubDetail1>(
       subDetail,
       o.subDetail,
     )) {

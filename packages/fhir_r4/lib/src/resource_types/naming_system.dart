@@ -150,10 +150,10 @@ class NamingSystem extends DomainResource {
             ),
           )
           .toList(),
-      usage: JsonParser.parsePrimitive<FhirMarkdown>(
+      usage: JsonParser.parsePrimitive<FhirString>(
         json,
         'usage',
-        FhirMarkdown.fromJson,
+        FhirString.fromJson,
       ),
       uniqueId: (json['uniqueId'] as List<dynamic>)
           .map<NamingSystemUniqueId>(

@@ -25,9 +25,7 @@ enum OrientationTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static OrientationTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static OrientationTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum OrientationTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static OrientationTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static OrientationTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

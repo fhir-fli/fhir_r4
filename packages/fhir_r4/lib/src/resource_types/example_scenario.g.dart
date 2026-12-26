@@ -35,8 +35,8 @@ abstract class $ExampleScenarioCopyWith<T>
     List<ExampleScenarioInstance>? instance,
     List<ExampleScenarioProcess>? process,
     List<FhirCanonical>? workflow,
-    bool? disallowExtensions,
     FhirMarkdown? description,
+    bool? disallowExtensions,
   });
 }
 
@@ -73,8 +73,8 @@ class _$ExampleScenarioCopyWithImpl<T> implements $ExampleScenarioCopyWith<T> {
     Object? instance = fhirSentinel,
     Object? process = fhirSentinel,
     Object? workflow = fhirSentinel,
-    Object? disallowExtensions = fhirSentinel,
     Object? description = fhirSentinel,
+    Object? disallowExtensions = fhirSentinel,
   }) {
     return _then(
       ExampleScenario(

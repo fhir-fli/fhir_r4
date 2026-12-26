@@ -65,9 +65,7 @@ enum TaskIntentBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TaskIntentBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TaskIntentBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum TaskIntentBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TaskIntentBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TaskIntentBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

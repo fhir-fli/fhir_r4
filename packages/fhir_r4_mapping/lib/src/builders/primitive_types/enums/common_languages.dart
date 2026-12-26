@@ -295,9 +295,7 @@ enum CommonLanguagesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CommonLanguagesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CommonLanguagesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -305,9 +303,7 @@ enum CommonLanguagesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CommonLanguagesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CommonLanguagesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

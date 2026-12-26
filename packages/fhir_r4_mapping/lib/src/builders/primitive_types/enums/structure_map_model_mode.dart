@@ -35,9 +35,7 @@ enum StructureMapModelModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StructureMapModelModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StructureMapModelModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum StructureMapModelModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StructureMapModelModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StructureMapModelModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

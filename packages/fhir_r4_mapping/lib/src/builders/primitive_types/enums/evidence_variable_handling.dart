@@ -35,9 +35,7 @@ enum EvidenceVariableHandlingBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EvidenceVariableHandlingBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EvidenceVariableHandlingBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EvidenceVariableHandlingBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EvidenceVariableHandlingBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EvidenceVariableHandlingBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -40,9 +40,7 @@ enum ContactPointUseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ContactPointUseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ContactPointUseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ContactPointUseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ContactPointUseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ContactPointUseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

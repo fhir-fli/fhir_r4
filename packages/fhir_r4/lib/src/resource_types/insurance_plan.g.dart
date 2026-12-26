@@ -553,7 +553,7 @@ abstract class $InsurancePlanSpecificCostCopyWith<T>
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
     CodeableConcept? category,
-    List<InsurancePlanBenefit>? benefit,
+    List<InsurancePlanBenefit1>? benefit,
     bool? disallowExtensions,
   });
 }
@@ -588,7 +588,7 @@ class _$InsurancePlanSpecificCostCopyWithImpl<T>
             : (category as CodeableConcept?) ?? _value.category,
         benefit: identical(benefit, fhirSentinel)
             ? _value.benefit
-            : benefit as List<InsurancePlanBenefit>?,
+            : benefit as List<InsurancePlanBenefit1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

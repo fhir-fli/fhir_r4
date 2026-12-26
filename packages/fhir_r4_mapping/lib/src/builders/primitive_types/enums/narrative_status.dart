@@ -35,9 +35,7 @@ enum NarrativeStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static NarrativeStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static NarrativeStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum NarrativeStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static NarrativeStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static NarrativeStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -65,9 +65,7 @@ enum AppointmentStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AppointmentStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AppointmentStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum AppointmentStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AppointmentStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AppointmentStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

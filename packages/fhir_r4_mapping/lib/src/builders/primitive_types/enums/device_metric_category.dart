@@ -35,9 +35,7 @@ enum DeviceMetricCategoryBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceMetricCategoryBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceMetricCategoryBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum DeviceMetricCategoryBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceMetricCategoryBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceMetricCategoryBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

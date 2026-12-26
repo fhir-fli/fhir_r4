@@ -35,9 +35,7 @@ enum ConditionalReadStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConditionalReadStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConditionalReadStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum ConditionalReadStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConditionalReadStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConditionalReadStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

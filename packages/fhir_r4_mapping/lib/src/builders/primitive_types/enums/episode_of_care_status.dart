@@ -50,9 +50,7 @@ enum EpisodeOfCareStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EpisodeOfCareStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EpisodeOfCareStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum EpisodeOfCareStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EpisodeOfCareStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EpisodeOfCareStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

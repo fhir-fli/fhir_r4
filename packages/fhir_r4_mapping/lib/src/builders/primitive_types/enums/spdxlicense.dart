@@ -1745,9 +1745,7 @@ enum SPDXLicenseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SPDXLicenseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SPDXLicenseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -1755,9 +1753,7 @@ enum SPDXLicenseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SPDXLicenseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SPDXLicenseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

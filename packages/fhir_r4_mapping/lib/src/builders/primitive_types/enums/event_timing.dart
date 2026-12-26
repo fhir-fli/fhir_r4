@@ -145,9 +145,7 @@ enum EventTimingBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EventTimingBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EventTimingBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -155,9 +153,7 @@ enum EventTimingBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EventTimingBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EventTimingBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }
