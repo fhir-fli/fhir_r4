@@ -159,8 +159,11 @@ class FhirXhtml extends PrimitiveType {
   /// - Some non-whitespace text, or an image
   ///   (`FHIRPathEngine.checkForContent`, behind `htmlChecks2()`).
   ///
-  /// HL7's further checks on link and image addresses (`UrlUtil`) and on
-  /// internal references are not part of txt-1 and are not made here.
+  /// HL7's further checks on link and image addresses (`UrlUtil`), on
+  /// internal references, and `checkReferences`' refusal of an empty
+  /// `href` and of `urn:` and `cid:` links are not part of txt-1 and are not
+  /// made here: a transaction Bundle's narrative may link to a `urn:uuid:`
+  /// entry that the server rewrites (R4B http.html 3.1.0.11.2).
   ///
   /// With [requireContent] false the last rule is left out: what
   /// FHIRPath's `htmlChecks()` asks of the markup alone (HL7's
@@ -234,7 +237,8 @@ class FhirXhtml extends PrimitiveType {
   }
 
   /// `InstanceValidator.isActiveScheme` applied to `browserScheme` (HL7
-  /// validator 7.0.11, read 2026-12-26): the scheme of [href], as a browser
+  /// validator, in every release since 7.0.7; master read 2026-12-26): the
+  /// scheme of [href], as a browser
   /// reads it, is `javascript` or `vbscript`. The WHATWG URL Standard strips
   /// leading C0 controls and spaces and removes every tab and newline before
   /// it finds the scheme, and schemes are case-insensitive, so

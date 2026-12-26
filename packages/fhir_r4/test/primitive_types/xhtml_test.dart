@@ -248,6 +248,7 @@ void narrativeRulesTest() {
         '<a href="java&#10;script:alert(1)">x</a>',
         '<a href="vb&#13;script:msgbox(1)">x</a>',
         '<a href="&#9; JAVA&#10;SCRIPT:alert(1)">x</a>',
+        '<a href="&#1;javascript:alert(1)">x</a>',
         area('javascript:alert(1)'),
         area('VBScript:msgbox(1)'),
       ]) {

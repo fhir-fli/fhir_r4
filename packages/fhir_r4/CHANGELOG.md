@@ -2,7 +2,7 @@
 
 ## [0.19.1]
 
-- The narrative check (txt-1) now reads a link's scheme the way a browser
+- The narrative check (`FhirXhtml.narrativeProblems`) now reads a link's scheme the way a browser
   does, as HL7's validator has since release 7.0.7: leading spaces and
   control characters are dropped and tabs and newlines are removed before
   the scheme is read, so `java&#9;script:` and `java&#10;script:` are
