@@ -25,9 +25,7 @@ enum ActionCardinalityBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionCardinalityBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionCardinalityBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum ActionCardinalityBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionCardinalityBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionCardinalityBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

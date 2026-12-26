@@ -30,9 +30,7 @@ enum ActionRequiredBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionRequiredBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionRequiredBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ActionRequiredBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionRequiredBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionRequiredBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

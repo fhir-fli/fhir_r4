@@ -1,3 +1,8 @@
+// GENERATED CODE - DO NOT EDIT BY HAND.
+//
+// FHIR resource Builder mirror emitted by fhir_generator (builder_class_buffer.dart).
+// Regenerate via fhir_generator/generate.sh; do not edit the output directly.
+
 import 'dart:convert';
 import 'package:fhir_r4/fhir_r4.dart'
     show
@@ -510,15 +515,11 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirIdBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirIdBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -538,15 +539,11 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirUriBuilder.tryParse(stringValue);
-              if (converted != null) {
-                implicitRules = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirUriBuilder.tryParse(stringValue);
+            if (converted != null) {
+              implicitRules = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -558,18 +555,14 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted = CommonLanguagesBuilder(stringValue);
-                language = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = CommonLanguagesBuilder(stringValue);
+              language = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -653,18 +646,14 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted = MeasureReportStatusBuilder(stringValue);
-                status = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = MeasureReportStatusBuilder(stringValue);
+              status = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -676,18 +665,14 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
+            final stringValue = child.toString();
+            // For enums, try to create directly from the string value
             try {
-              final stringValue = child.toString();
-              // For enums, try to create directly from the string value
-              try {
-                final converted = MeasureReportTypeBuilder(stringValue);
-                type = converted;
-                return;
-              } catch (e) {
-                // Continue if enum creation fails
-              }
-            } catch (e) {
-              // Continue if conversion fails
+              final converted = MeasureReportTypeBuilder(stringValue);
+              type = converted;
+              return;
+            } on FormatException {
+              // Not a FHIR code (_validateCode); try the next shape
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -699,15 +684,11 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirCanonicalBuilder.tryParse(stringValue);
-              if (converted != null) {
-                measure = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirCanonicalBuilder.tryParse(stringValue);
+            if (converted != null) {
+              measure = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -727,15 +708,11 @@ class MeasureReportBuilder extends DomainResourceBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirDateTimeBuilder.tryParse(stringValue);
-              if (converted != null) {
-                date = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirDateTimeBuilder.tryParse(stringValue);
+            if (converted != null) {
+              date = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1434,15 +1411,11 @@ class MeasureReportGroupBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -1958,15 +1931,11 @@ class MeasureReportPopulationBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2018,20 +1987,16 @@ class MeasureReportPopulationBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirIntegerBuilder.tryParse(numValue);
-                if (converted != null) {
-                  count = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirIntegerBuilder.tryParse(numValue);
+              if (converted != null) {
+                count = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2452,15 +2417,11 @@ class MeasureReportStratifierBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -2745,8 +2706,8 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
           )
           .toList(),
       population: (json['population'] as List<dynamic>?)
-          ?.map<MeasureReportPopulationBuilder>(
-            (v) => MeasureReportPopulationBuilder.fromJson(
+          ?.map<MeasureReportPopulation1Builder>(
+            (v) => MeasureReportPopulation1Builder.fromJson(
               {
                 ...v as Map<String, dynamic>,
                 'objectPath': '$objectPath.population',
@@ -2818,7 +2779,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
   /// [population]
   /// The populations that make up the stratum, one for each type of
   /// population appropriate to the measure.
-  List<MeasureReportPopulationBuilder>? population;
+  List<MeasureReportPopulation1Builder>? population;
 
   /// [measureScore]
   /// The measure score for this stratum, calculated as appropriate for the
@@ -2959,15 +2920,11 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3030,11 +2987,11 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
         }
       case 'population':
         {
-          if (child is List<MeasureReportPopulationBuilder>) {
+          if (child is List<MeasureReportPopulation1Builder>) {
             // Replace or create new list
             population = child;
             return;
-          } else if (child is MeasureReportPopulationBuilder) {
+          } else if (child is MeasureReportPopulation1Builder) {
             // Add single element to existing list or create new list
             population = [
               ...(population ?? []),
@@ -3073,7 +3030,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
       case 'component':
         return ['MeasureReportComponentBuilder'];
       case 'population':
-        return ['MeasureReportPopulationBuilder'];
+        return ['MeasureReportPopulation1Builder'];
       case 'measureScore':
         return ['QuantityBuilder'];
       default:
@@ -3113,7 +3070,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
         }
       case 'population':
         {
-          population = <MeasureReportPopulationBuilder>[];
+          population = <MeasureReportPopulation1Builder>[];
           return;
         }
       case 'measureScore':
@@ -3135,7 +3092,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
     List<FhirExtensionBuilder>? modifierExtension,
     CodeableConceptBuilder? value,
     List<MeasureReportComponentBuilder>? component,
-    List<MeasureReportPopulationBuilder>? population,
+    List<MeasureReportPopulation1Builder>? population,
     QuantityBuilder? measureScore,
     Map<String, dynamic>? userData,
     List<String>? formatCommentsPre,
@@ -3208,7 +3165,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
     )) {
       return false;
     }
-    if (!listEquals<MeasureReportPopulationBuilder>(
+    if (!listEquals<MeasureReportPopulation1Builder>(
       population,
       o.population,
     )) {
@@ -3467,15 +3424,11 @@ class MeasureReportComponentBuilder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3930,15 +3883,11 @@ class MeasureReportPopulation1Builder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
-              if (converted != null) {
-                id = converted;
-                return;
-              }
-            } catch (e) {
-              // Continue if conversion fails
+            final stringValue = child.toString();
+            final converted = FhirStringBuilder.tryParse(stringValue);
+            if (converted != null) {
+              id = converted;
+              return;
             }
           }
           throw Exception('Invalid child type for $childName');
@@ -3990,20 +3939,16 @@ class MeasureReportPopulation1Builder extends BackboneElementBuilder {
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
-            try {
-              final stringValue = child.toString();
-              // For number types,
-              // first parse to num then pass the number directly
-              final numValue = num.tryParse(stringValue);
-              if (numValue != null) {
-                final converted = FhirIntegerBuilder.tryParse(numValue);
-                if (converted != null) {
-                  count = converted;
-                  return;
-                }
+            final stringValue = child.toString();
+            // For number types,
+            // first parse to num then pass the number directly
+            final numValue = num.tryParse(stringValue);
+            if (numValue != null) {
+              final converted = FhirIntegerBuilder.tryParse(numValue);
+              if (converted != null) {
+                count = converted;
+                return;
               }
-            } catch (e) {
-              // Continue if conversion fails
             }
           }
           throw Exception('Invalid child type for $childName');

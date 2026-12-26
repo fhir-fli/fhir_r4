@@ -30,9 +30,7 @@ enum NamingSystemTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static NamingSystemTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static NamingSystemTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum NamingSystemTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static NamingSystemTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static NamingSystemTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

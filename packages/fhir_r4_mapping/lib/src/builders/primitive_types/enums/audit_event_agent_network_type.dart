@@ -40,9 +40,7 @@ enum AuditEventAgentNetworkTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AuditEventAgentNetworkTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AuditEventAgentNetworkTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum AuditEventAgentNetworkTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AuditEventAgentNetworkTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AuditEventAgentNetworkTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

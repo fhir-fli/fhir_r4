@@ -40,9 +40,7 @@ enum XPathUsageTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static XPathUsageTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static XPathUsageTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum XPathUsageTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static XPathUsageTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static XPathUsageTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

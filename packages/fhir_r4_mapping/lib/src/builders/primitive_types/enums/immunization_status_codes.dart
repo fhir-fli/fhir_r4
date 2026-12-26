@@ -55,9 +55,7 @@ enum ImmunizationStatusCodesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ImmunizationStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ImmunizationStatusCodesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum ImmunizationStatusCodesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ImmunizationStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ImmunizationStatusCodesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

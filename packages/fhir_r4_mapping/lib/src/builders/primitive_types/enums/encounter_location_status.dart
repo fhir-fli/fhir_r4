@@ -35,9 +35,7 @@ enum EncounterLocationStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EncounterLocationStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EncounterLocationStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EncounterLocationStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EncounterLocationStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EncounterLocationStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

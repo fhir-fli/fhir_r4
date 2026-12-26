@@ -35,9 +35,7 @@ enum BindingStrengthBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static BindingStrengthBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static BindingStrengthBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum BindingStrengthBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static BindingStrengthBuilderEnum? fromString(
-    String? value,
-  ) {
+  static BindingStrengthBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

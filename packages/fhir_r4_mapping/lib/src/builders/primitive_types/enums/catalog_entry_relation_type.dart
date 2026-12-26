@@ -25,9 +25,7 @@ enum CatalogEntryRelationTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CatalogEntryRelationTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CatalogEntryRelationTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum CatalogEntryRelationTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CatalogEntryRelationTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CatalogEntryRelationTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

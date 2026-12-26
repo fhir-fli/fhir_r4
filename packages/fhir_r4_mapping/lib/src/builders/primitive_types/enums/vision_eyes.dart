@@ -25,9 +25,7 @@ enum VisionEyesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static VisionEyesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static VisionEyesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum VisionEyesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static VisionEyesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static VisionEyesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

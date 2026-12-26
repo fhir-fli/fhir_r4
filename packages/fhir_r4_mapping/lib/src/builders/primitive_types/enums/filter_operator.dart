@@ -60,9 +60,7 @@ enum FilterOperatorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static FilterOperatorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static FilterOperatorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum FilterOperatorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static FilterOperatorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static FilterOperatorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

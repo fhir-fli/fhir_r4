@@ -30,9 +30,7 @@ enum DocumentReferenceStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DocumentReferenceStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DocumentReferenceStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum DocumentReferenceStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DocumentReferenceStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DocumentReferenceStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

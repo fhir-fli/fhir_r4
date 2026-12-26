@@ -30,9 +30,7 @@ enum CapabilityStatementKindBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CapabilityStatementKindBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CapabilityStatementKindBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum CapabilityStatementKindBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CapabilityStatementKindBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CapabilityStatementKindBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

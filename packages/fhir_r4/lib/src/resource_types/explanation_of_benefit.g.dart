@@ -1349,7 +1349,7 @@ abstract class $ExplanationOfBenefitAddItemCopyWith<T>
     List<CodeableConcept>? subSite,
     List<FhirPositiveInt>? noteNumber,
     List<ExplanationOfBenefitAdjudication>? adjudication,
-    List<ExplanationOfBenefitDetail>? detail,
+    List<ExplanationOfBenefitDetail1>? detail,
     bool? disallowExtensions,
   });
 }
@@ -1446,7 +1446,7 @@ class _$ExplanationOfBenefitAddItemCopyWithImpl<T>
             : adjudication as List<ExplanationOfBenefitAdjudication>?,
         detail: identical(detail, fhirSentinel)
             ? _value.detail
-            : detail as List<ExplanationOfBenefitDetail>?,
+            : detail as List<ExplanationOfBenefitDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -1480,7 +1480,7 @@ abstract class $ExplanationOfBenefitDetail1CopyWith<T>
     Money? net,
     List<FhirPositiveInt>? noteNumber,
     List<ExplanationOfBenefitAdjudication>? adjudication,
-    List<ExplanationOfBenefitSubDetail>? subDetail,
+    List<ExplanationOfBenefitSubDetail1>? subDetail,
     bool? disallowExtensions,
   });
 }
@@ -1541,7 +1541,7 @@ class _$ExplanationOfBenefitDetail1CopyWithImpl<T>
             : adjudication as List<ExplanationOfBenefitAdjudication>?,
         subDetail: identical(subDetail, fhirSentinel)
             ? _value.subDetail
-            : subDetail as List<ExplanationOfBenefitSubDetail>?,
+            : subDetail as List<ExplanationOfBenefitSubDetail1>?,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

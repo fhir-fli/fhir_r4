@@ -40,9 +40,7 @@ enum SubscriptionChannelTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SubscriptionChannelTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SubscriptionChannelTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum SubscriptionChannelTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SubscriptionChannelTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SubscriptionChannelTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -30,9 +30,7 @@ enum ListModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ListModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ListModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ListModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ListModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ListModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

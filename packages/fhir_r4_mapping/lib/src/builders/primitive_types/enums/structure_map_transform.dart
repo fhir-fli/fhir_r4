@@ -100,9 +100,7 @@ enum StructureMapTransformBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StructureMapTransformBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StructureMapTransformBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -110,9 +108,7 @@ enum StructureMapTransformBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StructureMapTransformBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StructureMapTransformBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

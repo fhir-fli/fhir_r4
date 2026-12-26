@@ -30,9 +30,7 @@ enum ResearchElementTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ResearchElementTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ResearchElementTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ResearchElementTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ResearchElementTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ResearchElementTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

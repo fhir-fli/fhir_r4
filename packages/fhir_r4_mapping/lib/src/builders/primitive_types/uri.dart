@@ -19,7 +19,7 @@ extension FhirUriUriBuilderExtension on Uri {
 class FhirUriBuilder extends PrimitiveTypeBuilder
     implements
         TargetXCitationRelatesToBuilder,
-        TargetXCitationRelatesTo1Builder,
+        TargetXCitationCitedArtifactRelatesToBuilder,
         SourceXConceptMapBuilder,
         TargetXConceptMapBuilder,
         ValueXContractAnswerBuilder,

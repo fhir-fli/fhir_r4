@@ -55,9 +55,7 @@ enum ClinicalImpressionStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ClinicalImpressionStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ClinicalImpressionStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum ClinicalImpressionStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ClinicalImpressionStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ClinicalImpressionStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

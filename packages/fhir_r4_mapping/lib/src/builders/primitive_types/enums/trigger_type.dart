@@ -55,9 +55,7 @@ enum TriggerTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TriggerTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TriggerTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum TriggerTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TriggerTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TriggerTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

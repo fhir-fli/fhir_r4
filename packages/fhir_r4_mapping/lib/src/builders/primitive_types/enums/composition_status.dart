@@ -35,9 +35,7 @@ enum CompositionStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CompositionStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CompositionStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum CompositionStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CompositionStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CompositionStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

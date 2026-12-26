@@ -50,9 +50,7 @@ enum QuestionnaireItemOperatorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuestionnaireItemOperatorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuestionnaireItemOperatorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum QuestionnaireItemOperatorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QuestionnaireItemOperatorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QuestionnaireItemOperatorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

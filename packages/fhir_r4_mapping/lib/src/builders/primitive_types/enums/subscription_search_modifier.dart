@@ -85,9 +85,7 @@ enum SubscriptionSearchModifierBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SubscriptionSearchModifierBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SubscriptionSearchModifierBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -95,9 +93,7 @@ enum SubscriptionSearchModifierBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SubscriptionSearchModifierBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SubscriptionSearchModifierBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -50,9 +50,7 @@ enum TestScriptRequestMethodCodeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TestScriptRequestMethodCodeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TestScriptRequestMethodCodeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum TestScriptRequestMethodCodeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TestScriptRequestMethodCodeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TestScriptRequestMethodCodeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

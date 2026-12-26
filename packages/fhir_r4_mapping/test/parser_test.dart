@@ -100,6 +100,10 @@ const _notYetEqual = <String, String>{
   'CdaToFhirTypes.json': '/contained/0/group/0/element/0/target/0/comment',
   'FHIRtoCDATypes.json': '/contained/0/group/0/element/2/target/0/comment',
   'datatypes.json': '/group/1/rule/4/documentation',
+  // No id line: fhir_mapping 0.13.4 makes the id with HL7's
+  // Utilities.makeId(name), which drops the underscore the published id
+  // keeps (fhir_mapping's own parser_test pins the same file).
+  'AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4.json': '/id',
 };
 
 Map<String, dynamic> _comparable(Map<String, dynamic> json) {

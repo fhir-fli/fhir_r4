@@ -35,9 +35,7 @@ enum ParticipationStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ParticipationStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ParticipationStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum ParticipationStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ParticipationStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ParticipationStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

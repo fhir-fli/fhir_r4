@@ -35,9 +35,7 @@ enum AuditEventOutcomeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AuditEventOutcomeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AuditEventOutcomeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum AuditEventOutcomeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AuditEventOutcomeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AuditEventOutcomeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

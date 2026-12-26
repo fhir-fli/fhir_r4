@@ -71,7 +71,7 @@ abstract class TargetXCitationRelatesTo extends DataType
     implements PolymorphicType {}
 
 /// The article or artifact that the cited artifact is related to.
-abstract class TargetXCitationRelatesTo1 extends DataType
+abstract class TargetXCitationCitedArtifactRelatesTo extends DataType
     implements PolymorphicType {}
 
 /// The date when or period to which this information refers.
@@ -440,7 +440,7 @@ abstract class SeriesDosesXImmunizationRecommendationRecommendation
 /// If true or a reference, indicates the resource is an example instance.
 /// If a reference is present, indicates that the example is an example of
 /// the specified profile.
-abstract class ExampleXImplementationGuideResource extends DataType
+abstract class ExampleXImplementationGuideDefinitionResource extends DataType
     implements PolymorphicType {}
 
 /// The source address for the page.
@@ -450,7 +450,7 @@ abstract class NameXImplementationGuidePage extends DataType
 /// If true or a reference, indicates the resource is an example instance.
 /// If a reference is present, indicates that the example is an example of
 /// the specified profile.
-abstract class ExampleXImplementationGuideResource1 extends DataType
+abstract class ExampleXImplementationGuideManifestResource extends DataType
     implements PolymorphicType {}
 
 /// The quantity of substance in the unit of presentation, or in the volume

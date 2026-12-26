@@ -25,9 +25,7 @@ enum SortDirectionBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SortDirectionBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SortDirectionBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum SortDirectionBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SortDirectionBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SortDirectionBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -25,9 +25,7 @@ enum CodeSearchSupportBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CodeSearchSupportBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CodeSearchSupportBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum CodeSearchSupportBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CodeSearchSupportBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CodeSearchSupportBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

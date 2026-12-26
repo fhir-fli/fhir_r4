@@ -40,9 +40,7 @@ enum RepositoryTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static RepositoryTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static RepositoryTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum RepositoryTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static RepositoryTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static RepositoryTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

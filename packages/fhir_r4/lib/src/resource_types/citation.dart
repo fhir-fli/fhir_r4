@@ -2516,8 +2516,8 @@ class CitationCitedArtifact extends BackboneElement {
           )
           .toList(),
       statusDate: (json['statusDate'] as List<dynamic>?)
-          ?.map<CitationStatusDate>(
-            (v) => CitationStatusDate.fromJson(
+          ?.map<CitationStatusDate1>(
+            (v) => CitationStatusDate1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2542,8 +2542,8 @@ class CitationCitedArtifact extends BackboneElement {
         CitationPart.fromJson,
       ),
       relatesTo: (json['relatesTo'] as List<dynamic>?)
-          ?.map<CitationRelatesTo>(
-            (v) => CitationRelatesTo.fromJson(
+          ?.map<CitationRelatesTo1>(
+            (v) => CitationRelatesTo1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2563,8 +2563,8 @@ class CitationCitedArtifact extends BackboneElement {
           )
           .toList(),
       classification: (json['classification'] as List<dynamic>?)
-          ?.map<CitationClassification>(
-            (v) => CitationClassification.fromJson(
+          ?.map<CitationClassification1>(
+            (v) => CitationClassification1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2651,7 +2651,7 @@ class CitationCitedArtifact extends BackboneElement {
 
   /// [statusDate]
   /// An effective date or period for a status of the cited artifact.
-  final List<CitationStatusDate>? statusDate;
+  final List<CitationStatusDate1>? statusDate;
 
   /// [title]
   /// The title details of the article or artifact.
@@ -2667,7 +2667,7 @@ class CitationCitedArtifact extends BackboneElement {
 
   /// [relatesTo]
   /// The artifact related to the cited artifact.
-  final List<CitationRelatesTo>? relatesTo;
+  final List<CitationRelatesTo1>? relatesTo;
 
   /// [publicationForm]
   /// If multiple, used to represent alternative forms of the article that
@@ -2680,7 +2680,7 @@ class CitationCitedArtifact extends BackboneElement {
 
   /// [classification]
   /// The assignment to an organizing scheme.
-  final List<CitationClassification>? classification;
+  final List<CitationClassification1>? classification;
 
   /// [contributorship]
   /// This element is used to list authors and other contributors, their
@@ -3020,7 +3020,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationStatusDate>(
+    if (!FhirBase.listEquals<CitationStatusDate1>(
       statusDate,
       o.statusDate,
     )) {
@@ -3044,7 +3044,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationRelatesTo>(
+    if (!FhirBase.listEquals<CitationRelatesTo1>(
       relatesTo,
       o.relatesTo,
     )) {
@@ -3062,7 +3062,7 @@ class CitationCitedArtifact extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationClassification>(
+    if (!FhirBase.listEquals<CitationClassification1>(
       classification,
       o.classification,
     )) {
@@ -4753,7 +4753,8 @@ class CitationRelatesTo1 extends BackboneElement {
             ),
           )
           .toList(),
-      targetX: JsonParser.parsePolymorphic<TargetXCitationRelatesTo1>(
+      targetX:
+          JsonParser.parsePolymorphic<TargetXCitationCitedArtifactRelatesTo>(
         json,
         {
           'targetUri': FhirUri.fromJson,
@@ -4817,7 +4818,7 @@ class CitationRelatesTo1 extends BackboneElement {
 
   /// [targetX]
   /// The article or artifact that the cited artifact is related to.
-  final TargetXCitationRelatesTo1 targetX;
+  final TargetXCitationCitedArtifactRelatesTo targetX;
 
   /// Getter for [targetUri] as a FhirUri
   FhirUri? get targetUri => targetX.isAs<FhirUri>();
@@ -7777,8 +7778,8 @@ class CitationContributorship extends BackboneElement {
           )
           .toList(),
       summary: (json['summary'] as List<dynamic>?)
-          ?.map<CitationSummary>(
-            (v) => CitationSummary.fromJson(
+          ?.map<CitationSummary1>(
+            (v) => CitationSummary1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -7839,7 +7840,7 @@ class CitationContributorship extends BackboneElement {
   /// [summary]
   /// Used to record a display of the author/contributor list without
   /// separate coding for each list member.
-  final List<CitationSummary>? summary;
+  final List<CitationSummary1>? summary;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -8044,7 +8045,7 @@ class CitationContributorship extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CitationSummary>(
+    if (!FhirBase.listEquals<CitationSummary1>(
       summary,
       o.summary,
     )) {

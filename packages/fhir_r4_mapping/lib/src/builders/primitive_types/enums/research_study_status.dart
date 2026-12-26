@@ -71,9 +71,7 @@ enum ResearchStudyStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ResearchStudyStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ResearchStudyStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -81,9 +79,7 @@ enum ResearchStudyStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ResearchStudyStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ResearchStudyStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

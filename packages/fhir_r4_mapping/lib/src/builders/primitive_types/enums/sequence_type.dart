@@ -30,9 +30,7 @@ enum SequenceTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SequenceTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SequenceTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum SequenceTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SequenceTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SequenceTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

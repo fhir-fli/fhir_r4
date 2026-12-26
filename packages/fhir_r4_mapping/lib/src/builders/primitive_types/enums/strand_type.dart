@@ -25,9 +25,7 @@ enum StrandTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StrandTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StrandTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum StrandTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StrandTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StrandTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

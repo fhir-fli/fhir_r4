@@ -1,5 +1,36 @@
 # fhir_r4
 
+## Unreleased
+
+Breaking: backbone fields that share a name with another backbone of the
+same resource now use the class generated for their own path.
+
+- The generator built each backbone field's type from the resource name and
+  the element name, so a second backbone with the same short name (each
+  gets a numbered class, `ClaimResponseDetail1`) was typed with the first
+  one's class. Reading a valid resource could throw: a `ClaimResponse` with
+  `addItem.detail` failed with "Null check operator used on a null value",
+  because `item.detail`'s class requires `detailSequence`; and
+  `CapabilityStatement.rest.interaction` read its `code` with the
+  type-level value set instead of `SystemRestfulInteraction`.
+
+- Fields that change type: CapabilityStatement.rest.interaction;
+  Citation.citedArtifact classification, relatesTo, statusDate and
+  contributorship.summary; ClaimResponse.addItem.detail and .detail.subDetail;
+  ExplanationOfBenefit.addItem.detail and .detail.subDetail;
+  InsurancePlan.plan.specificCost.benefit; MeasureReport.group.stratifier
+  .stratum.population; TestReport.test.action and .teardown.action;
+  TestScript.test.action and .teardown.action.
+- Choice interfaces shared by two elements are named by the full path:
+  `TargetXCitationRelatesTo1` is `TargetXCitationCitedArtifactRelatesTo`;
+  `ExampleXImplementationGuideResource`/`...Resource1` are
+  `ExampleXImplementationGuideDefinitionResource`/`...ManifestResource`.
+- `Evidence`, `EvidenceReport` and `EvidenceVariable` extend
+  `DomainResource` in R4B; their `copyWith` no longer takes the
+  CanonicalResource parameters they ignored (`jurisdiction`; for
+  EvidenceReport also `date`, `description`, `experimental`, `version`).
+- `NamingSystem.usage` is read as `FhirString`, its R4B type.
+
 ## [0.18.0]
 
 Breaking: every resource's own `id` is a `FhirId`, and `Extension.url` a

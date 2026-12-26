@@ -25,9 +25,7 @@ enum StructureMapContextTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StructureMapContextTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StructureMapContextTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum StructureMapContextTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StructureMapContextTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StructureMapContextTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

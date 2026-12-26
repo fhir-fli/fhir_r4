@@ -91,8 +91,7 @@ enum ContractResourcePublicationStatusCodesBuilderEnum {
 
   /// Converts a string/JSON value to the corresponding enum value.
   static ContractResourcePublicationStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+      dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -101,8 +100,7 @@ enum ContractResourcePublicationStatusCodesBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static ContractResourcePublicationStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }
