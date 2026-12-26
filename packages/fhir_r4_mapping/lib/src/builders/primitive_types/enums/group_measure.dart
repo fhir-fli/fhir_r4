@@ -45,9 +45,7 @@ enum GroupMeasureBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GroupMeasureBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GroupMeasureBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum GroupMeasureBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GroupMeasureBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GroupMeasureBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

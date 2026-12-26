@@ -13,7 +13,7 @@ class Reference extends DataType
         ProductXCarePlanDetail,
         ProductXChargeItem,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         ValueXClaimSupportingInfo,
         DiagnosisXClaimDiagnosis,
         ProcedureXClaimProcedure,

@@ -30,9 +30,7 @@ enum ActionConditionKindBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionConditionKindBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionConditionKindBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ActionConditionKindBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionConditionKindBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionConditionKindBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

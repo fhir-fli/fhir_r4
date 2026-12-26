@@ -40,9 +40,7 @@ enum ReferenceHandlingPolicyBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ReferenceHandlingPolicyBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ReferenceHandlingPolicyBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ReferenceHandlingPolicyBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ReferenceHandlingPolicyBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ReferenceHandlingPolicyBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

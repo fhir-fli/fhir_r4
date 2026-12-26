@@ -40,9 +40,7 @@ enum InvoiceStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static InvoiceStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static InvoiceStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum InvoiceStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static InvoiceStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static InvoiceStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

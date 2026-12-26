@@ -75,9 +75,7 @@ enum TaskStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TaskStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TaskStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -85,9 +83,7 @@ enum TaskStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TaskStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TaskStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

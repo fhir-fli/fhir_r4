@@ -1731,8 +1731,8 @@ class CapabilityStatementRest extends BackboneElement {
           )
           .toList(),
       interaction: (json['interaction'] as List<dynamic>?)
-          ?.map<CapabilityStatementInteraction>(
-            (v) => CapabilityStatementInteraction.fromJson(
+          ?.map<CapabilityStatementInteraction1>(
+            (v) => CapabilityStatementInteraction1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -1823,7 +1823,7 @@ class CapabilityStatementRest extends BackboneElement {
 
   /// [interaction]
   /// A specification of restful operations supported by the system.
-  final List<CapabilityStatementInteraction>? interaction;
+  final List<CapabilityStatementInteraction1>? interaction;
 
   /// [searchParam]
   /// Search parameters that are supported for searching all resources for
@@ -2101,7 +2101,7 @@ class CapabilityStatementRest extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<CapabilityStatementInteraction>(
+    if (!FhirBase.listEquals<CapabilityStatementInteraction1>(
       interaction,
       o.interaction,
     )) {

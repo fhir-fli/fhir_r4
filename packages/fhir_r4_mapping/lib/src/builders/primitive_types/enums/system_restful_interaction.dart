@@ -100,9 +100,7 @@ enum SystemRestfulInteractionBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SystemRestfulInteractionBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SystemRestfulInteractionBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -110,9 +108,7 @@ enum SystemRestfulInteractionBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SystemRestfulInteractionBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SystemRestfulInteractionBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

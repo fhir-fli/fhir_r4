@@ -35,9 +35,7 @@ enum GraphCompartmentRuleBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GraphCompartmentRuleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GraphCompartmentRuleBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum GraphCompartmentRuleBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GraphCompartmentRuleBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GraphCompartmentRuleBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

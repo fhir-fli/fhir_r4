@@ -35,9 +35,7 @@ enum DeviceMetricOperationalStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceMetricOperationalStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceMetricOperationalStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum DeviceMetricOperationalStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceMetricOperationalStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceMetricOperationalStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

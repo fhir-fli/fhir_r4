@@ -60,9 +60,7 @@ enum CarePlanIntentBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CarePlanIntentBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CarePlanIntentBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum CarePlanIntentBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CarePlanIntentBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CarePlanIntentBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

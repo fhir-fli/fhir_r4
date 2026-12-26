@@ -35,9 +35,7 @@ enum PublicationStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PublicationStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PublicationStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum PublicationStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PublicationStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PublicationStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

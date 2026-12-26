@@ -30,9 +30,7 @@ enum ObservationRangeCategoryBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ObservationRangeCategoryBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ObservationRangeCategoryBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ObservationRangeCategoryBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ObservationRangeCategoryBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ObservationRangeCategoryBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

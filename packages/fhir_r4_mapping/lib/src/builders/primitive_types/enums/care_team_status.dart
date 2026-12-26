@@ -40,9 +40,7 @@ enum CareTeamStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CareTeamStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CareTeamStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum CareTeamStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CareTeamStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CareTeamStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -30,9 +30,7 @@ enum ActionGroupingBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionGroupingBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionGroupingBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ActionGroupingBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionGroupingBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionGroupingBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

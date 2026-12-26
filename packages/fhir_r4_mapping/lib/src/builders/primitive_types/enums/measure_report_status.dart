@@ -30,9 +30,7 @@ enum MeasureReportStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static MeasureReportStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static MeasureReportStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum MeasureReportStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static MeasureReportStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static MeasureReportStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -55,9 +55,7 @@ enum MedicationRequestIntentBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static MedicationRequestIntentBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static MedicationRequestIntentBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum MedicationRequestIntentBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static MedicationRequestIntentBuilderEnum? fromString(
-    String? value,
-  ) {
+  static MedicationRequestIntentBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -60,9 +60,7 @@ enum ActionRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionRelationshipTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionRelationshipTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum ActionRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionRelationshipTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionRelationshipTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

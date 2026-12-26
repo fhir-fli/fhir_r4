@@ -35,9 +35,7 @@ enum DocumentRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DocumentRelationshipTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DocumentRelationshipTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum DocumentRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DocumentRelationshipTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DocumentRelationshipTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

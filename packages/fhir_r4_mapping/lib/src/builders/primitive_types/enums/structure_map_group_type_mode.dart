@@ -30,9 +30,7 @@ enum StructureMapGroupTypeModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static StructureMapGroupTypeModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static StructureMapGroupTypeModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum StructureMapGroupTypeModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static StructureMapGroupTypeModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static StructureMapGroupTypeModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

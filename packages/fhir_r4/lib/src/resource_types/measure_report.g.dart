@@ -330,7 +330,7 @@ abstract class $MeasureReportStratumCopyWith<T>
     List<FhirExtension>? modifierExtension,
     CodeableConcept? value,
     List<MeasureReportComponent>? component,
-    List<MeasureReportPopulation>? population,
+    List<MeasureReportPopulation1>? population,
     Quantity? measureScore,
     bool? disallowExtensions,
   });
@@ -371,7 +371,7 @@ class _$MeasureReportStratumCopyWithImpl<T>
             : component as List<MeasureReportComponent>?,
         population: identical(population, fhirSentinel)
             ? _value.population
-            : population as List<MeasureReportPopulation>?,
+            : population as List<MeasureReportPopulation1>?,
         measureScore: identical(measureScore, fhirSentinel)
             ? _value.measureScore
             : measureScore as Quantity?,

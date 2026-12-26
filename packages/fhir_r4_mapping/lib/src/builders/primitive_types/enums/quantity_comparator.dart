@@ -35,9 +35,7 @@ enum QuantityComparatorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuantityComparatorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuantityComparatorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum QuantityComparatorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QuantityComparatorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QuantityComparatorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

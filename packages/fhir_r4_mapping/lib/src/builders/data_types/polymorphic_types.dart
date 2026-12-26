@@ -72,8 +72,8 @@ abstract class TargetXCitationRelatesToBuilder extends DataTypeBuilder
     implements PolymorphicTypeBuilder {}
 
 /// The article or artifact that the cited artifact is related to.
-abstract class TargetXCitationRelatesTo1Builder extends DataTypeBuilder
-    implements PolymorphicTypeBuilder {}
+abstract class TargetXCitationCitedArtifactRelatesToBuilder
+    extends DataTypeBuilder implements PolymorphicTypeBuilder {}
 
 /// The date when or period to which this information refers.
 abstract class TimingXClaimSupportingInfoBuilder extends DataTypeBuilder
@@ -454,7 +454,7 @@ abstract class SeriesDosesXImmunizationRecommendationRecommendationBuilder
 /// If true or a reference, indicates the resource is an example instance.
 /// If a reference is present, indicates that the example is an example of
 /// the specified profile.
-abstract class ExampleXImplementationGuideResourceBuilder
+abstract class ExampleXImplementationGuideDefinitionResourceBuilder
     extends DataTypeBuilder implements PolymorphicTypeBuilder {}
 
 /// The source address for the page.
@@ -464,7 +464,7 @@ abstract class NameXImplementationGuidePageBuilder extends DataTypeBuilder
 /// If true or a reference, indicates the resource is an example instance.
 /// If a reference is present, indicates that the example is an example of
 /// the specified profile.
-abstract class ExampleXImplementationGuideResource1Builder
+abstract class ExampleXImplementationGuideManifestResourceBuilder
     extends DataTypeBuilder implements PolymorphicTypeBuilder {}
 
 /// The quantity of substance in the unit of presentation, or in the volume

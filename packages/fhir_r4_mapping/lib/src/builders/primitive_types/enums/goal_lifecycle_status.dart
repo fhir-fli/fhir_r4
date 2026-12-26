@@ -60,9 +60,7 @@ enum GoalLifecycleStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GoalLifecycleStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GoalLifecycleStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum GoalLifecycleStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GoalLifecycleStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GoalLifecycleStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

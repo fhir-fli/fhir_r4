@@ -35,9 +35,7 @@ enum EligibilityRequestPurposeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EligibilityRequestPurposeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EligibilityRequestPurposeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum EligibilityRequestPurposeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EligibilityRequestPurposeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EligibilityRequestPurposeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

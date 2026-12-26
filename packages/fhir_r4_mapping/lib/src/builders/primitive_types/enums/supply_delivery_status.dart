@@ -35,9 +35,7 @@ enum SupplyDeliveryStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SupplyDeliveryStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SupplyDeliveryStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum SupplyDeliveryStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SupplyDeliveryStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SupplyDeliveryStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

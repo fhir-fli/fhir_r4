@@ -65,9 +65,7 @@ enum ConceptMapEquivalenceBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConceptMapEquivalenceBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConceptMapEquivalenceBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum ConceptMapEquivalenceBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConceptMapEquivalenceBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConceptMapEquivalenceBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

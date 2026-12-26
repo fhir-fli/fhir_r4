@@ -25,9 +25,7 @@ enum ConsentProvisionTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConsentProvisionTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConsentProvisionTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum ConsentProvisionTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConsentProvisionTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConsentProvisionTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -30,9 +30,7 @@ enum ListStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ListStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ListStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ListStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ListStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ListStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

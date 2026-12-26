@@ -40,9 +40,7 @@ enum QuestionnaireResponseStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static QuestionnaireResponseStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static QuestionnaireResponseStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum QuestionnaireResponseStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static QuestionnaireResponseStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static QuestionnaireResponseStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

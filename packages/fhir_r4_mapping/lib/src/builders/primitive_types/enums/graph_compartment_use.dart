@@ -25,9 +25,7 @@ enum GraphCompartmentUseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GraphCompartmentUseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GraphCompartmentUseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum GraphCompartmentUseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GraphCompartmentUseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GraphCompartmentUseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

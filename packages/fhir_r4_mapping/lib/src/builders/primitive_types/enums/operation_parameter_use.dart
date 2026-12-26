@@ -25,9 +25,7 @@ enum OperationParameterUseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static OperationParameterUseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static OperationParameterUseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum OperationParameterUseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static OperationParameterUseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static OperationParameterUseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

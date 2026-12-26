@@ -30,9 +30,7 @@ enum ConceptMapGroupUnmappedModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ConceptMapGroupUnmappedModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ConceptMapGroupUnmappedModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ConceptMapGroupUnmappedModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ConceptMapGroupUnmappedModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ConceptMapGroupUnmappedModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

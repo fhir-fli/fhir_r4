@@ -30,9 +30,7 @@ enum NutritionProductStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static NutritionProductStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static NutritionProductStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum NutritionProductStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static NutritionProductStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static NutritionProductStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

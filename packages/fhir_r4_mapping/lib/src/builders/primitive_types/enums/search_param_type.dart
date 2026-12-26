@@ -60,9 +60,7 @@ enum SearchParamTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SearchParamTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SearchParamTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum SearchParamTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SearchParamTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SearchParamTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

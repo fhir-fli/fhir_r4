@@ -30,9 +30,7 @@ enum UseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static UseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static UseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum UseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static UseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static UseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

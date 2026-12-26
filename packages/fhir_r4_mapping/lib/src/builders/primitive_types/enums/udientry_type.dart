@@ -45,9 +45,7 @@ enum UDIEntryTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static UDIEntryTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static UDIEntryTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum UDIEntryTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static UDIEntryTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static UDIEntryTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

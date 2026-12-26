@@ -40,9 +40,7 @@ enum SlotStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SlotStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SlotStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum SlotStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SlotStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SlotStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

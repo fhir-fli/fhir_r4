@@ -50,9 +50,7 @@ enum PropertyTypeEnumBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static PropertyTypeEnumBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static PropertyTypeEnumBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum PropertyTypeEnumBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static PropertyTypeEnumBuilderEnum? fromString(
-    String? value,
-  ) {
+  static PropertyTypeEnumBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

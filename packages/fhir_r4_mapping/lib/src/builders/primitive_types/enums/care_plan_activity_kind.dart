@@ -730,9 +730,7 @@ enum CarePlanActivityKindBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CarePlanActivityKindBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CarePlanActivityKindBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -740,9 +738,7 @@ enum CarePlanActivityKindBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CarePlanActivityKindBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CarePlanActivityKindBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

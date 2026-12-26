@@ -25,9 +25,7 @@ enum TypeDerivationRuleBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TypeDerivationRuleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TypeDerivationRuleBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum TypeDerivationRuleBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TypeDerivationRuleBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TypeDerivationRuleBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

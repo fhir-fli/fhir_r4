@@ -30,9 +30,7 @@ enum DetectedIssueSeverityBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DetectedIssueSeverityBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DetectedIssueSeverityBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum DetectedIssueSeverityBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DetectedIssueSeverityBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DetectedIssueSeverityBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

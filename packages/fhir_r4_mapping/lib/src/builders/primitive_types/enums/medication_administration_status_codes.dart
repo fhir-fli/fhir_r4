@@ -51,8 +51,7 @@ enum MedicationAdministrationStatusCodesBuilderEnum {
 
   /// Converts a string/JSON value to the corresponding enum value.
   static MedicationAdministrationStatusCodesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+      dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -61,8 +60,7 @@ enum MedicationAdministrationStatusCodesBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static MedicationAdministrationStatusCodesBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

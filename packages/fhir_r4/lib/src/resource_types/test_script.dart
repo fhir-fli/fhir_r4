@@ -5788,8 +5788,8 @@ class TestScriptTest extends BackboneElement {
         FhirString.fromJson,
       ),
       action: (json['action'] as List<dynamic>)
-          .map<TestScriptAction>(
-            (v) => TestScriptAction.fromJson(
+          .map<TestScriptAction1>(
+            (v) => TestScriptAction1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -5851,7 +5851,7 @@ class TestScriptTest extends BackboneElement {
 
   /// [action]
   /// Action would contain either an operation or an assertion.
-  final List<TestScriptAction> action;
+  final List<TestScriptAction1> action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -6054,7 +6054,7 @@ class TestScriptTest extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptAction>(
+    if (!FhirBase.listEquals<TestScriptAction1>(
       action,
       o.action,
     )) {
@@ -6405,8 +6405,8 @@ class TestScriptTeardown extends BackboneElement {
           )
           .toList(),
       action: (json['action'] as List<dynamic>)
-          .map<TestScriptAction>(
-            (v) => TestScriptAction.fromJson(
+          .map<TestScriptAction2>(
+            (v) => TestScriptAction2.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -6458,7 +6458,7 @@ class TestScriptTeardown extends BackboneElement {
 
   /// [action]
   /// The teardown action will only contain an operation.
-  final List<TestScriptAction> action;
+  final List<TestScriptAction2> action;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -6631,7 +6631,7 @@ class TestScriptTeardown extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestScriptAction>(
+    if (!FhirBase.listEquals<TestScriptAction2>(
       action,
       o.action,
     )) {

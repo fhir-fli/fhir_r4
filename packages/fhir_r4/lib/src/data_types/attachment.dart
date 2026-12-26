@@ -10,7 +10,7 @@ class Attachment extends DataType
     implements
         ValueXAdministrableProductDefinitionProperty,
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         ValueXClaimSupportingInfo,
         ContentXCommunicationPayload,
         ContentXCommunicationRequestPayload,

@@ -35,9 +35,7 @@ enum GuidePageGenerationBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GuidePageGenerationBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GuidePageGenerationBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -45,9 +43,7 @@ enum GuidePageGenerationBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GuidePageGenerationBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GuidePageGenerationBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

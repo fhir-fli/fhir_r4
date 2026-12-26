@@ -30,9 +30,7 @@ enum LinkageTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static LinkageTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static LinkageTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum LinkageTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static LinkageTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static LinkageTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

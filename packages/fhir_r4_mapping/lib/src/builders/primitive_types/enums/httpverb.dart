@@ -45,9 +45,7 @@ enum HTTPVerbBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static HTTPVerbBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static HTTPVerbBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum HTTPVerbBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static HTTPVerbBuilderEnum? fromString(
-    String? value,
-  ) {
+  static HTTPVerbBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

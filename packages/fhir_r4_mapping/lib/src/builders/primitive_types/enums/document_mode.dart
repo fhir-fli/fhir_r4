@@ -25,9 +25,7 @@ enum DocumentModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DocumentModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DocumentModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum DocumentModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DocumentModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DocumentModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

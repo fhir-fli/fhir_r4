@@ -65,9 +65,7 @@ enum GuideParameterCodeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GuideParameterCodeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GuideParameterCodeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum GuideParameterCodeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GuideParameterCodeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GuideParameterCodeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -25,9 +25,7 @@ enum EnableWhenBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EnableWhenBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EnableWhenBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum EnableWhenBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EnableWhenBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EnableWhenBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

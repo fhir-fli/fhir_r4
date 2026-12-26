@@ -45,9 +45,7 @@ enum ActionSelectionBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionSelectionBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionSelectionBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum ActionSelectionBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionSelectionBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionSelectionBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

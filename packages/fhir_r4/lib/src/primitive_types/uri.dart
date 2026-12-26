@@ -19,7 +19,7 @@ extension FhirUriUriExtension on Uri {
 class FhirUri extends PrimitiveType
     implements
         TargetXCitationRelatesTo,
-        TargetXCitationRelatesTo1,
+        TargetXCitationCitedArtifactRelatesTo,
         SourceXConceptMap,
         TargetXConceptMap,
         ValueXContractAnswer,

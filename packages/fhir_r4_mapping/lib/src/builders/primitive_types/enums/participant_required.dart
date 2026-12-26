@@ -30,9 +30,7 @@ enum ParticipantRequiredBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ParticipantRequiredBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ParticipantRequiredBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum ParticipantRequiredBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ParticipantRequiredBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ParticipantRequiredBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

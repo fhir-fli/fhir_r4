@@ -40,9 +40,7 @@ enum IdentifierUseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static IdentifierUseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static IdentifierUseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum IdentifierUseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static IdentifierUseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static IdentifierUseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

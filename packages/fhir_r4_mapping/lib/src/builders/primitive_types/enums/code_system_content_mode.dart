@@ -40,9 +40,7 @@ enum CodeSystemContentModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static CodeSystemContentModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static CodeSystemContentModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum CodeSystemContentModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static CodeSystemContentModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static CodeSystemContentModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

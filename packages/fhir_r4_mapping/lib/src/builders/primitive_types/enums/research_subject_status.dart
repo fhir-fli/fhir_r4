@@ -80,9 +80,7 @@ enum ResearchSubjectStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ResearchSubjectStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ResearchSubjectStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -90,9 +88,7 @@ enum ResearchSubjectStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ResearchSubjectStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ResearchSubjectStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -30,9 +30,7 @@ enum AllergyIntoleranceSeverityBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AllergyIntoleranceSeverityBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AllergyIntoleranceSeverityBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum AllergyIntoleranceSeverityBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AllergyIntoleranceSeverityBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AllergyIntoleranceSeverityBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

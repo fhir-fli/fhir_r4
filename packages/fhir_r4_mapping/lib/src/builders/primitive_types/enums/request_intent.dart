@@ -60,9 +60,7 @@ enum RequestIntentBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static RequestIntentBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static RequestIntentBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -70,9 +68,7 @@ enum RequestIntentBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static RequestIntentBuilderEnum? fromString(
-    String? value,
-  ) {
+  static RequestIntentBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

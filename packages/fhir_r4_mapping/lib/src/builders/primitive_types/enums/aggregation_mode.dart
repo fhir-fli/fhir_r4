@@ -30,9 +30,7 @@ enum AggregationModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AggregationModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AggregationModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum AggregationModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AggregationModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AggregationModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

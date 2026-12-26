@@ -25,9 +25,7 @@ enum ActionPrecheckBehaviorBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ActionPrecheckBehaviorBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ActionPrecheckBehaviorBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum ActionPrecheckBehaviorBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ActionPrecheckBehaviorBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ActionPrecheckBehaviorBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

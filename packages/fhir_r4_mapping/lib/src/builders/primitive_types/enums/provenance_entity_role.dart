@@ -40,9 +40,7 @@ enum ProvenanceEntityRoleBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ProvenanceEntityRoleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ProvenanceEntityRoleBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum ProvenanceEntityRoleBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ProvenanceEntityRoleBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ProvenanceEntityRoleBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

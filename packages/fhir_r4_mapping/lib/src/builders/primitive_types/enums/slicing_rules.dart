@@ -30,9 +30,7 @@ enum SlicingRulesBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SlicingRulesBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SlicingRulesBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum SlicingRulesBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SlicingRulesBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SlicingRulesBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

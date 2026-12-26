@@ -55,9 +55,7 @@ enum ReportRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ReportRelationshipTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ReportRelationshipTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -65,9 +63,7 @@ enum ReportRelationshipTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ReportRelationshipTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ReportRelationshipTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

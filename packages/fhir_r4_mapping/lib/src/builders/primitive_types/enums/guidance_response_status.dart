@@ -45,9 +45,7 @@ enum GuidanceResponseStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static GuidanceResponseStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static GuidanceResponseStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum GuidanceResponseStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static GuidanceResponseStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static GuidanceResponseStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

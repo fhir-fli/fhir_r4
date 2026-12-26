@@ -45,9 +45,7 @@ enum EndpointStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static EndpointStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static EndpointStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum EndpointStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static EndpointStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static EndpointStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

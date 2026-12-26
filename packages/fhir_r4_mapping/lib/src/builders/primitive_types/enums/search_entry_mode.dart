@@ -30,9 +30,7 @@ enum SearchEntryModeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SearchEntryModeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SearchEntryModeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum SearchEntryModeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SearchEntryModeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SearchEntryModeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

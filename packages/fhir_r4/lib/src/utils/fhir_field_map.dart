@@ -12,13 +12,20 @@ class FhirField {
   final String type;
 }
 
+/// Types whose Dart class name is prefixed because Dart reserves the word.
+const _renamedTypes = {'Group', 'Endpoint', 'List'};
+
 /// Resolves a simple path to a FHIR field, this means it can only have
 /// identifiers and ".", it is not in anyway a full FHIRPath implementation
 FhirField? resolveSimplePath(String path) {
   final segments = path.split('.');
   if (segments.isEmpty) return null;
 
-  var currentType = segments.first;
+  // See the note in fhir_field_map_runtime.dart: Group, Endpoint and List are
+  // keyed by their Dart class names because Dart reserves those words.
+  var currentType = _renamedTypes.contains(segments.first)
+      ? 'Fhir${segments.first}'
+      : segments.first;
 
   // Walk through each segment of the path
   for (var i = 1; i < segments.length; i++) {
@@ -1248,7 +1255,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'documentation': const FhirField(false, 'FhirMarkdown'),
     'security': const FhirField(false, 'CapabilityStatementSecurity'),
     'resource': const FhirField(true, 'CapabilityStatementResource'),
-    'interaction': const FhirField(true, 'CapabilityStatementInteraction'),
+    'interaction': const FhirField(true, 'CapabilityStatementInteraction1'),
     'searchParam': const FhirField(true, 'CapabilityStatementSearchParam'),
     'operation': const FhirField(true, 'CapabilityStatementOperation'),
     'compartment': const FhirField(true, 'FhirCanonical'),
@@ -1408,7 +1415,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'security': const FhirField(false, 'CapabilityStatementSecurityBuilder'),
     'resource': const FhirField(true, 'CapabilityStatementResourceBuilder'),
     'interaction':
-        const FhirField(true, 'CapabilityStatementInteractionBuilder'),
+        const FhirField(true, 'CapabilityStatementInteraction1Builder'),
     'searchParam':
         const FhirField(true, 'CapabilityStatementSearchParamBuilder'),
     'operation': const FhirField(true, 'CapabilityStatementOperationBuilder'),
@@ -2070,14 +2077,14 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dateAccessed': const FhirField(false, 'FhirDateTime'),
     'version': const FhirField(false, 'CitationVersion'),
     'currentState': const FhirField(true, 'CodeableConcept'),
-    'statusDate': const FhirField(true, 'CitationStatusDate'),
+    'statusDate': const FhirField(true, 'CitationStatusDate1'),
     'title': const FhirField(true, 'CitationTitle'),
     'abstract': const FhirField(true, 'CitationAbstract'),
     'part': const FhirField(false, 'CitationPart'),
-    'relatesTo': const FhirField(true, 'CitationRelatesTo'),
+    'relatesTo': const FhirField(true, 'CitationRelatesTo1'),
     'publicationForm': const FhirField(true, 'CitationPublicationForm'),
     'webLocation': const FhirField(true, 'CitationWebLocation'),
-    'classification': const FhirField(true, 'CitationClassification'),
+    'classification': const FhirField(true, 'CitationClassification1'),
     'contributorship': const FhirField(false, 'CitationContributorship'),
     'note': const FhirField(true, 'Annotation'),
   },
@@ -2210,7 +2217,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'complete': const FhirField(false, 'FhirBoolean'),
     'entry': const FhirField(true, 'CitationEntry'),
-    'summary': const FhirField(true, 'CitationSummary'),
+    'summary': const FhirField(true, 'CitationSummary1'),
   },
   'CitationEntry': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -2336,14 +2343,14 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dateAccessed': const FhirField(false, 'FhirDateTimeBuilder'),
     'version': const FhirField(false, 'CitationVersionBuilder'),
     'currentState': const FhirField(true, 'CodeableConceptBuilder'),
-    'statusDate': const FhirField(true, 'CitationStatusDateBuilder'),
+    'statusDate': const FhirField(true, 'CitationStatusDate1Builder'),
     'title': const FhirField(true, 'CitationTitleBuilder'),
     'abstract': const FhirField(true, 'CitationAbstractBuilder'),
     'part': const FhirField(false, 'CitationPartBuilder'),
-    'relatesTo': const FhirField(true, 'CitationRelatesToBuilder'),
+    'relatesTo': const FhirField(true, 'CitationRelatesTo1Builder'),
     'publicationForm': const FhirField(true, 'CitationPublicationFormBuilder'),
     'webLocation': const FhirField(true, 'CitationWebLocationBuilder'),
-    'classification': const FhirField(true, 'CitationClassificationBuilder'),
+    'classification': const FhirField(true, 'CitationClassification1Builder'),
     'contributorship': const FhirField(false, 'CitationContributorshipBuilder'),
     'note': const FhirField(true, 'AnnotationBuilder'),
   },
@@ -2477,7 +2484,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'complete': const FhirField(false, 'FhirBooleanBuilder'),
     'entry': const FhirField(true, 'CitationEntryBuilder'),
-    'summary': const FhirField(true, 'CitationSummaryBuilder'),
+    'summary': const FhirField(true, 'CitationSummary1Builder'),
   },
   'CitationEntryBuilder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -2999,7 +3006,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subSite': const FhirField(true, 'CodeableConcept'),
     'noteNumber': const FhirField(true, 'FhirPositiveInt'),
     'adjudication': const FhirField(true, 'ClaimResponseAdjudication'),
-    'detail': const FhirField(true, 'ClaimResponseDetail'),
+    'detail': const FhirField(true, 'ClaimResponseDetail1'),
   },
   'ClaimResponseDetail1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -3013,7 +3020,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'net': const FhirField(false, 'Money'),
     'noteNumber': const FhirField(true, 'FhirPositiveInt'),
     'adjudication': const FhirField(true, 'ClaimResponseAdjudication'),
-    'subDetail': const FhirField(true, 'ClaimResponseSubDetail'),
+    'subDetail': const FhirField(true, 'ClaimResponseSubDetail1'),
   },
   'ClaimResponseSubDetail1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -3172,7 +3179,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subSite': const FhirField(true, 'CodeableConceptBuilder'),
     'noteNumber': const FhirField(true, 'FhirPositiveIntBuilder'),
     'adjudication': const FhirField(true, 'ClaimResponseAdjudicationBuilder'),
-    'detail': const FhirField(true, 'ClaimResponseDetailBuilder'),
+    'detail': const FhirField(true, 'ClaimResponseDetail1Builder'),
   },
   'ClaimResponseDetail1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -3186,7 +3193,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'net': const FhirField(false, 'MoneyBuilder'),
     'noteNumber': const FhirField(true, 'FhirPositiveIntBuilder'),
     'adjudication': const FhirField(true, 'ClaimResponseAdjudicationBuilder'),
-    'subDetail': const FhirField(true, 'ClaimResponseSubDetailBuilder'),
+    'subDetail': const FhirField(true, 'ClaimResponseSubDetail1Builder'),
   },
   'ClaimResponseSubDetail1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -7607,7 +7614,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subSite': const FhirField(true, 'CodeableConcept'),
     'noteNumber': const FhirField(true, 'FhirPositiveInt'),
     'adjudication': const FhirField(true, 'ExplanationOfBenefitAdjudication'),
-    'detail': const FhirField(true, 'ExplanationOfBenefitDetail'),
+    'detail': const FhirField(true, 'ExplanationOfBenefitDetail1'),
   },
   'ExplanationOfBenefitDetail1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -7621,7 +7628,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'net': const FhirField(false, 'Money'),
     'noteNumber': const FhirField(true, 'FhirPositiveInt'),
     'adjudication': const FhirField(true, 'ExplanationOfBenefitAdjudication'),
-    'subDetail': const FhirField(true, 'ExplanationOfBenefitSubDetail'),
+    'subDetail': const FhirField(true, 'ExplanationOfBenefitSubDetail1'),
   },
   'ExplanationOfBenefitSubDetail1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -7940,7 +7947,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'noteNumber': const FhirField(true, 'FhirPositiveIntBuilder'),
     'adjudication':
         const FhirField(true, 'ExplanationOfBenefitAdjudicationBuilder'),
-    'detail': const FhirField(true, 'ExplanationOfBenefitDetailBuilder'),
+    'detail': const FhirField(true, 'ExplanationOfBenefitDetail1Builder'),
   },
   'ExplanationOfBenefitDetail1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -7955,7 +7962,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'noteNumber': const FhirField(true, 'FhirPositiveIntBuilder'),
     'adjudication':
         const FhirField(true, 'ExplanationOfBenefitAdjudicationBuilder'),
-    'subDetail': const FhirField(true, 'ExplanationOfBenefitSubDetailBuilder'),
+    'subDetail': const FhirField(true, 'ExplanationOfBenefitSubDetail1Builder'),
   },
   'ExplanationOfBenefitSubDetail1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -9158,8 +9165,8 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'extension': const FhirField(true, 'FhirExtension'),
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'rendering': const FhirField(false, 'FhirUrl'),
-    'resource': const FhirField(true, 'ImplementationGuideResource'),
-    'page': const FhirField(true, 'ImplementationGuidePage'),
+    'resource': const FhirField(true, 'ImplementationGuideResource1'),
+    'page': const FhirField(true, 'ImplementationGuidePage1'),
     'image': const FhirField(true, 'FhirString'),
     'other': const FhirField(true, 'FhirString'),
   },
@@ -9288,8 +9295,8 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'extension': const FhirField(true, 'FhirExtensionBuilder'),
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'rendering': const FhirField(false, 'FhirUrlBuilder'),
-    'resource': const FhirField(true, 'ImplementationGuideResourceBuilder'),
-    'page': const FhirField(true, 'ImplementationGuidePageBuilder'),
+    'resource': const FhirField(true, 'ImplementationGuideResource1Builder'),
+    'page': const FhirField(true, 'ImplementationGuidePage1Builder'),
     'image': const FhirField(true, 'FhirStringBuilder'),
     'other': const FhirField(true, 'FhirStringBuilder'),
   },
@@ -9511,7 +9518,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'extension': const FhirField(true, 'FhirExtension'),
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'category': const FhirField(false, 'CodeableConcept'),
-    'benefit': const FhirField(true, 'InsurancePlanBenefit'),
+    'benefit': const FhirField(true, 'InsurancePlanBenefit1'),
   },
   'InsurancePlanBenefit1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -9610,7 +9617,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'extension': const FhirField(true, 'FhirExtensionBuilder'),
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'category': const FhirField(false, 'CodeableConceptBuilder'),
-    'benefit': const FhirField(true, 'InsurancePlanBenefitBuilder'),
+    'benefit': const FhirField(true, 'InsurancePlanBenefit1Builder'),
   },
   'InsurancePlanBenefit1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -10315,7 +10322,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'value': const FhirField(false, 'CodeableConcept'),
     'component': const FhirField(true, 'MeasureReportComponent'),
-    'population': const FhirField(true, 'MeasureReportPopulation'),
+    'population': const FhirField(true, 'MeasureReportPopulation1'),
     'measureScore': const FhirField(false, 'Quantity'),
   },
   'MeasureReportComponent': <String, FhirField>{
@@ -10384,7 +10391,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'value': const FhirField(false, 'CodeableConceptBuilder'),
     'component': const FhirField(true, 'MeasureReportComponentBuilder'),
-    'population': const FhirField(true, 'MeasureReportPopulationBuilder'),
+    'population': const FhirField(true, 'MeasureReportPopulation1Builder'),
     'measureScore': const FhirField(false, 'QuantityBuilder'),
   },
   'MeasureReportComponentBuilder': <String, FhirField>{
@@ -17510,7 +17517,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'name': const FhirField(false, 'FhirString'),
     'description': const FhirField(false, 'FhirString'),
-    'action': const FhirField(true, 'TestReportAction'),
+    'action': const FhirField(true, 'TestReportAction1'),
   },
   'TestReportAction1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -17523,7 +17530,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'id': const FhirField(false, 'FhirString'),
     'extension': const FhirField(true, 'FhirExtension'),
     'modifierExtension': const FhirField(true, 'FhirExtension'),
-    'action': const FhirField(true, 'TestReportAction'),
+    'action': const FhirField(true, 'TestReportAction2'),
   },
   'TestReportAction2': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -17596,7 +17603,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'name': const FhirField(false, 'FhirStringBuilder'),
     'description': const FhirField(false, 'FhirStringBuilder'),
-    'action': const FhirField(true, 'TestReportActionBuilder'),
+    'action': const FhirField(true, 'TestReportAction1Builder'),
   },
   'TestReportAction1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -17609,7 +17616,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'id': const FhirField(false, 'FhirStringBuilder'),
     'extension': const FhirField(true, 'FhirExtensionBuilder'),
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
-    'action': const FhirField(true, 'TestReportActionBuilder'),
+    'action': const FhirField(true, 'TestReportAction2Builder'),
   },
   'TestReportAction2Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -17787,7 +17794,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtension'),
     'name': const FhirField(false, 'FhirString'),
     'description': const FhirField(false, 'FhirString'),
-    'action': const FhirField(true, 'TestScriptAction'),
+    'action': const FhirField(true, 'TestScriptAction1'),
   },
   'TestScriptAction1': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -17800,7 +17807,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'id': const FhirField(false, 'FhirString'),
     'extension': const FhirField(true, 'FhirExtension'),
     'modifierExtension': const FhirField(true, 'FhirExtension'),
-    'action': const FhirField(true, 'TestScriptAction'),
+    'action': const FhirField(true, 'TestScriptAction2'),
   },
   'TestScriptAction2': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
@@ -17978,7 +17985,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
     'name': const FhirField(false, 'FhirStringBuilder'),
     'description': const FhirField(false, 'FhirStringBuilder'),
-    'action': const FhirField(true, 'TestScriptActionBuilder'),
+    'action': const FhirField(true, 'TestScriptAction1Builder'),
   },
   'TestScriptAction1Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
@@ -17991,7 +17998,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'id': const FhirField(false, 'FhirStringBuilder'),
     'extension': const FhirField(true, 'FhirExtensionBuilder'),
     'modifierExtension': const FhirField(true, 'FhirExtensionBuilder'),
-    'action': const FhirField(true, 'TestScriptActionBuilder'),
+    'action': const FhirField(true, 'TestScriptAction2Builder'),
   },
   'TestScriptAction2Builder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),

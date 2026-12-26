@@ -50,9 +50,7 @@ enum DaysOfWeekBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DaysOfWeekBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DaysOfWeekBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -60,9 +58,7 @@ enum DaysOfWeekBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DaysOfWeekBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DaysOfWeekBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -40,9 +40,7 @@ enum AddressUseBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AddressUseBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AddressUseBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum AddressUseBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AddressUseBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AddressUseBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

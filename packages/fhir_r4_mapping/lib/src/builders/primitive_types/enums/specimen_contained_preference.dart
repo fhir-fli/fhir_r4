@@ -25,9 +25,7 @@ enum SpecimenContainedPreferenceBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SpecimenContainedPreferenceBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SpecimenContainedPreferenceBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum SpecimenContainedPreferenceBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SpecimenContainedPreferenceBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SpecimenContainedPreferenceBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

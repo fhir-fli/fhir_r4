@@ -40,9 +40,7 @@ enum AccountStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static AccountStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static AccountStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -50,9 +48,7 @@ enum AccountStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static AccountStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static AccountStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

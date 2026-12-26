@@ -25,9 +25,7 @@ enum ExampleScenarioActorTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ExampleScenarioActorTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ExampleScenarioActorTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -35,9 +33,7 @@ enum ExampleScenarioActorTypeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static ExampleScenarioActorTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static ExampleScenarioActorTypeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

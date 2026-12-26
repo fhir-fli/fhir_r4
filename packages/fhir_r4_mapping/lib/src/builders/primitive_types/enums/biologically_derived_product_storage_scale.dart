@@ -31,8 +31,7 @@ enum BiologicallyDerivedProductStorageScaleBuilderEnum {
 
   /// Converts a string/JSON value to the corresponding enum value.
   static BiologicallyDerivedProductStorageScaleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+      dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -41,8 +40,7 @@ enum BiologicallyDerivedProductStorageScaleBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static BiologicallyDerivedProductStorageScaleBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

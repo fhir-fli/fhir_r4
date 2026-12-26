@@ -30,9 +30,7 @@ enum IngredientManufacturerRoleBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static IngredientManufacturerRoleBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static IngredientManufacturerRoleBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -40,9 +38,7 @@ enum IngredientManufacturerRoleBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static IngredientManufacturerRoleBuilderEnum? fromString(
-    String? value,
-  ) {
+  static IngredientManufacturerRoleBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

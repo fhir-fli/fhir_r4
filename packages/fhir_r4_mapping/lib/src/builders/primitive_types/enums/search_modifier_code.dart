@@ -75,9 +75,7 @@ enum SearchModifierCodeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static SearchModifierCodeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static SearchModifierCodeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -85,9 +83,7 @@ enum SearchModifierCodeBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static SearchModifierCodeBuilderEnum? fromString(
-    String? value,
-  ) {
+  static SearchModifierCodeBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

@@ -40,9 +40,7 @@ enum BiologicallyDerivedProductCategoryBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static BiologicallyDerivedProductCategoryBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static BiologicallyDerivedProductCategoryBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -51,8 +49,7 @@ enum BiologicallyDerivedProductCategoryBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static BiologicallyDerivedProductCategoryBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }
