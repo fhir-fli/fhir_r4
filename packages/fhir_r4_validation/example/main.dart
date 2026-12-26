@@ -24,7 +24,7 @@ Future<void> main() async {
   // the official Patient StructureDefinition, or preload the full spec
   // profiles into a CanonicalResourceCache.
   final profile = StructureDefinition(
-    id: 'Patient'.toFhirString,
+    id: 'Patient'.toFhirId,
     url: 'http://hl7.org/fhir/StructureDefinition/Patient'.toFhirCanonical,
     name: 'Patient'.toFhirString,
     type: 'Patient'.toFhirUri,

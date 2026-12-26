@@ -7,7 +7,7 @@ class _TestResourceCache extends CanonicalResourceCache {
   _TestResourceCache() {
     // Add Reference StructureDefinition
     final referenceSD = StructureDefinition(
-      id: 'Reference'.toFhirString,
+      id: 'Reference'.toFhirId,
       url: 'http://hl7.org/fhir/StructureDefinition/Reference'.toFhirCanonical,
       name: 'Reference'.toFhirString,
       type: 'Reference'.toFhirUri,

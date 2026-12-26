@@ -2,7 +2,7 @@ import 'package:fhir_r4/fhir_r4.dart';
 
 /// Creates a new [id] for the Resources that's passed
 Resource resourceWithNewId(Resource resource) {
-  final newId = generateNewUuidFhirString();
+  final newId = generateNewUuidFhirId();
   switch (resource.resourceType) {
     case R4ResourceType.Account:
       return (resource as Account).copyWith(id: newId);

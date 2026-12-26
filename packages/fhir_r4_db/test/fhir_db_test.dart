@@ -27,7 +27,7 @@ Future<void> main() async {
 
   group('Saving Things:', () {
     test('Saved A Patient, Found A Patient', () async {
-      final patient1 = Patient(id: '1'.toFhirString);
+      final patient1 = Patient(id: '1'.toFhirId);
       saved1 = await dao.saveResource(patient1) as Patient;
 
       final search1 = await dao.getResource(R4ResourceType.Patient, '1');
@@ -47,8 +47,7 @@ Future<void> main() async {
         family: 'Atreides'.toFhirString,
         given: <FhirString>['Duke'.toFhirString],
       );
-      final patient =
-          Patient(id: id.toFhirString, name: <HumanName>[humanName]);
+      final patient = Patient(id: id.toFhirId, name: <HumanName>[humanName]);
       final saved = await dao.saveResource(patient);
 
       expect(saved.id?.toString(), id);
@@ -57,7 +56,7 @@ Future<void> main() async {
 
     test('Save Organization', () async {
       final organization =
-          Organization(id: id.toFhirString, name: 'FhirFli'.toFhirString);
+          Organization(id: id.toFhirId, name: 'FhirFli'.toFhirString);
       final saved = await dao.saveResource(organization);
 
       expect(saved.id?.toString(), id);
@@ -67,7 +66,7 @@ Future<void> main() async {
     test('Save Observation1', () async {
       final observation1 = Observation(
         status: ObservationStatus.final_,
-        id: 'obs1'.toFhirString,
+        id: 'obs1'.toFhirId,
         code: CodeableConcept(text: 'Observation #1'.toFhirString),
         effectiveX: FhirDateTime.fromDateTime(DateTime(1981, 09, 18)),
       );
@@ -80,7 +79,7 @@ Future<void> main() async {
     test('Save Observation1 Again (integer versioning)', () async {
       final observation1 = Observation(
         status: ObservationStatus.final_,
-        id: 'obs1'.toFhirString,
+        id: 'obs1'.toFhirId,
         code: CodeableConcept(text: 'Observation #1 - Updated'.toFhirString),
       );
       final saved = await dao.saveResource(observation1);
@@ -96,7 +95,7 @@ Future<void> main() async {
     test('Save Observation2', () async {
       final observation2 = Observation(
         status: ObservationStatus.final_,
-        id: 'obs2'.toFhirString,
+        id: 'obs2'.toFhirId,
         code: CodeableConcept(text: 'Observation #2'.toFhirString),
         effectiveX: FhirDateTime.fromDateTime(DateTime(1981, 09, 18)),
       );
@@ -109,7 +108,7 @@ Future<void> main() async {
     test('Save Observation3', () async {
       final observation3 = Observation(
         status: ObservationStatus.final_,
-        id: 'obs3'.toFhirString,
+        id: 'obs3'.toFhirId,
         code: CodeableConcept(text: 'Observation #3'.toFhirString),
         effectiveX: FhirDateTime.fromDateTime(DateTime(1981, 09, 18)),
       );
@@ -258,7 +257,7 @@ Future<void> main() async {
       try {
         // Create
         final patient = Patient(
-          id: 'enc1'.toFhirString,
+          id: 'enc1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Encrypted'.toFhirString),
           ],
@@ -276,7 +275,7 @@ Future<void> main() async {
 
         // Update
         final updated = Patient(
-          id: 'enc1'.toFhirString,
+          id: 'enc1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Updated'.toFhirString),
           ],

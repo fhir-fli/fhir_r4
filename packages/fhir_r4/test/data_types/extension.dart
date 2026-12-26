@@ -5,7 +5,7 @@ void extensionTest() {
   group('FhirExtension', () {
     test('construction with string value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/race'),
+        url: FhirUri('http://example.org/fhir/ext/race'),
         valueString: FhirString('Caucasian'),
       );
 
@@ -17,7 +17,7 @@ void extensionTest() {
 
     test('construction with boolean value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/active'),
+        url: FhirUri('http://example.org/fhir/ext/active'),
         valueBoolean: FhirBoolean(true),
       );
       expect(ext.valueBoolean?.valueBoolean, true);
@@ -26,7 +26,7 @@ void extensionTest() {
 
     test('construction with integer value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/score'),
+        url: FhirUri('http://example.org/fhir/ext/score'),
         valueInteger: FhirInteger(42),
       );
       expect(ext.valueInteger?.valueNum, 42);
@@ -34,7 +34,7 @@ void extensionTest() {
 
     test('construction with CodeableConcept value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/category'),
+        url: FhirUri('http://example.org/fhir/ext/category'),
         valueCodeableConcept: CodeableConcept(
           text: FhirString('Test Category'),
         ),
@@ -45,7 +45,7 @@ void extensionTest() {
 
     test('construction with Coding value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/code'),
+        url: FhirUri('http://example.org/fhir/ext/code'),
         valueCoding: Coding(
           system: FhirUri('http://loinc.org'),
           code: FhirCode('12345'),
@@ -56,7 +56,7 @@ void extensionTest() {
 
     test('construction with Reference value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/ref'),
+        url: FhirUri('http://example.org/fhir/ext/ref'),
         valueReference: Reference(
           reference: FhirString('Patient/123'),
         ),
@@ -66,7 +66,7 @@ void extensionTest() {
 
     test('construction with no value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext/empty'),
+        url: FhirUri('http://example.org/fhir/ext/empty'),
       );
       expect(ext.valueX, isNull);
       expect(ext.valueString, isNull);
@@ -75,14 +75,14 @@ void extensionTest() {
 
     test('construction with url only (required field)', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
       );
       expect(ext.url.valueString, 'http://example.org/fhir/ext');
     });
 
     test('toJson with string value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
         valueString: FhirString('test'),
       );
       final json = ext.toJson();
@@ -92,7 +92,7 @@ void extensionTest() {
 
     test('toJson with boolean value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
         valueBoolean: FhirBoolean(true),
       );
       final json = ext.toJson();
@@ -102,7 +102,7 @@ void extensionTest() {
 
     test('toJson with CodeableConcept value', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
         valueCodeableConcept: CodeableConcept(
           text: FhirString('Test'),
         ),
@@ -117,7 +117,7 @@ void extensionTest() {
 
     test('fromJson round-trips with string value', () {
       final original = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
         valueString: FhirString('test'),
       );
       final json = original.toJson();
@@ -128,7 +128,7 @@ void extensionTest() {
 
     test('fromJson round-trips with boolean value', () {
       final original = FhirExtension(
-        url: FhirString('http://example.org/fhir/ext'),
+        url: FhirUri('http://example.org/fhir/ext'),
         valueBoolean: FhirBoolean(false),
       );
       final json = original.toJson();
@@ -145,7 +145,7 @@ void extensionTest() {
 
     test('copyWith creates modified copy', () {
       final original = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('original'),
       );
       final modified = original.copyWith(
@@ -157,7 +157,7 @@ void extensionTest() {
 
     test('copyWith with no args returns equal object', () {
       final original = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       final copy = original.copyWith();
@@ -166,11 +166,11 @@ void extensionTest() {
 
     test('equalsDeep returns true for identical content', () {
       final a = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       final b = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       expect(a.equalsDeep(b), isTrue);
@@ -178,11 +178,11 @@ void extensionTest() {
 
     test('equalsDeep returns false for different content', () {
       final a = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('a'),
       );
       final b = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('b'),
       );
       expect(a.equalsDeep(b), isFalse);
@@ -190,14 +190,14 @@ void extensionTest() {
 
     test('getChildByName returns url', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
       );
-      expect(ext.getChildByName('url'), isA<FhirString>());
+      expect(ext.getChildByName('url'), isA<FhirUri>());
     });
 
     test('getChildrenByName for valueX', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       final children = ext.getChildrenByName('valueX');
@@ -206,7 +206,7 @@ void extensionTest() {
 
     test('getChildrenByName for specific value type', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       final stringChildren = ext.getChildrenByName('valueString');
@@ -217,7 +217,7 @@ void extensionTest() {
 
     test('clone creates deep copy', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/ext'),
+        url: FhirUri('http://example.org/ext'),
         valueString: FhirString('test'),
       );
       final cloned = ext.clone();
@@ -226,10 +226,10 @@ void extensionTest() {
 
     test('nested extensions', () {
       final ext = FhirExtension(
-        url: FhirString('http://example.org/ext/parent'),
+        url: FhirUri('http://example.org/ext/parent'),
         extension_: [
           FhirExtension(
-            url: FhirString('http://example.org/ext/child'),
+            url: FhirUri('http://example.org/ext/child'),
             valueString: FhirString('nested'),
           ),
         ],

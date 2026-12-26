@@ -43,10 +43,10 @@ class CompartmentDefinition extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return CompartmentDefinition(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

@@ -15,7 +15,7 @@ void main() {
     db = FhirDb(NativeDatabase.memory());
     dao = FhirDao(db);
     // Any earlier save loads the uploaded-parameter registry.
-    await dao.saveResource(fhir.Patient(id: 'p'.toFhirString));
+    await dao.saveResource(fhir.Patient(id: 'p'.toFhirId));
   });
 
   tearDown(() => db.close());

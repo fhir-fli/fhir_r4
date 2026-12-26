@@ -20,7 +20,7 @@ void main() {
         final element = Element(
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueString: 'value'.toFhirString,
             ),
           ],
@@ -103,7 +103,7 @@ void main() {
         final element = Element(
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueBoolean: FhirBoolean(true),
             ),
           ],
@@ -126,7 +126,7 @@ void main() {
           id: 'rt-elem'.toFhirString,
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueString: 'round-trip'.toFhirString,
             ),
           ],
@@ -151,7 +151,7 @@ void main() {
         final copied = element.copyWith(
           extension_: [
             FhirExtension(
-              url: FhirString('http://new-ext.org'),
+              url: FhirUri('http://new-ext.org'),
               valueInteger: FhirInteger(42),
             ),
           ],
@@ -188,7 +188,7 @@ void main() {
       test('hasExtension returns true when extensions present', () {
         final element = Element(
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/ext')),
+            FhirExtension(url: FhirUri('http://example.org/ext')),
           ],
         );
         expect(element.hasExtension(), isTrue);
@@ -198,11 +198,11 @@ void main() {
         final element = Element(
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext-a'),
+              url: FhirUri('http://example.org/ext-a'),
               valueString: 'a'.toFhirString,
             ),
             FhirExtension(
-              url: FhirString('http://example.org/ext-b'),
+              url: FhirUri('http://example.org/ext-b'),
               valueString: 'b'.toFhirString,
             ),
           ],
@@ -216,7 +216,7 @@ void main() {
         final element = Element(
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext-a'),
+              url: FhirUri('http://example.org/ext-a'),
               valueString: 'a'.toFhirString,
             ),
           ],
@@ -228,7 +228,7 @@ void main() {
       test('hasExtensionByUrl returns true for present extension', () {
         final element = Element(
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/ext-a')),
+            FhirExtension(url: FhirUri('http://example.org/ext-a')),
           ],
         );
         expect(
@@ -263,7 +263,7 @@ void main() {
       test('two Elements with same extensions are deeply equal', () {
         final ext = [
           FhirExtension(
-            url: FhirString('http://example.org/ext'),
+            url: FhirUri('http://example.org/ext'),
             valueString: 'val'.toFhirString,
           ),
         ];
@@ -272,7 +272,7 @@ void main() {
           id: 'ext'.toFhirString,
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueString: 'val'.toFhirString,
             ),
           ],
@@ -286,13 +286,13 @@ void main() {
         final e1 = Element(
           id: 'shallow'.toFhirString,
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/a')),
+            FhirExtension(url: FhirUri('http://example.org/a')),
           ],
         );
         final e2 = Element(
           id: 'shallow'.toFhirString,
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/b')),
+            FhirExtension(url: FhirUri('http://example.org/b')),
           ],
         );
         expect(e1.equalsShallow(e2), isTrue);
@@ -310,7 +310,7 @@ void main() {
       test('returns extensions when name is "extension"', () {
         final element = Element(
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/ext')),
+            FhirExtension(url: FhirUri('http://example.org/ext')),
           ],
         );
         final children = element.getChildrenByName('extension');
@@ -338,7 +338,7 @@ void main() {
       test('Element with extensions isEmpty still returns false', () {
         final element = Element(
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/ext')),
+            FhirExtension(url: FhirUri('http://example.org/ext')),
           ],
         );
         expect(element.isEmpty(), isFalse);
@@ -364,7 +364,7 @@ void main() {
         final element = Element(
           id: 'clone'.toFhirString,
           extension_: [
-            FhirExtension(url: FhirString('http://example.org/ext')),
+            FhirExtension(url: FhirUri('http://example.org/ext')),
           ],
         );
         final cloned = element.clone();

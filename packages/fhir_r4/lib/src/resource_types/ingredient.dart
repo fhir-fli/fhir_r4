@@ -36,10 +36,10 @@ class Ingredient extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return Ingredient(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

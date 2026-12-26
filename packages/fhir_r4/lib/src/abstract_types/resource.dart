@@ -26,7 +26,7 @@ abstract class Resource extends FhirBase {
   final R4ResourceType resourceType;
 
   /// The logical id of the resource, as used in the URL for the resource.
-  final FhirString? id;
+  final FhirId? id;
 
   /// The metadata about the resource. This is content that is maintained by the
   /// infrastructure. Changes to the content might not always be associated with
@@ -131,7 +131,7 @@ abstract class Resource extends FhirBase {
 abstract class $ResourceCopyWith<T> extends $FhirBaseCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,

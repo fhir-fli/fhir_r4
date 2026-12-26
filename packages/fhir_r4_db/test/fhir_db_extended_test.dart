@@ -30,7 +30,7 @@ Future<void> main() async {
 
     setUp(() async {
       patientA = Patient(
-        id: 'patient-a'.toFhirString,
+        id: 'patient-a'.toFhirId,
         name: <HumanName>[
           HumanName(
             family: 'Smith'.toFhirString,
@@ -41,7 +41,7 @@ Future<void> main() async {
         birthDate: FhirDate.fromString('1990-01-15'),
       );
       patientB = Patient(
-        id: 'patient-b'.toFhirString,
+        id: 'patient-b'.toFhirId,
         name: <HumanName>[
           HumanName(
             family: 'Jones'.toFhirString,
@@ -52,7 +52,7 @@ Future<void> main() async {
         birthDate: FhirDate.fromString('1985-06-20'),
       );
       obs1 = Observation(
-        id: 'obs-1'.toFhirString,
+        id: 'obs-1'.toFhirId,
         status: ObservationStatus.final_,
         code: CodeableConcept(
           coding: <Coding>[
@@ -69,7 +69,7 @@ Future<void> main() async {
         effectiveX: FhirDateTime.fromDateTime(DateTime(2024, 1, 10)),
       );
       obs2 = Observation(
-        id: 'obs-2'.toFhirString,
+        id: 'obs-2'.toFhirId,
         status: ObservationStatus.final_,
         code: CodeableConcept(
           coding: <Coding>[
@@ -86,7 +86,7 @@ Future<void> main() async {
         effectiveX: FhirDateTime.fromDateTime(DateTime(2024, 2, 15)),
       );
       obs3 = Observation(
-        id: 'obs-3'.toFhirString,
+        id: 'obs-3'.toFhirId,
         status: ObservationStatus.preliminary,
         code: CodeableConcept(
           coding: <Coding>[
@@ -228,7 +228,7 @@ Future<void> main() async {
       expect(dao.storeForSync, false);
 
       await dao.saveResource(
-        Patient(id: 'sync-test-1'.toFhirString),
+        Patient(id: 'sync-test-1'.toFhirId),
       );
 
       final syncResources = await dao.getSync();
@@ -239,11 +239,11 @@ Future<void> main() async {
       dao.storeForSync = true;
 
       await dao.saveResource(
-        Patient(id: 'sync-test-2'.toFhirString),
+        Patient(id: 'sync-test-2'.toFhirId),
       );
       await dao.saveResource(
         Observation(
-          id: 'sync-obs-1'.toFhirString,
+          id: 'sync-obs-1'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(text: 'Test'.toFhirString),
         ),
@@ -261,10 +261,10 @@ Future<void> main() async {
       dao.storeForSync = true;
 
       await dao.saveResource(
-        Patient(id: 'sync-clear-1'.toFhirString),
+        Patient(id: 'sync-clear-1'.toFhirId),
       );
       await dao.saveResource(
-        Patient(id: 'sync-clear-2'.toFhirString),
+        Patient(id: 'sync-clear-2'.toFhirId),
       );
 
       var syncResources = await dao.getSync();
@@ -280,7 +280,7 @@ Future<void> main() async {
       dao.storeForSync = true;
 
       await dao.saveResource(
-        Patient(id: 'sync-persist-1'.toFhirString),
+        Patient(id: 'sync-persist-1'.toFhirId),
       );
 
       await dao.clearSync();
@@ -310,7 +310,7 @@ Future<void> main() async {
       });
 
       await dao.saveResource(
-        Patient(id: 'sync-watch-1'.toFhirString),
+        Patient(id: 'sync-watch-1'.toFhirId),
       );
 
       final resources =
@@ -324,7 +324,7 @@ Future<void> main() async {
 
       await dao.saveResource(
         Patient(
-          id: 'sync-version-1'.toFhirString,
+          id: 'sync-version-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Original'.toFhirString),
           ],
@@ -333,7 +333,7 @@ Future<void> main() async {
 
       await dao.saveResource(
         Patient(
-          id: 'sync-version-1'.toFhirString,
+          id: 'sync-version-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Updated'.toFhirString),
           ],
@@ -366,19 +366,19 @@ Future<void> main() async {
 
     setUp(() {
       valueSet1 = ValueSet(
-        id: 'vs-1'.toFhirString,
+        id: 'vs-1'.toFhirId,
         url: FhirUri('http://example.org/ValueSet/test-vs-1'),
         name: 'TestValueSet1'.toFhirString,
         status: PublicationStatus.active,
       );
       valueSet2 = ValueSet(
-        id: 'vs-2'.toFhirString,
+        id: 'vs-2'.toFhirId,
         url: FhirUri('http://example.org/ValueSet/test-vs-2'),
         name: 'TestValueSet2'.toFhirString,
         status: PublicationStatus.draft,
       );
       structDef1 = StructureDefinition(
-        id: 'sd-1'.toFhirString,
+        id: 'sd-1'.toFhirId,
         url: FhirUri('http://example.org/StructureDefinition/test-sd-1'),
         name: 'TestStructDef1'.toFhirString,
         status: PublicationStatus.active,
@@ -425,7 +425,7 @@ Future<void> main() async {
     test('getCanonicalResource fallback for short name', () async {
       // Save a StructureDefinition with a standard HL7 URL
       final sd = StructureDefinition(
-        id: 'sd-patient'.toFhirString,
+        id: 'sd-patient'.toFhirId,
         url: FhirUri('http://hl7.org/fhir/StructureDefinition/Patient'),
         name: 'Patient'.toFhirString,
         status: PublicationStatus.active,
@@ -446,7 +446,7 @@ Future<void> main() async {
 
       // Save again with same URL but different content
       final updatedVs = ValueSet(
-        id: 'vs-1-updated'.toFhirString,
+        id: 'vs-1-updated'.toFhirId,
         url: FhirUri('http://example.org/ValueSet/test-vs-1'),
         name: 'UpdatedValueSet1'.toFhirString,
         status: PublicationStatus.active,
@@ -624,7 +624,7 @@ Future<void> main() async {
       for (var i = 0; i < 10; i++) {
         await dao.saveResource(
           Patient(
-            id: 'page-pat-$i'.toFhirString,
+            id: 'page-pat-$i'.toFhirId,
             name: <HumanName>[
               HumanName(family: 'Patient$i'.toFhirString),
             ],
@@ -730,7 +730,7 @@ Future<void> main() async {
       dao.versionIdAsTime = true;
 
       final patient = Patient(
-        id: 'ts-patient'.toFhirString,
+        id: 'ts-patient'.toFhirId,
         name: <HumanName>[
           HumanName(family: 'Timestamp'.toFhirString),
         ],
@@ -752,7 +752,7 @@ Future<void> main() async {
     test('getResourceHistory returns all versions', () async {
       await dao.saveResource(
         Patient(
-          id: 'hist-1'.toFhirString,
+          id: 'hist-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Version1'.toFhirString),
           ],
@@ -760,7 +760,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Patient(
-          id: 'hist-1'.toFhirString,
+          id: 'hist-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Version2'.toFhirString),
           ],
@@ -768,7 +768,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Patient(
-          id: 'hist-1'.toFhirString,
+          id: 'hist-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Version3'.toFhirString),
           ],
@@ -793,10 +793,10 @@ Future<void> main() async {
   group('Batch Save (saveResources):', () {
     test('saveResources saves multiple resources at once', () async {
       final resources = <Resource>[
-        Patient(id: 'batch-1'.toFhirString),
-        Patient(id: 'batch-2'.toFhirString),
+        Patient(id: 'batch-1'.toFhirId),
+        Patient(id: 'batch-2'.toFhirId),
         Observation(
-          id: 'batch-obs-1'.toFhirString,
+          id: 'batch-obs-1'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(text: 'Test'.toFhirString),
         ),
@@ -823,7 +823,7 @@ Future<void> main() async {
 
   group('Resource Existence:', () {
     test('exists returns true for saved resource', () async {
-      await dao.saveResource(Patient(id: 'exists-1'.toFhirString));
+      await dao.saveResource(Patient(id: 'exists-1'.toFhirId));
 
       final result = await dao.exists(R4ResourceType.Patient, 'exists-1');
       expect(result, true);
@@ -835,7 +835,7 @@ Future<void> main() async {
     });
 
     test('exists returns false after deletion', () async {
-      await dao.saveResource(Patient(id: 'del-check'.toFhirString));
+      await dao.saveResource(Patient(id: 'del-check'.toFhirId));
       await dao.deleteResource(R4ResourceType.Patient, 'del-check');
 
       final result = await dao.exists(R4ResourceType.Patient, 'del-check');

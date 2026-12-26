@@ -25,7 +25,7 @@ void main() {
   });
 
   test('a code, a contained resource and no details', () {
-    final patient = Patient(id: 'p1'.toFhirString);
+    final patient = Patient(id: 'p1'.toFhirId);
     final oo = errorOperationOutcome(
       code: IssueType.structure,
       contained: [patient],

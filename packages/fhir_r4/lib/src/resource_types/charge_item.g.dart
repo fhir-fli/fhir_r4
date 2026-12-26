@@ -9,7 +9,7 @@ part of 'charge_item.dart';
 abstract class $ChargeItemCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -93,7 +93,7 @@ class _$ChargeItemCopyWithImpl<T> implements $ChargeItemCopyWith<T> {
   }) {
     return _then(
       ChargeItem(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

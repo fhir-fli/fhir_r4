@@ -512,7 +512,7 @@ void main() {
     test('copyWith keeps id and extensions', () {
       final value = FhirDateTime.fromString('2025-03-07T10:30:00Z').copyWith(
         id: 'd1'.toFhirString,
-        extension_: [FhirExtension(url: 'http://example.org/x'.toFhirString)],
+        extension_: [FhirExtension(url: 'http://example.org/x'.toFhirUri)],
       );
       expect(value.id?.toString(), 'd1');
       expect(value.extension_, hasLength(1));

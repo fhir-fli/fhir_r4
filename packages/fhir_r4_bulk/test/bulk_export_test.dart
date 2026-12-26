@@ -73,8 +73,8 @@ void main() {
       final result = await request.request();
       expect(result, hasLength(2));
       expect(result.first, isA<Patient>());
-      expect((result.first as Patient?)?.id, FhirString('123'));
-      expect((result.last as Patient?)?.id, FhirString('456'));
+      expect((result.first as Patient?)?.id, FhirId('123'));
+      expect((result.last as Patient?)?.id, FhirId('456'));
     });
 
     test('Should handle immediate 200 (no polling)', () async {

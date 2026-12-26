@@ -31,7 +31,7 @@ const asthma = '195967001';
 /// A value set that enumerates its concepts and names a code system nothing
 /// here supplies — the ordinary shape of a deployment-supplied value set.
 ValueSet injuryValueSet() => ValueSet(
-      id: FhirString('injury'),
+      id: FhirId('injury'),
       url: FhirUri(injuryVs),
       version: FhirString('1.0.0'),
       name: FhirString('Injury'),
@@ -57,7 +57,7 @@ Future<FHIRPathEngine> engineWithValueSet() async {
 }
 
 Condition diagnosisOf(String code) => Condition(
-      id: FhirString('c1'),
+      id: FhirId('c1'),
       subject: Reference(reference: FhirString('Patient/p')),
       code: CodeableConcept(
         coding: [Coding(system: FhirUri(sct), code: FhirCode(code))],

@@ -1,5 +1,10 @@
 # fhir_r4_validation
 
+## [0.18.0]
+
+- Requires fhir_r4 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
+- An `id` value is checked against the id rule (`FhirId.isValidId`).
+
 ## [0.17.0]
 
 - Requires fhir_r4 0.17.0, whose `uuid` is FHIR's: `urn:uuid:` and

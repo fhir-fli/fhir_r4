@@ -51,7 +51,7 @@ class R4Model extends core.FhirModel<Resource, R4ResourceType> {
 
   @override
   Resource withId(Resource resource, String id) =>
-      resource.copyWith(id: FhirString(id));
+      resource.copyWith(id: FhirId(id));
 
   @override
   Resource withMeta(Resource resource, Map<String, dynamic> meta) =>

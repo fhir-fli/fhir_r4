@@ -30,7 +30,7 @@ abstract class BackboneElement extends DataType {
   /// Gets the first repetition of modifier extensions
   FhirExtension getModifierExtensionFirstRep() {
     return modifierExtension?.isEmpty ?? true
-        ? FhirExtension(url: FhirString('fhirfli.dev'))
+        ? FhirExtension(url: FhirUri('fhirfli.dev'))
         : modifierExtension!.first;
   }
 

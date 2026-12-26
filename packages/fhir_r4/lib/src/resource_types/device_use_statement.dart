@@ -48,10 +48,10 @@ class DeviceUseStatement extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return DeviceUseStatement(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

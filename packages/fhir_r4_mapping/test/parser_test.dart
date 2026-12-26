@@ -68,12 +68,7 @@ Future<void> main() async {
 }
 
 /// Maps whose parse throws, with why (the reference parser wrote them).
-const _parseThrows = <String, String>{
-  // The reference writes rule name "appointment.requestedPeriod.end if not
-  // same as start"; StructureMap.group.rule.name is an id, and FhirId
-  // rejects spaces (R4B datatypes: id regex [A-Za-z0-9\-\.]{1,64}).
-  'OrfQrToBundle.json': 'rule name is not a FHIR id',
-};
+const _parseThrows = <String, String>{};
 
 /// Maps not yet equal to their reference, at the first differing path
 /// (measured 2026-10-06). All fourteen differ in documentation or a
@@ -97,6 +92,9 @@ const _notYetEqual = <String, String>{
   'FullHeader.json':
       '/group/0/rule/0/rule/1/rule/0/rule/0/rule/1/documentation',
   'LabBody.json': '/group/3/rule/16/documentation',
+  // Reads since FhirId keeps any text (a rule name with spaces); the
+  // comments before group Coverage's first rule, as in the others.
+  'OrfQrToBundle.json': '/group/15/rule/0/documentation',
   // A comment after a conceptmap target that the reference did not keep.
   'CDAtoFHIRTypes.json': '/contained/0/group/0/element/0/target/0/comment',
   'CdaToFhirTypes.json': '/contained/0/group/0/element/0/target/0/comment',

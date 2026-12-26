@@ -37,12 +37,12 @@ void main() {
       () async {
     await db.fhirDao.saveResource(
       fhir.Observation(
-        id: 'o1'.toFhirString,
+        id: 'o1'.toFhirId,
         status: fhir.ObservationStatus.final_,
         code: fhir.CodeableConcept(text: 'weight'.toFhirString),
         contained: [
           fhir.Patient(
-            id: 'inner'.toFhirString,
+            id: 'inner'.toFhirId,
             name: [fhir.HumanName(family: 'Contained'.toFhirString)],
           ),
         ],
@@ -67,11 +67,11 @@ void main() {
   test('row 33: :missing on the general path answers, and correctly', () async {
     await db.fhirDao.saveResource(
       fhir.Patient(
-        id: 'a'.toFhirString,
+        id: 'a'.toFhirId,
         gender: fhir.AdministrativeGender.female,
       ),
     );
-    await db.fhirDao.saveResource(fhir.Patient(id: 'b'.toFhirString));
+    await db.fhirDao.saveResource(fhir.Patient(id: 'b'.toFhirId));
     // An `_id` list over 500 values sends the search down the general
     // path, where `:missing` used to select the removed `search_path`
     // column (SqliteException: no such column).
@@ -94,7 +94,7 @@ void main() {
       'a deleted one is', () async {
     await db.fhirDao.saveResource(
       fhir.Patient(
-        id: 'tagged'.toFhirString,
+        id: 'tagged'.toFhirId,
         meta: fhir.FhirMeta(
           tag: [
             fhir.Coding(
@@ -110,7 +110,7 @@ void main() {
     expect(live.single.deleted, isFalse);
     expect(live.single.resource, isNotNull);
 
-    await db.fhirDao.saveResource(fhir.Patient(id: 'gone'.toFhirString));
+    await db.fhirDao.saveResource(fhir.Patient(id: 'gone'.toFhirId));
     await db.fhirDao.deleteResource(fhir.R4ResourceType.Patient, 'gone');
     final versions =
         await db.fhirDao.getHistory(fhir.R4ResourceType.Patient, 'gone');

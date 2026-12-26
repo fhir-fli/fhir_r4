@@ -99,7 +99,7 @@ void main() {
     group('toJson round-trip', () {
       test('Patient round-trips through JSON', () {
         final patient = Patient(
-          id: 'round-trip'.toFhirString,
+          id: 'round-trip'.toFhirId,
           meta: FhirMeta(versionId: FhirId('1')),
           language: CommonLanguages.en,
           active: FhirBoolean(true),
@@ -123,7 +123,7 @@ void main() {
 
       test('Observation round-trips through JSON', () {
         final obs = Observation(
-          id: 'obs-rt'.toFhirString,
+          id: 'obs-rt'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(
             coding: [
@@ -145,21 +145,21 @@ void main() {
     group('resourceType accessor', () {
       test('returns correct R4ResourceType for Patient', () {
         final patient = Patient(
-          id: 'p1'.toFhirString,
+          id: 'p1'.toFhirId,
           active: FhirBoolean(true),
         );
         expect(patient.resourceType, R4ResourceType.Patient);
       });
 
       test('returns correct R4ResourceType for Organization', () {
-        final org = Organization(id: 'org1'.toFhirString);
+        final org = Organization(id: 'org1'.toFhirId);
         expect(org.resourceType, R4ResourceType.Organization);
       });
     });
 
     group('resource fields', () {
       test('id field stores and serializes correctly', () {
-        final patient = Patient(id: 'my-id'.toFhirString);
+        final patient = Patient(id: 'my-id'.toFhirId);
         expect(patient.id?.valueString, 'my-id');
         expect(patient.toJson()['id'], 'my-id');
       });
@@ -171,7 +171,7 @@ void main() {
             DateTime.utc(2024, 1, 15, 12),
           ),
         );
-        final patient = Patient(id: 'p'.toFhirString, meta: meta);
+        final patient = Patient(id: 'p'.toFhirId, meta: meta);
         expect(patient.meta?.versionId?.toString(), '3');
         final json = patient.toJson();
         expect(json['meta'], isA<Map<String, dynamic>>());
@@ -180,7 +180,7 @@ void main() {
 
       test('implicitRules field stores and serializes correctly', () {
         final patient = Patient(
-          id: 'p'.toFhirString,
+          id: 'p'.toFhirId,
           implicitRules:
               FhirUri('http://example.org/fhir/ImplementationGuide/my-ig'),
         );
@@ -192,7 +192,7 @@ void main() {
 
       test('language field stores and serializes correctly', () {
         final patient = Patient(
-          id: 'p'.toFhirString,
+          id: 'p'.toFhirId,
           language: CommonLanguages.en,
         );
         expect(patient.language?.valueString, 'en');
@@ -201,12 +201,12 @@ void main() {
 
     group('path and thisReference', () {
       test('path returns ResourceType/id', () {
-        final patient = Patient(id: 'abc'.toFhirString);
+        final patient = Patient(id: 'abc'.toFhirId);
         expect(patient.path, 'Patient/abc');
       });
 
       test('thisReference returns a Reference to the resource', () {
-        final patient = Patient(id: 'ref-test'.toFhirString);
+        final patient = Patient(id: 'ref-test'.toFhirId);
         final ref = patient.thisReference;
         expect(ref.reference?.valueString, 'Patient/ref-test');
         expect(ref.type?.valueString, 'Patient');
@@ -215,14 +215,14 @@ void main() {
 
     group('newId and newIdIfNoId', () {
       test('newId returns resource with a different id', () {
-        final patient = Patient(id: 'original'.toFhirString);
+        final patient = Patient(id: 'original'.toFhirId);
         final newPatient = patient.newId() as Patient;
         expect(newPatient.id?.valueString, isNot('original'));
         expect(newPatient.id, isNotNull);
       });
 
       test('newIdIfNoId keeps existing id', () {
-        final patient = Patient(id: 'keep-me'.toFhirString);
+        final patient = Patient(id: 'keep-me'.toFhirId);
         final result = patient.newIdIfNoId() as Patient;
         expect(result.id?.valueString, 'keep-me');
       });
@@ -236,7 +236,7 @@ void main() {
 
     group('updateVersion', () {
       test('creates version 1 for resource with no meta', () {
-        final patient = Patient(id: 'p'.toFhirString);
+        final patient = Patient(id: 'p'.toFhirId);
         final updated = patient.updateVersion() as Patient;
         expect(updated.meta, isNotNull);
         expect(updated.meta?.versionId?.toString(), '1');
@@ -245,7 +245,7 @@ void main() {
 
       test('increments version for resource with existing meta', () {
         final patient = Patient(
-          id: 'p'.toFhirString,
+          id: 'p'.toFhirId,
           meta: FhirMeta(versionId: FhirId('2')),
         );
         final updated = patient.updateVersion() as Patient;
@@ -256,16 +256,16 @@ void main() {
     group('copyWith', () {
       test('copies Patient with new id', () {
         final patient = Patient(
-          id: 'old-id'.toFhirString,
+          id: 'old-id'.toFhirId,
           active: FhirBoolean(true),
         );
-        final copied = patient.copyWith(id: 'new-id'.toFhirString);
+        final copied = patient.copyWith(id: 'new-id'.toFhirId);
         expect(copied.id?.valueString, 'new-id');
         expect(copied.active?.valueBoolean, true);
       });
 
       test('copies Patient with new meta', () {
-        final patient = Patient(id: 'p'.toFhirString);
+        final patient = Patient(id: 'p'.toFhirId);
         final newMeta = FhirMeta(versionId: FhirId('5'));
         final copied = patient.copyWith(meta: newMeta);
         expect(copied.meta?.versionId?.toString(), '5');
@@ -275,11 +275,11 @@ void main() {
     group('equality', () {
       test('two identical Patients are equal', () {
         final p1 = Patient(
-          id: 'eq'.toFhirString,
+          id: 'eq'.toFhirId,
           active: FhirBoolean(true),
         );
         final p2 = Patient(
-          id: 'eq'.toFhirString,
+          id: 'eq'.toFhirId,
           active: FhirBoolean(true),
         );
         expect(p1 == p2, isTrue);
@@ -287,14 +287,14 @@ void main() {
       });
 
       test('two Patients with different ids are not equal', () {
-        final p1 = Patient(id: 'a'.toFhirString);
-        final p2 = Patient(id: 'b'.toFhirString);
+        final p1 = Patient(id: 'a'.toFhirId);
+        final p2 = Patient(id: 'b'.toFhirId);
         expect(p1 == p2, isFalse);
       });
 
       test('two different resource types are not equal', () {
-        final patient = Patient(id: 'x'.toFhirString);
-        final org = Organization(id: 'x'.toFhirString);
+        final patient = Patient(id: 'x'.toFhirId);
+        final org = Organization(id: 'x'.toFhirId);
         expect(patient == org, isFalse);
       });
     });
@@ -302,7 +302,7 @@ void main() {
     group('clone', () {
       test('clone produces equal but distinct object', () {
         final patient = Patient(
-          id: 'clone-test'.toFhirString,
+          id: 'clone-test'.toFhirId,
           active: FhirBoolean(true),
           name: [HumanName(family: 'Smith'.toFhirString)],
         );
@@ -314,7 +314,7 @@ void main() {
 
     group('serialization helpers', () {
       test('toJsonString returns valid JSON', () {
-        final patient = Patient(id: 'json-str'.toFhirString);
+        final patient = Patient(id: 'json-str'.toFhirId);
         final jsonStr = patient.toJsonString();
         final decoded = jsonDecode(jsonStr) as Map<String, dynamic>;
         expect(decoded['resourceType'], 'Patient');
@@ -322,14 +322,14 @@ void main() {
       });
 
       test('toYaml returns YAML string', () {
-        final patient = Patient(id: 'yaml-test'.toFhirString);
+        final patient = Patient(id: 'yaml-test'.toFhirId);
         final yaml = patient.toYaml();
         expect(yaml, contains('resourceType'));
         expect(yaml, contains('Patient'));
       });
 
       test('prettyPrint returns indented JSON', () {
-        final patient = Patient(id: 'pretty'.toFhirString);
+        final patient = Patient(id: 'pretty'.toFhirId);
         final pretty = patient.prettyPrint();
         expect(pretty, contains('    '));
         expect(pretty, contains('"resourceType"'));
@@ -370,14 +370,14 @@ active: true
 
     group('isAs', () {
       test('returns typed value when type matches', () {
-        final Resource patient = Patient(id: 'isas'.toFhirString);
+        final Resource patient = Patient(id: 'isas'.toFhirId);
         final result = patient.isAs<Patient>();
         expect(result, isNotNull);
         expect(result, isA<Patient>());
       });
 
       test('returns null when type does not match', () {
-        final Resource patient = Patient(id: 'isas'.toFhirString);
+        final Resource patient = Patient(id: 'isas'.toFhirId);
         final result = patient.isAs<Organization>();
         expect(result, isNull);
       });

@@ -25,7 +25,7 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Observation(
-          id: 'obs-hgb'.toFhirString,
+          id: 'obs-hgb'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(
             coding: <Coding>[
@@ -41,7 +41,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Observation(
-          id: 'obs-glu'.toFhirString,
+          id: 'obs-glu'.toFhirId,
           status: ObservationStatus.preliminary,
           code: CodeableConcept(
             coding: <Coding>[
@@ -108,7 +108,7 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'p-smith'.toFhirString,
+          id: 'p-smith'.toFhirId,
           name: <HumanName>[
             HumanName(
               family: 'Smith'.toFhirString,
@@ -125,7 +125,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Patient(
-          id: 'p-jones'.toFhirString,
+          id: 'p-jones'.toFhirId,
           name: <HumanName>[
             HumanName(
               family: 'Jones'.toFhirString,
@@ -204,11 +204,11 @@ Future<void> main() async {
   group('Reference search:', () {
     setUp(() async {
       await dao.saveResource(
-        Patient(id: 'ref-pat'.toFhirString),
+        Patient(id: 'ref-pat'.toFhirId),
       );
       await dao.saveResource(
         Observation(
-          id: 'ref-obs-1'.toFhirString,
+          id: 'ref-obs-1'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(text: 'Test'.toFhirString),
           subject: Reference(reference: 'Patient/ref-pat'.toFhirString),
@@ -216,7 +216,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Observation(
-          id: 'ref-obs-2'.toFhirString,
+          id: 'ref-obs-2'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(text: 'Test2'.toFhirString),
           subject: Reference(reference: 'Patient/other-pat'.toFhirString),
@@ -254,13 +254,13 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'date-p1'.toFhirString,
+          id: 'date-p1'.toFhirId,
           birthDate: FhirDate.fromString('1990-01-15'),
         ),
       );
       await dao.saveResource(
         Patient(
-          id: 'date-p2'.toFhirString,
+          id: 'date-p2'.toFhirId,
           birthDate: FhirDate.fromString('2000-06-20'),
         ),
       );
@@ -283,7 +283,7 @@ Future<void> main() async {
   // ──────────────────────────────────────────────────────────────────────────
   group('_lastUpdated search:', () {
     test('_lastUpdated returns resources updated after date', () async {
-      await dao.saveResource(Patient(id: 'lu-1'.toFhirString));
+      await dao.saveResource(Patient(id: 'lu-1'.toFhirId));
 
       // All resources saved just now should be after 2020
       final results = await dao.search(
@@ -303,7 +303,7 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'meta-p1'.toFhirString,
+          id: 'meta-p1'.toFhirId,
           meta: FhirMeta(
             tag: <Coding>[
               Coding(
@@ -328,7 +328,7 @@ Future<void> main() async {
         ),
       );
       await dao.saveResource(
-        Patient(id: 'meta-p2'.toFhirString),
+        Patient(id: 'meta-p2'.toFhirId),
       );
     });
 
@@ -377,7 +377,7 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'id-p1'.toFhirString,
+          id: 'id-p1'.toFhirId,
           identifier: <Identifier>[
             Identifier(
               system: FhirUri('http://hospital.example.org/mrn'),
@@ -388,7 +388,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Patient(
-          id: 'id-p2'.toFhirString,
+          id: 'id-p2'.toFhirId,
           identifier: <Identifier>[
             Identifier(
               system: FhirUri('http://hospital.example.org/mrn'),
@@ -429,13 +429,13 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'gen-f'.toFhirString,
+          id: 'gen-f'.toFhirId,
           gender: AdministrativeGender.female,
         ),
       );
       await dao.saveResource(
         Patient(
-          id: 'gen-m'.toFhirString,
+          id: 'gen-m'.toFhirId,
           gender: AdministrativeGender.male,
         ),
       );
@@ -471,7 +471,7 @@ Future<void> main() async {
     test('search indexes reflect latest version', () async {
       await dao.saveResource(
         Patient(
-          id: 'update-p'.toFhirString,
+          id: 'update-p'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'OldName'.toFhirString),
           ],
@@ -490,7 +490,7 @@ Future<void> main() async {
       // Update the resource
       await dao.saveResource(
         Patient(
-          id: 'update-p'.toFhirString,
+          id: 'update-p'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'NewName'.toFhirString),
           ],
@@ -519,7 +519,7 @@ Future<void> main() async {
     test('search indexes removed on delete', () async {
       await dao.saveResource(
         Patient(
-          id: 'del-p'.toFhirString,
+          id: 'del-p'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'DeleteMe'.toFhirString),
           ],
@@ -553,7 +553,7 @@ Future<void> main() async {
     setUp(() async {
       await dao.saveResource(
         Patient(
-          id: 'multi-1'.toFhirString,
+          id: 'multi-1'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Adams'.toFhirString),
           ],
@@ -562,7 +562,7 @@ Future<void> main() async {
       );
       await dao.saveResource(
         Patient(
-          id: 'multi-2'.toFhirString,
+          id: 'multi-2'.toFhirId,
           name: <HumanName>[
             HumanName(family: 'Adams'.toFhirString),
           ],
