@@ -1,5 +1,10 @@
 # fhir_r4_at_rest
 
+## [0.20.0]
+
+- Requires fhir_r4 0.19.0: backbone fields use the class of their own path (see the fhir_r4 changelog).
+- No code change.
+
 ## [0.19.0]
 
 - Requires fhir_r4 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.

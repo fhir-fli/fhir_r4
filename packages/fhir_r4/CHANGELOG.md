@@ -1,6 +1,6 @@
 # fhir_r4
 
-## Unreleased
+## [0.19.0]
 
 Breaking: backbone fields that share a name with another backbone of the
 same resource now use the class generated for their own path.
