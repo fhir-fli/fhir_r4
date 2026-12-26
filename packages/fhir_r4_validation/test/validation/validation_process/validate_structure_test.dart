@@ -95,7 +95,7 @@ void main() {
       };
       // Create a minimal StructureDefinition for HumanName
       final humanNameStructureDefinition = StructureDefinition(
-        id: 'HumanName'.toFhirString,
+        id: 'HumanName'.toFhirId,
         url:
             'http://hl7.org/fhir/StructureDefinition/HumanName'.toFhirCanonical,
         name: 'HumanName'.toFhirString,

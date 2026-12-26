@@ -266,6 +266,17 @@ void main() {
       test('non-string is invalid for id', () {
         expect(isValueAValidPrimitive('id', 123), isFalse);
       });
+
+      // The id rule, [A-Za-z0-9\-\.]{1,64} (id.profile.json): reading keeps
+      // any text, so the validator is what reports an id that breaks it.
+      test('id with an underscore is invalid', () {
+        expect(isValueAValidPrimitive('id', 'rule_a'), isFalse);
+      });
+
+      test('id longer than 64 characters is invalid', () {
+        expect(isValueAValidPrimitive('id', 'a' * 64), isTrue);
+        expect(isValueAValidPrimitive('id', 'a' * 65), isFalse);
+      });
     });
 
     group('base64Binary', () {

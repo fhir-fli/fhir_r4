@@ -17,7 +17,7 @@ Future<void> main() async {
       (await engine.evaluate(context, engine.parse(expr))).cast<FhirBase>();
 
   final patient = Patient(
-    id: 'pat1'.toFhirString,
+    id: 'pat1'.toFhirId,
     active: true.toFhirBoolean,
     birthDate: '1974-12-25'.toFhirDate,
     name: [

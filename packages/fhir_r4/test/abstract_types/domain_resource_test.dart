@@ -6,7 +6,7 @@ void main() {
     group('text (Narrative) field', () {
       test('stores and serializes Narrative text', () {
         final patient = Patient(
-          id: 'dr-1'.toFhirString,
+          id: 'dr-1'.toFhirId,
           text: Narrative(
             status: NarrativeStatus.generated,
             div: '<div xmlns="http://www.w3.org/1999/xhtml">Test</div>'
@@ -27,11 +27,11 @@ void main() {
     group('contained resources', () {
       test('stores contained resources', () {
         final containedMed = Medication(
-          id: 'med-1'.toFhirString,
+          id: 'med-1'.toFhirId,
           code: CodeableConcept(text: 'Aspirin'.toFhirString),
         );
         final request = MedicationRequest(
-          id: 'mr-1'.toFhirString,
+          id: 'mr-1'.toFhirId,
           status: MedicationRequestStatus.active,
           intent: MedicationRequestIntent.order,
           medicationX: Reference(reference: '#med-1'.toFhirString),
@@ -46,11 +46,11 @@ void main() {
 
       test('contained resources round-trip through JSON', () {
         final containedOrg = Organization(
-          id: 'org-in'.toFhirString,
+          id: 'org-in'.toFhirId,
           name: 'Contained Org'.toFhirString,
         );
         final patient = Patient(
-          id: 'p-contained'.toFhirString,
+          id: 'p-contained'.toFhirId,
           contained: [containedOrg],
         );
 
@@ -68,10 +68,10 @@ void main() {
     group('extension_ field', () {
       test('stores extensions', () {
         final patient = Patient(
-          id: 'ext-1'.toFhirString,
+          id: 'ext-1'.toFhirId,
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/fhir/ext/race'),
+              url: FhirUri('http://example.org/fhir/ext/race'),
               valueString: 'test-value'.toFhirString,
             ),
           ],
@@ -87,10 +87,10 @@ void main() {
 
       test('extensions round-trip through JSON', () {
         final patient = Patient(
-          id: 'ext-rt'.toFhirString,
+          id: 'ext-rt'.toFhirId,
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueBoolean: FhirBoolean(true),
             ),
           ],
@@ -110,10 +110,10 @@ void main() {
     group('modifierExtension field', () {
       test('stores modifier extensions', () {
         final patient = Patient(
-          id: 'mext-1'.toFhirString,
+          id: 'mext-1'.toFhirId,
           modifierExtension: [
             FhirExtension(
-              url: FhirString('http://example.org/fhir/mext'),
+              url: FhirUri('http://example.org/fhir/mext'),
               valueBoolean: FhirBoolean(false),
             ),
           ],
@@ -191,7 +191,7 @@ active: true
     group('copyWith with DomainResource-specific fields', () {
       test('copies Patient with new text', () {
         final patient = Patient(
-          id: 'copy-dr'.toFhirString,
+          id: 'copy-dr'.toFhirId,
           active: FhirBoolean(true),
         );
         final copied = patient.copyWith(
@@ -206,21 +206,21 @@ active: true
       });
 
       test('copies Patient with new contained resources', () {
-        final patient = Patient(id: 'copy-c'.toFhirString);
+        final patient = Patient(id: 'copy-c'.toFhirId);
         final copied = patient.copyWith(
           contained: [
-            Organization(id: 'inner'.toFhirString),
+            Organization(id: 'inner'.toFhirId),
           ],
         );
         expect(copied.contained?.length, 1);
       });
 
       test('copies Patient with new extensions', () {
-        final patient = Patient(id: 'copy-ext'.toFhirString);
+        final patient = Patient(id: 'copy-ext'.toFhirId);
         final copied = patient.copyWith(
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueString: 'new'.toFhirString,
             ),
           ],
@@ -232,22 +232,22 @@ active: true
     group('toJson includes DomainResource fields', () {
       test('includes text, contained, extension, modifierExtension', () {
         final patient = Patient(
-          id: 'full-dr'.toFhirString,
+          id: 'full-dr'.toFhirId,
           text: Narrative(
             status: NarrativeStatus.generated,
             div: '<div xmlns="http://www.w3.org/1999/xhtml">Full</div>'
                 .toFhirXhtml,
           ),
-          contained: [Organization(id: 'c1'.toFhirString)],
+          contained: [Organization(id: 'c1'.toFhirId)],
           extension_: [
             FhirExtension(
-              url: FhirString('http://example.org/ext'),
+              url: FhirUri('http://example.org/ext'),
               valueString: 'val'.toFhirString,
             ),
           ],
           modifierExtension: [
             FhirExtension(
-              url: FhirString('http://example.org/mext'),
+              url: FhirUri('http://example.org/mext'),
               valueBoolean: FhirBoolean(true),
             ),
           ],
@@ -261,7 +261,7 @@ active: true
       });
 
       test('omits null DomainResource fields from JSON', () {
-        final patient = Patient(id: 'minimal'.toFhirString);
+        final patient = Patient(id: 'minimal'.toFhirId);
         final json = patient.toJson();
         expect(json.containsKey('text'), isFalse);
         expect(json.containsKey('contained'), isFalse);

@@ -12,9 +12,14 @@ extension DateTimeToVersionId on DateTime {
 /// Generates a new UUID string
 String generateNewUuidString() => const Uuid().v4();
 
-/// Generates a new [FhirId] from a new UUID string
+/// Generates a new [FhirStringBuilder] from a new UUID string
 FhirStringBuilder generateNewUuidFhirString() =>
     generateNewUuidString().toFhirStringBuilder;
+
+/// Generates a new [FhirIdBuilder] from a new UUID string: the type of every
+/// resource's own id (R4B profiles-resources.json types `Resource.id` as
+/// `id`).
+FhirIdBuilder generateNewUuidFhirId() => FhirIdBuilder(generateNewUuidString());
 
 /// Generates a random ID string
 String generateRandomId({

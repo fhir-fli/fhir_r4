@@ -58,10 +58,10 @@ class ResearchStudy extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return ResearchStudy(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

@@ -22,7 +22,7 @@ group main(source src : Patient, target tgt : StructureMap) {
 ''';
     final map = (await StructureMapParser.create()).parse(mapText, 'id-only');
     final result = await fhirMappingEngine(
-      Patient(id: 'p1'.toFhirString).toBuilder,
+      Patient(id: 'p1'.toFhirId).toBuilder,
       map,
       CanonicalResourceCache(),
       StructureMapBuilder.empty(),

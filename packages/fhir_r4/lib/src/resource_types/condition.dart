@@ -73,10 +73,10 @@ class Condition extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return Condition(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

@@ -164,7 +164,7 @@ void stringTest() {
       final extensions = [
         FhirExtension(
           url: 'http://example.org/fhir/StructureDefinition/test-extension'
-              .toFhirString,
+              .toFhirUri,
           id: FhirString('extension-value'),
         ),
       ];
@@ -180,7 +180,7 @@ void stringTest() {
         copied.extension_?[0].url,
         equals(
           'http://example.org/fhir/StructureDefinition/test-extension'
-              .toFhirString,
+              .toFhirUri,
         ),
       );
     });

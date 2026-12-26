@@ -15,7 +15,7 @@ Future<void> main() async {
   final engine = await FHIRPathEngine.create(WorkerContext());
 
   final patient = Patient(
-    id: 'example'.toFhirString,
+    id: 'example'.toFhirId,
     active: true.toFhirBoolean,
     name: [
       HumanName(

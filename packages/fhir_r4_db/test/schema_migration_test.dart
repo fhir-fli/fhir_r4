@@ -104,7 +104,7 @@ void main() {
     // meta.lastUpdated included because every stored resource has it:
     // saveResource sets it, and updateSearchParameters requires it.
     final patient = Patient(
-      id: 'pat-1'.toFhirString,
+      id: 'pat-1'.toFhirId,
       meta: FhirMeta(
         versionId: '1'.toFhirId,
         lastUpdated: FhirInstant.fromDateTime(DateTime.utc(2026)),
@@ -172,7 +172,7 @@ void main() {
     final db = FhirDb(NativeDatabase(dbFile));
     await db.fhirDao.saveResource(
       Patient(
-        id: 'pat-3'.toFhirString,
+        id: 'pat-3'.toFhirId,
         name: [HumanName(family: 'Mu\u00f1oz'.toFhirString)],
       ),
     );
@@ -359,7 +359,7 @@ void main() {
     // 0.01s into 10.35s. beforeOpen runs ANALYZE when the statistics are
     // missing, so the table has to exist after any open.
     final db = FhirDb(NativeDatabase(dbFile));
-    await db.fhirDao.saveResource(Patient(id: 'p'.toFhirString));
+    await db.fhirDao.saveResource(Patient(id: 'p'.toFhirId));
     final stat = await db
         .customSelect(
           "SELECT name FROM sqlite_master WHERE type = 'table' "
@@ -421,7 +421,7 @@ void main() {
     final db = FhirDb(NativeDatabase(dbFile));
     await db.fhirDao.saveResource(
       Patient(
-        id: 'pat-2'.toFhirString,
+        id: 'pat-2'.toFhirId,
         name: [HumanName(family: 'Okello'.toFhirString)],
       ),
     );

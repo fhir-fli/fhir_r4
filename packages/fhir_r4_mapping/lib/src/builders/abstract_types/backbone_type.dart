@@ -40,7 +40,7 @@ abstract class BackboneTypeBuilder extends DataTypeBuilder {
   /// Gets the first repetition of modifier extensions
   FhirExtensionBuilder getModifierExtensionFirstRep() {
     return modifierExtension?.isEmpty ?? true
-        ? FhirExtensionBuilder(url: FhirStringBuilder('fhirfli.dev'))
+        ? FhirExtensionBuilder(url: FhirUriBuilder('fhirfli.dev'))
         : modifierExtension!.first;
   }
 

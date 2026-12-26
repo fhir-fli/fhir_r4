@@ -46,10 +46,10 @@ class Coverage extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return Coverage(
-      id: JsonParser.parsePrimitive<FhirString>(
+      id: JsonParser.parsePrimitive<FhirId>(
         json,
         'id',
-        FhirString.fromJson,
+        FhirId.fromJson,
       ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,

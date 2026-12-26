@@ -127,7 +127,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
   factory FhirExtensionBuilder.empty() => FhirExtensionBuilder(
-        url: FhirStringBuilder.empty(),
+        url: FhirUriBuilder.empty(),
       );
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -152,10 +152,10 @@ class FhirExtensionBuilder extends DataTypeBuilder {
             ),
           )
           .toList(),
-      url: JsonParser.parsePrimitive<FhirStringBuilder>(
+      url: JsonParser.parsePrimitive<FhirUriBuilder>(
         json,
         'url',
-        FhirStringBuilder.fromJson,
+        FhirUriBuilder.fromJson,
         '$objectPath.url',
       ),
       valueX: JsonParser.parsePolymorphic<ValueXExtensionBuilder>(
@@ -263,7 +263,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
   /// [url]
   /// Source of the definition for the extension code - a logical name or a
   /// URL.
-  FhirStringBuilder? url;
+  FhirUriBuilder? url;
 
   /// [valueX]
   /// Value of extension - must be one of a constrained set of the data types
@@ -797,14 +797,14 @@ class FhirExtensionBuilder extends DataTypeBuilder {
         }
       case 'url':
         {
-          if (child is FhirStringBuilder) {
+          if (child is FhirUriBuilder) {
             url = child;
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
             try {
               final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
+              final converted = FhirUriBuilder.tryParse(stringValue);
               if (converted != null) {
                 url = converted;
                 return;
@@ -1503,7 +1503,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
       case 'extension':
         return ['FhirExtensionBuilder'];
       case 'url':
-        return ['FhirStringBuilder'];
+        return ['FhirUriBuilder'];
       case 'value':
       case 'valueX':
         return [
@@ -1683,7 +1683,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
         }
       case 'url':
         {
-          url = FhirStringBuilder.empty();
+          url = FhirUriBuilder.empty();
           return;
         }
       case 'value':
@@ -1954,7 +1954,7 @@ class FhirExtensionBuilder extends DataTypeBuilder {
   FhirExtensionBuilder copyWith({
     FhirStringBuilder? id,
     List<FhirExtensionBuilder>? extension_,
-    FhirStringBuilder? url,
+    FhirUriBuilder? url,
     ValueXExtensionBuilder? valueX,
     FhirBase64BinaryBuilder? valueBase64Binary,
     FhirBooleanBuilder? valueBoolean,

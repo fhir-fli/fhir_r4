@@ -134,7 +134,7 @@ abstract class DomainResourceBuilder extends ResourceBuilder {
 
   @override
   DomainResourceBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     CommonLanguagesBuilder? language,

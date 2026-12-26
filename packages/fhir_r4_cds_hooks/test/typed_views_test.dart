@@ -3,7 +3,7 @@ import 'package:fhir_r4_cds_hooks/fhir_r4_cds_hooks.dart';
 import 'package:test/test.dart';
 
 void main() {
-  final patient = Patient(id: 'p1'.toFhirString);
+  final patient = Patient(id: 'p1'.toFhirId);
   final bundle = Bundle(
     type: BundleType.collection,
     entry: [BundleEntry(resource: patient)],

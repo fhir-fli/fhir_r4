@@ -12,7 +12,7 @@ void main() {
 
     test('validates a complete Patient resource', () async {
       final patient = Patient(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         meta: FhirMeta(
           profile: [
             'http://hl7.org/fhir/StructureDefinition/Patient'.toFhirCanonical,
@@ -64,7 +64,7 @@ void main() {
 
     test('validates a complete Observation resource', () async {
       final observation = Observation(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: ObservationStatus.final_,
         category: [
           CodeableConcept(
@@ -108,12 +108,12 @@ void main() {
 
     test('validates a Bundle resource with multiple entries', () async {
       final bundle = Bundle(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         type: BundleType.collection,
         entry: [
           BundleEntry(
             resource: Patient(
-              id: 'patient1'.toFhirString,
+              id: 'patient1'.toFhirId,
               name: [
                 HumanName(
                   family: 'Smith'.toFhirString,
@@ -124,7 +124,7 @@ void main() {
           ),
           BundleEntry(
             resource: Observation(
-              id: 'obs1'.toFhirString,
+              id: 'obs1'.toFhirId,
               status: ObservationStatus.final_,
               code: CodeableConcept(
                 coding: [
@@ -222,7 +222,7 @@ void main() {
 
     test('validates OperationOutcome from validation results', () async {
       final patient = Patient(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         name: [
           HumanName(
             family: 'Doe'.toFhirString,
@@ -248,7 +248,7 @@ void main() {
 
     test('validates results JSON output', () async {
       final patient = Patient(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         name: [
           HumanName(
             family: 'Doe'.toFhirString,

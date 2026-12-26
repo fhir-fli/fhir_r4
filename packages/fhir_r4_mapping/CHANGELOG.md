@@ -1,5 +1,11 @@
 # fhir_r4_mapping
 
+## [0.18.0]
+
+- Requires fhir_r4 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
+- The builders match: `FhirIdBuilder` ids, `FhirUriBuilder` extension urls.
+- A map whose rule names are not FHIR ids (spaces, underscores) now loads.
+
 ## [0.17.0]
 
 - Breaking: `FhirUuidBuilder` holds a uuid as FHIR defines it,

@@ -79,7 +79,7 @@ void main() {
     final cache = CanonicalResourceCache()..see(patientDefinition);
 
     final results = await const FhirValidationEngine().validateFhirResource(
-      structureToValidate: Patient(id: 'p1'.toFhirString),
+      structureToValidate: Patient(id: 'p1'.toFhirId),
       resourceCache: cache,
     );
 

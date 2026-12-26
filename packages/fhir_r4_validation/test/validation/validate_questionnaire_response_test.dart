@@ -7,7 +7,7 @@ void main() {
     test('validates QuestionnaireResponse with valid Questionnaire reference',
         () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -39,7 +39,7 @@ void main() {
         'reports error when QuestionnaireResponse has no questionnaire '
         'reference', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         // No questionnaire reference
       );
@@ -62,7 +62,7 @@ void main() {
 
     test('validates required response items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         // Missing required item
@@ -82,7 +82,7 @@ void main() {
 
     test('validates nested response items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -116,7 +116,7 @@ void main() {
     test('reports error for response item not found in Questionnaire',
         () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [
@@ -145,7 +145,7 @@ void main() {
 
     test('handles QuestionnaireResponse with empty items', () async {
       final questionnaireResponse = QuestionnaireResponse(
-        id: 'example'.toFhirString,
+        id: 'example'.toFhirId,
         status: QuestionnaireResponseStatus.completed,
         questionnaire: 'Questionnaire/example'.toFhirCanonical,
         item: [],

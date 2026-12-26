@@ -279,7 +279,7 @@ void main() {
     test('transaction with bundle', () {
       final bundle = Bundle(
         type: BundleType.transaction,
-        id: FhirString('12345'),
+        id: FhirId('12345'),
         entry: [
           BundleEntry(
             request: BundleRequest(

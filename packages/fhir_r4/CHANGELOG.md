@@ -1,5 +1,28 @@
 # fhir_r4
 
+## [0.18.0]
+
+Breaking: every resource's own `id` is a `FhirId`, and `Extension.url` a
+`FhirUri`, as the R4B definitions type them.
+
+- The definitions give these elements the FHIRPath type `System.String` and
+  name the FHIR type in the `structuredefinition-fhir-type` extension: `id`
+  for each resource's `id` and `uri` for `Extension.url`. The generator read
+  only the FHIRPath type, so they were `FhirString`. Element ids (`Element.id`
+  and the like) stay `FhirString`: the definitions tag most of them `string`.
+- `FhirId` keeps any text when read, as HL7's Java `IdType` does, because HL7
+  publishes ids that break the id rule (a 67-character SearchParameter id
+  in the R4B core package; mapping rule names with underscores). A JSON
+  number or boolean is kept as its text, as `FhirString` kept it.
+  `FhirId.isValidId` checks the rule, `[A-Za-z0-9\-\.]{1,64}`; underscores
+  are no longer accepted by it.
+- `Extension.url` is read as `FhirUri`, which refuses text Dart's
+  `Uri.tryParse` cannot parse (e.g. `http://[bad`); `FhirString` took it.
+  Of 1,809,516 extension urls in 139 HL7 and IG packages, none is refused.
+- `generateNewUuidFhirId()` added; `newId` and `newIdIfNoId` use it.
+- Migration: build ids with `FhirId('x')` or `'x'.toFhirId`, and extension
+  urls with `FhirUri('x')` or `'x'.toFhirUri`.
+
 ## [0.17.0]
 
 Breaking: a `uuid` value must be `urn:uuid:` and lower-case hex, and is

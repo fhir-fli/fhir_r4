@@ -22,7 +22,7 @@ void main() {
       Bundle(
         type: BundleType.searchset,
         entry: [
-          BundleEntry(resource: Patient(id: '1'.toFhirString)),
+          BundleEntry(resource: Patient(id: '1'.toFhirId)),
           const BundleEntry(
             resource: OperationOutcome(
               issue: [
@@ -46,7 +46,7 @@ void main() {
       Bundle(
         type: BundleType.transactionResponse,
         entry: [
-          BundleEntry(resource: Patient(id: '1'.toFhirString)),
+          BundleEntry(resource: Patient(id: '1'.toFhirId)),
           BundleEntry(
             resource: Observation(
               status: ObservationStatus.final_,
@@ -153,7 +153,7 @@ void main() {
     test('a transaction body from a typed Bundle', () {
       final bundle = Bundle(
         type: BundleType.transaction,
-        id: FhirString('12345'),
+        id: FhirId('12345'),
         entry: [
           BundleEntry(
             request: BundleRequest(

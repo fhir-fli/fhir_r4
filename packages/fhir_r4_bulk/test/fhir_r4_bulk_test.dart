@@ -9,9 +9,9 @@ void main() {
   group('FhirBulk unit tests', () {
     test('toNdJson and fromNdJson should round-trip a list of Resources', () {
       final resources = <Resource>[
-        Patient(id: '123'.toFhirString),
+        Patient(id: '123'.toFhirId),
         Observation(
-          id: 'obs1'.toFhirString,
+          id: 'obs1'.toFhirId,
           status: ObservationStatus.final_,
           code: CodeableConcept(
             coding: [
@@ -32,8 +32,8 @@ void main() {
       expect(decoded.length, 2);
       expect(decoded.first, isA<Patient>());
       expect(decoded.last, isA<Observation>());
-      expect((decoded.first as Patient).id, '123'.toFhirString);
-      expect((decoded.last as Observation).id, 'obs1'.toFhirString);
+      expect((decoded.first as Patient).id, '123'.toFhirId);
+      expect((decoded.last as Observation).id, 'obs1'.toFhirId);
     });
 
     test('toNdJson should handle empty list', () {

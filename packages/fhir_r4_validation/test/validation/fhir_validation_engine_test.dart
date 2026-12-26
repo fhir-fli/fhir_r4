@@ -13,7 +13,7 @@ void main() {
     group('validateFhirResource', () {
       test('validates a valid Patient resource', () async {
         final patient = Patient(
-          id: 'example'.toFhirString,
+          id: 'example'.toFhirId,
           name: [
             HumanName(
               family: 'Doe'.toFhirString,
@@ -34,7 +34,7 @@ void main() {
       test('validates a Patient resource with missing required fields',
           () async {
         final patient = Patient(
-          id: 'example'.toFhirString,
+          id: 'example'.toFhirId,
         );
 
         final results = await validator.validateFhirResource(

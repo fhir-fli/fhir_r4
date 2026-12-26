@@ -9,7 +9,7 @@ part of 'supply_request.dart';
 abstract class $SupplyRequestCopyWith<T> extends $DomainResourceCopyWith<T> {
   @override
   T call({
-    FhirString? id,
+    FhirId? id,
     FhirMeta? meta,
     FhirUri? implicitRules,
     CommonLanguages? language,
@@ -71,7 +71,7 @@ class _$SupplyRequestCopyWithImpl<T> implements $SupplyRequestCopyWith<T> {
   }) {
     return _then(
       SupplyRequest(
-        id: identical(id, fhirSentinel) ? _value.id : id as FhirString?,
+        id: identical(id, fhirSentinel) ? _value.id : id as FhirId?,
         meta: identical(meta, fhirSentinel) ? _value.meta : meta as FhirMeta?,
         implicitRules: identical(implicitRules, fhirSentinel)
             ? _value.implicitRules

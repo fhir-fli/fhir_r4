@@ -13,7 +13,7 @@ void main() {
   group('Complete resource validation - Patient', () {
     test('complete Patient with all common fields passes validation', () async {
       final patient = Patient(
-        id: 'complete-patient'.toFhirString,
+        id: 'complete-patient'.toFhirId,
         meta: FhirMeta(
           versionId: '1'.toFhirId,
           lastUpdated: FhirInstant.fromString('2024-01-15T10:30:00Z'),
@@ -254,7 +254,7 @@ void main() {
   group('Complete resource validation - Observation', () {
     test('complete Observation with value passes validation', () async {
       final observation = Observation(
-        id: 'bp-observation'.toFhirString,
+        id: 'bp-observation'.toFhirId,
         status: ObservationStatus.final_,
         category: [
           CodeableConcept(
@@ -512,7 +512,7 @@ void main() {
 
       // Provide a BundleEntry SD
       final bundleEntrySD = StructureDefinition(
-        id: 'BundleEntry'.toFhirString,
+        id: 'BundleEntry'.toFhirId,
         url: 'http://hl7.org/fhir/StructureDefinition/BundleEntry'
             .toFhirCanonical,
         name: 'BundleEntry'.toFhirString,
@@ -793,7 +793,7 @@ void main() {
 
     test('validates resource from FHIR class with toJson roundtrip', () async {
       final patient = Patient(
-        id: 'roundtrip'.toFhirString,
+        id: 'roundtrip'.toFhirId,
         name: [
           HumanName(
             family: 'Doe'.toFhirString,
@@ -938,7 +938,7 @@ void main() {
 class _HumanNameResourceCache extends CanonicalResourceCache {
   _HumanNameResourceCache() {
     final humanNameSD = StructureDefinition(
-      id: 'HumanName'.toFhirString,
+      id: 'HumanName'.toFhirId,
       url: 'http://hl7.org/fhir/StructureDefinition/HumanName'.toFhirCanonical,
       name: 'HumanName'.toFhirString,
       type: 'HumanName'.toFhirUri,

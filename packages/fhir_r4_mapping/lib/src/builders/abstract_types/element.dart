@@ -111,7 +111,7 @@ class ElementBuilder extends FhirBaseBuilder {
   /// Getter for the first extension
   FhirExtensionBuilder getExtensionFirstRep() {
     return (extension_?.isEmpty ?? false)
-        ? FhirExtensionBuilder(url: FhirStringBuilder('fhirfli.dev'))
+        ? FhirExtensionBuilder(url: FhirUriBuilder('fhirfli.dev'))
         : extension_!.first;
   }
 

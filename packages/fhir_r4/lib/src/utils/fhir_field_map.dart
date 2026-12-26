@@ -48,7 +48,7 @@ FhirField? resolveSimplePath(String path) {
 final Map<String, Map<String, FhirField>> fhirFieldMap =
     <String, Map<String, FhirField>>{
   'Account': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -84,7 +84,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'AccountBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -120,7 +120,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'ActivityDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -201,7 +201,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirExpression'),
   },
   'ActivityDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -284,7 +284,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirExpressionBuilder'),
   },
   'AdministrableProductDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -347,7 +347,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'supportingInformation': const FhirField(false, 'FhirString'),
   },
   'AdministrableProductDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -412,7 +412,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'supportingInformation': const FhirField(false, 'FhirStringBuilder'),
   },
   'AdverseEvent': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -458,7 +458,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'method': const FhirField(false, 'CodeableConcept'),
   },
   'AdverseEventBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -504,7 +504,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'method': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'AllergyIntolerance': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -547,7 +547,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'Annotation'),
   },
   'AllergyIntoleranceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -590,7 +590,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'AnnotationBuilder'),
   },
   'Appointment': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -632,7 +632,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'AppointmentBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -674,7 +674,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'AppointmentResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -692,7 +692,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirString'),
   },
   'AppointmentResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -710,7 +710,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirStringBuilder'),
   },
   'AuditEvent': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -785,7 +785,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBase64Binary': const FhirField(false, 'Base64Binary'),
   },
   'AuditEventBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -860,7 +860,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBase64Binary': const FhirField(false, 'Base64Binary'),
   },
   'Basic': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -875,7 +875,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'Reference'),
   },
   'BasicBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -890,7 +890,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'ReferenceBuilder'),
   },
   'Binary': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -899,7 +899,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'data': const FhirField(false, 'FhirBase64Binary'),
   },
   'BinaryBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -908,7 +908,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'data': const FhirField(false, 'FhirBase64BinaryBuilder'),
   },
   'BiologicallyDerivedProduct': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -970,7 +970,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'duration': const FhirField(false, 'Period'),
   },
   'BiologicallyDerivedProductBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1034,7 +1034,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'duration': const FhirField(false, 'PeriodBuilder'),
   },
   'BodyStructure': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1052,7 +1052,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'patient': const FhirField(false, 'Reference'),
   },
   'BodyStructureBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1070,7 +1070,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'patient': const FhirField(false, 'ReferenceBuilder'),
   },
   'Bundle': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1129,7 +1129,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'outcome': const FhirField(false, 'Resource'),
   },
   'BundleBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1188,7 +1188,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'outcome': const FhirField(false, 'ResourceBuilder'),
   },
   'CapabilityStatement': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1347,7 +1347,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'profile': const FhirField(false, 'FhirCanonical'),
   },
   'CapabilityStatementBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1510,7 +1510,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'profile': const FhirField(false, 'FhirCanonicalBuilder'),
   },
   'CarePlan': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1580,7 +1580,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'description': const FhirField(false, 'FhirString'),
   },
   'CarePlanBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1650,7 +1650,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'description': const FhirField(false, 'FhirStringBuilder'),
   },
   'CareTeam': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1682,7 +1682,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'CareTeamBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1714,7 +1714,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'CatalogEntry': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1744,7 +1744,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(false, 'Reference'),
   },
   'CatalogEntryBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1774,7 +1774,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(false, 'ReferenceBuilder'),
   },
   'ChargeItem': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1822,7 +1822,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'actor': const FhirField(false, 'Reference'),
   },
   'ChargeItemBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1870,7 +1870,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'actor': const FhirField(false, 'ReferenceBuilder'),
   },
   'ChargeItemDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -1928,7 +1928,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'Money'),
   },
   'ChargeItemDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -1989,7 +1989,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'MoneyBuilder'),
   },
   'Citation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -2255,7 +2255,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'FhirMarkdown'),
   },
   'CitationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -2522,7 +2522,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'FhirMarkdownBuilder'),
   },
   'Claim': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -2712,7 +2712,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'udi': const FhirField(true, 'Reference'),
   },
   'ClaimBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -2902,7 +2902,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'udi': const FhirField(true, 'ReferenceBuilder'),
   },
   'ClaimResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3075,7 +3075,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConcept'),
   },
   'ClaimResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3248,7 +3248,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'ClinicalImpression': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3295,7 +3295,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'basis': const FhirField(false, 'FhirString'),
   },
   'ClinicalImpressionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3343,7 +3343,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'basis': const FhirField(false, 'FhirStringBuilder'),
   },
   'ClinicalUseDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3430,7 +3430,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConcept'),
   },
   'ClinicalUseDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3525,7 +3525,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'CodeSystem': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3612,7 +3612,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueDecimal': const FhirField(false, 'Decimal'),
   },
   'CodeSystemBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3699,7 +3699,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueDecimal': const FhirField(false, 'Decimal'),
   },
   'Communication': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3741,7 +3741,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'CommunicationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3783,7 +3783,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'CommunicationRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3826,7 +3826,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'CommunicationRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3869,7 +3869,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'CompartmentDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3901,7 +3901,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'documentation': const FhirField(false, 'FhirString'),
   },
   'CompartmentDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -3933,7 +3933,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'documentation': const FhirField(false, 'FhirStringBuilder'),
   },
   'Composition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -3998,7 +3998,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'section': const FhirField(true, 'CompositionSection'),
   },
   'CompositionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -4063,7 +4063,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'section': const FhirField(true, 'CompositionSectionBuilder'),
   },
   'ConceptMap': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -4143,7 +4143,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'url': const FhirField(false, 'FhirCanonical'),
   },
   'ConceptMapBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -4223,7 +4223,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'url': const FhirField(false, 'FhirCanonicalBuilder'),
   },
   'Condition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -4275,7 +4275,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'detail': const FhirField(true, 'Reference'),
   },
   'ConditionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -4327,7 +4327,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'detail': const FhirField(true, 'ReferenceBuilder'),
   },
   'Consent': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -4397,7 +4397,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'reference': const FhirField(false, 'Reference'),
   },
   'ConsentBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -4467,7 +4467,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'reference': const FhirField(false, 'ReferenceBuilder'),
   },
   'Contract': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -4710,7 +4710,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'ContractBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -4954,7 +4954,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contentReference': const FhirField(false, 'Reference'),
   },
   'Coverage': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5006,7 +5006,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'CoverageBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5059,7 +5059,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'CoverageEligibilityRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5125,7 +5125,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'diagnosisReference': const FhirField(false, 'Reference'),
   },
   'CoverageEligibilityRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5193,7 +5193,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'diagnosisReference': const FhirField(false, 'Reference'),
   },
   'CoverageEligibilityResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5268,7 +5268,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConcept'),
   },
   'CoverageEligibilityResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5345,7 +5345,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'code': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'DetectedIssue': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5384,7 +5384,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'Reference'),
   },
   'DetectedIssueBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5423,7 +5423,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'ReferenceBuilder'),
   },
   'Device': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5500,7 +5500,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueCode': const FhirField(true, 'CodeableConcept'),
   },
   'DeviceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5577,7 +5577,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueCode': const FhirField(true, 'CodeableConceptBuilder'),
   },
   'DeviceDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5657,7 +5657,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'allergenicIndicator': const FhirField(false, 'FhirBoolean'),
   },
   'DeviceDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5739,7 +5739,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'allergenicIndicator': const FhirField(false, 'FhirBooleanBuilder'),
   },
   'DeviceMetric': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5767,7 +5767,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'time': const FhirField(false, 'FhirInstant'),
   },
   'DeviceMetricBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5795,7 +5795,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'time': const FhirField(false, 'FhirInstantBuilder'),
   },
   'DeviceRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5845,7 +5845,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBoolean': const FhirField(false, 'Boolean'),
   },
   'DeviceRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5895,7 +5895,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBoolean': const FhirField(false, 'Boolean'),
   },
   'DeviceUseStatement': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5921,7 +5921,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'Annotation'),
   },
   'DeviceUseStatementBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -5947,7 +5947,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'AnnotationBuilder'),
   },
   'DiagnosticReport': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -5984,7 +5984,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'link': const FhirField(false, 'Reference'),
   },
   'DiagnosticReportBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6021,7 +6021,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'link': const FhirField(false, 'ReferenceBuilder'),
   },
   'DocumentManifest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6050,7 +6050,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'ref': const FhirField(false, 'Reference'),
   },
   'DocumentManifestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6079,7 +6079,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'ref': const FhirField(false, 'ReferenceBuilder'),
   },
   'DocumentReference': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6131,7 +6131,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'related': const FhirField(true, 'Reference'),
   },
   'DocumentReferenceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6183,7 +6183,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'related': const FhirField(true, 'ReferenceBuilder'),
   },
   'Encounter': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6269,7 +6269,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'EncounterBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6356,7 +6356,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'FhirEndpoint': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6377,7 +6377,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'header': const FhirField(true, 'FhirString'),
   },
   'FhirEndpointBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6398,7 +6398,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'header': const FhirField(true, 'FhirStringBuilder'),
   },
   'EnrollmentRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6415,7 +6415,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'coverage': const FhirField(false, 'Reference'),
   },
   'EnrollmentRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6432,7 +6432,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'coverage': const FhirField(false, 'ReferenceBuilder'),
   },
   'EnrollmentResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6450,7 +6450,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'requestProvider': const FhirField(false, 'Reference'),
   },
   'EnrollmentResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6468,7 +6468,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'requestProvider': const FhirField(false, 'ReferenceBuilder'),
   },
   'EpisodeOfCare': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6505,7 +6505,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rank': const FhirField(false, 'FhirPositiveInt'),
   },
   'EpisodeOfCareBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6542,7 +6542,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rank': const FhirField(false, 'FhirPositiveIntBuilder'),
   },
   'EventDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6582,7 +6582,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'trigger': const FhirField(true, 'TriggerDefinition'),
   },
   'EventDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6622,7 +6622,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'trigger': const FhirField(true, 'TriggerDefinitionBuilder'),
   },
   'Evidence': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6737,7 +6737,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subcomponent': const FhirField(true, 'EvidenceCertainty'),
   },
   'EvidenceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -6858,7 +6858,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subcomponent': const FhirField(true, 'EvidenceCertaintyBuilder'),
   },
   'EvidenceReport': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -6935,7 +6935,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'section': const FhirField(true, 'EvidenceReportSection'),
   },
   'EvidenceReportBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -7013,7 +7013,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'section': const FhirField(true, 'EvidenceReportSectionBuilder'),
   },
   'EvidenceVariable': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -7082,7 +7082,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueRange': const FhirField(false, 'Range'),
   },
   'EvidenceVariableBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -7153,7 +7153,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueRange': const FhirField(false, 'Range'),
   },
   'ExampleScenario': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -7257,7 +7257,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'step': const FhirField(true, 'ExampleScenarioStep'),
   },
   'ExampleScenarioBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -7363,7 +7363,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'step': const FhirField(true, 'ExampleScenarioStepBuilder'),
   },
   'ExplanationOfBenefit': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -7690,7 +7690,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'usedMoney': const FhirField(false, 'Money'),
   },
   'ExplanationOfBenefitBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8025,7 +8025,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'usedMoney': const FhirField(false, 'Money'),
   },
   'FamilyMemberHistory': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8078,7 +8078,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'Annotation'),
   },
   'FamilyMemberHistoryBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8131,7 +8131,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'AnnotationBuilder'),
   },
   'Flag': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8149,7 +8149,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'Reference'),
   },
   'FlagBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8167,7 +8167,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'author': const FhirField(false, 'ReferenceBuilder'),
   },
   'Goal': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8212,7 +8212,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dueDuration': const FhirField(false, 'Duration'),
   },
   'GoalBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8257,7 +8257,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dueDuration': const FhirField(false, 'Duration'),
   },
   'GraphDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8313,7 +8313,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'description': const FhirField(false, 'FhirString'),
   },
   'GraphDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8369,7 +8369,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'description': const FhirField(false, 'FhirStringBuilder'),
   },
   'FhirGroup': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8411,7 +8411,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'inactive': const FhirField(false, 'FhirBoolean'),
   },
   'FhirGroupBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8453,7 +8453,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'inactive': const FhirField(false, 'FhirBooleanBuilder'),
   },
   'GuidanceResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8481,7 +8481,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dataRequirement': const FhirField(true, 'DataRequirement'),
   },
   'GuidanceResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8509,7 +8509,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dataRequirement': const FhirField(true, 'DataRequirementBuilder'),
   },
   'HealthcareService': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8566,7 +8566,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'during': const FhirField(false, 'Period'),
   },
   'HealthcareServiceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8625,7 +8625,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'during': const FhirField(false, 'PeriodBuilder'),
   },
   'ImagingStudy': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8688,7 +8688,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'title': const FhirField(false, 'FhirString'),
   },
   'ImagingStudyBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8751,7 +8751,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'title': const FhirField(false, 'FhirStringBuilder'),
   },
   'Immunization': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8829,7 +8829,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'seriesDosesString': const FhirField(false, 'String'),
   },
   'ImmunizationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8908,7 +8908,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'seriesDosesString': const FhirField(false, 'String'),
   },
   'ImmunizationEvaluation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -8935,7 +8935,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'seriesDosesString': const FhirField(false, 'String'),
   },
   'ImmunizationEvaluationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -8962,7 +8962,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'seriesDosesString': const FhirField(false, 'String'),
   },
   'ImmunizationRecommendation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9007,7 +9007,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'FhirDateTime'),
   },
   'ImmunizationRecommendationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9053,7 +9053,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'FhirDateTimeBuilder'),
   },
   'ImplementationGuide': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9182,7 +9182,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'anchor': const FhirField(true, 'FhirString'),
   },
   'ImplementationGuideBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9312,7 +9312,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'anchor': const FhirField(true, 'FhirStringBuilder'),
   },
   'Ingredient': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9371,7 +9371,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'country': const FhirField(true, 'CodeableConcept'),
   },
   'IngredientBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9431,7 +9431,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'country': const FhirField(true, 'CodeableConceptBuilder'),
   },
   'InsurancePlan': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9530,7 +9530,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'Quantity'),
   },
   'InsurancePlanBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9629,7 +9629,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'value': const FhirField(false, 'QuantityBuilder'),
   },
   'Invoice': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9681,7 +9681,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'Money'),
   },
   'InvoiceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9734,7 +9734,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'MoneyBuilder'),
   },
   'Library': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9777,7 +9777,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'content': const FhirField(true, 'Attachment'),
   },
   'LibraryBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9820,7 +9820,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'content': const FhirField(true, 'AttachmentBuilder'),
   },
   'Linkage': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9840,7 +9840,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'resource': const FhirField(false, 'Reference'),
   },
   'LinkageBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9860,7 +9860,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'resource': const FhirField(false, 'ReferenceBuilder'),
   },
   'FhirList': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9892,7 +9892,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(false, 'Reference'),
   },
   'FhirListBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -9924,7 +9924,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(false, 'ReferenceBuilder'),
   },
   'Location': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -9968,7 +9968,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'closingTime': const FhirField(false, 'FhirTime'),
   },
   'LocationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10013,7 +10013,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'closingTime': const FhirField(false, 'FhirTimeBuilder'),
   },
   'ManufacturedItemDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10042,7 +10042,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueAttachment': const FhirField(false, 'Attachment'),
   },
   'ManufacturedItemDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10072,7 +10072,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueAttachment': const FhirField(false, 'Attachment'),
   },
   'Measure': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10168,7 +10168,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'criteria': const FhirField(false, 'FhirExpression'),
   },
   'MeasureBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10265,7 +10265,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'criteria': const FhirField(false, 'FhirExpressionBuilder'),
   },
   'MeasureReport': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10334,7 +10334,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subjectResults': const FhirField(false, 'Reference'),
   },
   'MeasureReportBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10403,7 +10403,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'subjectResults': const FhirField(false, 'ReferenceBuilder'),
   },
   'Media': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10437,7 +10437,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'Annotation'),
   },
   'MediaBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10471,7 +10471,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'note': const FhirField(true, 'AnnotationBuilder'),
   },
   'Medication': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10506,7 +10506,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expirationDate': const FhirField(false, 'FhirDateTime'),
   },
   'MedicationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10541,7 +10541,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expirationDate': const FhirField(false, 'FhirDateTimeBuilder'),
   },
   'MedicationAdministration': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10594,7 +10594,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rateQuantity': const FhirField(false, 'Quantity'),
   },
   'MedicationAdministrationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10648,7 +10648,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rateQuantity': const FhirField(false, 'Quantity'),
   },
   'MedicationDispense': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10702,7 +10702,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'responsibleParty': const FhirField(true, 'Reference'),
   },
   'MedicationDispenseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -10757,7 +10757,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'responsibleParty': const FhirField(true, 'ReferenceBuilder'),
   },
   'MedicationKnowledge': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -10922,7 +10922,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'halfLifePeriod': const FhirField(false, 'FhirDuration'),
   },
   'MedicationKnowledgeBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11089,7 +11089,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'halfLifePeriod': const FhirField(false, 'FhirDurationBuilder'),
   },
   'MedicationRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11164,7 +11164,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'reason': const FhirField(false, 'CodeableConcept'),
   },
   'MedicationRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11241,7 +11241,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'reason': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'MedicationStatement': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11272,7 +11272,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dosage': const FhirField(true, 'Dosage'),
   },
   'MedicationStatementBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11303,7 +11303,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'dosage': const FhirField(true, 'DosageBuilder'),
   },
   'MedicinalProductDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11403,7 +11403,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueAttachment': const FhirField(false, 'Attachment'),
   },
   'MedicinalProductDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11509,7 +11509,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueAttachment': const FhirField(false, 'Attachment'),
   },
   'MessageDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11562,7 +11562,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'situation': const FhirField(false, 'FhirMarkdown'),
   },
   'MessageDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11615,7 +11615,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'situation': const FhirField(false, 'FhirMarkdownBuilder'),
   },
   'MessageHeader': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11665,7 +11665,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'details': const FhirField(false, 'Reference'),
   },
   'MessageHeaderBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11715,7 +11715,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'details': const FhirField(false, 'ReferenceBuilder'),
   },
   'MolecularSequence': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11834,7 +11834,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'end': const FhirField(false, 'FhirInteger'),
   },
   'MolecularSequenceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -11954,7 +11954,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'end': const FhirField(false, 'FhirIntegerBuilder'),
   },
   'NamingSystem': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -11987,7 +11987,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'Period'),
   },
   'NamingSystemBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12020,7 +12020,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'period': const FhirField(false, 'PeriodBuilder'),
   },
   'NutritionOrder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12106,7 +12106,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rateRatio': const FhirField(false, 'Ratio'),
   },
   'NutritionOrderBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12194,7 +12194,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rateRatio': const FhirField(false, 'Ratio'),
   },
   'NutritionProduct': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12252,7 +12252,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'useBy': const FhirField(false, 'FhirDateTime'),
   },
   'NutritionProductBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12310,7 +12310,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'useBy': const FhirField(false, 'FhirDateTimeBuilder'),
   },
   'Observation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12391,7 +12391,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'referenceRange': const FhirField(true, 'ObservationReferenceRange'),
   },
   'ObservationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12472,7 +12472,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'referenceRange': const FhirField(true, 'ObservationReferenceRangeBuilder'),
   },
   'ObservationDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12519,7 +12519,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'condition': const FhirField(false, 'FhirString'),
   },
   'ObservationDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12566,7 +12566,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'condition': const FhirField(false, 'FhirStringBuilder'),
   },
   'OperationDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12640,7 +12640,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirString'),
   },
   'OperationDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12714,7 +12714,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirStringBuilder'),
   },
   'OperationOutcome': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12736,7 +12736,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(true, 'FhirString'),
   },
   'OperationOutcomeBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12758,7 +12758,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(true, 'FhirStringBuilder'),
   },
   'Organization': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12787,7 +12787,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'address': const FhirField(false, 'Address'),
   },
   'OrganizationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12816,7 +12816,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'address': const FhirField(false, 'AddressBuilder'),
   },
   'OrganizationAffiliation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12838,7 +12838,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'endpoint': const FhirField(true, 'Reference'),
   },
   'OrganizationAffiliationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -12860,7 +12860,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'endpoint': const FhirField(true, 'ReferenceBuilder'),
   },
   'PackagedProductDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -12938,7 +12938,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'Quantity'),
   },
   'PackagedProductDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13019,7 +13019,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'amount': const FhirField(false, 'QuantityBuilder'),
   },
   'Parameters': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13085,7 +13085,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'part': const FhirField(true, 'ParametersParameter'),
   },
   'ParametersBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13151,7 +13151,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'part': const FhirField(true, 'ParametersParameterBuilder'),
   },
   'Patient': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13207,7 +13207,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'type': const FhirField(false, 'FhirCodeEnum'),
   },
   'PatientBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13263,7 +13263,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'type': const FhirField(false, 'FhirCodeEnumBuilder'),
   },
   'PaymentNotice': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13285,7 +13285,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'paymentStatus': const FhirField(false, 'CodeableConcept'),
   },
   'PaymentNoticeBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13307,7 +13307,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'paymentStatus': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'PaymentReconciliation': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13354,7 +13354,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'text': const FhirField(false, 'FhirString'),
   },
   'PaymentReconciliationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13402,7 +13402,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'text': const FhirField(false, 'FhirStringBuilder'),
   },
   'Person': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13429,7 +13429,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'assurance': const FhirField(false, 'FhirCodeEnum'),
   },
   'PersonBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13456,7 +13456,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'assurance': const FhirField(false, 'FhirCodeEnumBuilder'),
   },
   'PlanDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13597,7 +13597,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirExpression'),
   },
   'PlanDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13739,7 +13739,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirExpressionBuilder'),
   },
   'Practitioner': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13768,7 +13768,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'issuer': const FhirField(false, 'Reference'),
   },
   'PractitionerBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13797,7 +13797,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'issuer': const FhirField(false, 'ReferenceBuilder'),
   },
   'PractitionerRole': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13837,7 +13837,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'during': const FhirField(false, 'Period'),
   },
   'PractitionerRoleBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13879,7 +13879,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'during': const FhirField(false, 'PeriodBuilder'),
   },
   'Procedure': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -13937,7 +13937,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'manipulated': const FhirField(false, 'Reference'),
   },
   'ProcedureBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -13995,7 +13995,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'manipulated': const FhirField(false, 'ReferenceBuilder'),
   },
   'Provenance': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14034,7 +14034,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'agent': const FhirField(true, 'ProvenanceAgent'),
   },
   'ProvenanceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14073,7 +14073,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'agent': const FhirField(true, 'ProvenanceAgentBuilder'),
   },
   'Questionnaire': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14175,7 +14175,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueReference': const FhirField(false, 'Reference'),
   },
   'QuestionnaireBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14277,7 +14277,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueReference': const FhirField(false, 'Reference'),
   },
   'QuestionnaireResponse': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14327,7 +14327,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(true, 'QuestionnaireResponseItem'),
   },
   'QuestionnaireResponseBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14377,7 +14377,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'item': const FhirField(true, 'QuestionnaireResponseItemBuilder'),
   },
   'RegulatedAuthorization': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14413,7 +14413,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'application': const FhirField(true, 'RegulatedAuthorizationCase'),
   },
   'RegulatedAuthorizationBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14449,7 +14449,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'application': const FhirField(true, 'RegulatedAuthorizationCaseBuilder'),
   },
   'RelatedPerson': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14478,7 +14478,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'preferred': const FhirField(false, 'FhirBoolean'),
   },
   'RelatedPersonBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14507,7 +14507,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'preferred': const FhirField(false, 'FhirBooleanBuilder'),
   },
   'RequestGroup': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14582,7 +14582,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'offsetRange': const FhirField(false, 'Range'),
   },
   'RequestGroupBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14657,7 +14657,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'offsetRange': const FhirField(false, 'Range'),
   },
   'ResearchDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14703,7 +14703,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'outcome': const FhirField(false, 'Reference'),
   },
   'ResearchDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14749,7 +14749,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'outcome': const FhirField(false, 'ReferenceBuilder'),
   },
   'ResearchElementDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14824,7 +14824,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'participantEffectiveGroupMeasure': const FhirField(false, 'FhirCodeEnum'),
   },
   'ResearchElementDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -14903,7 +14903,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
         const FhirField(false, 'FhirCodeEnumBuilder'),
   },
   'ResearchStudy': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -14952,7 +14952,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'type': const FhirField(false, 'CodeableConcept'),
   },
   'ResearchStudyBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15001,7 +15001,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'type': const FhirField(false, 'CodeableConceptBuilder'),
   },
   'ResearchSubject': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15019,7 +15019,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'consent': const FhirField(false, 'Reference'),
   },
   'ResearchSubjectBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15037,7 +15037,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'consent': const FhirField(false, 'ReferenceBuilder'),
   },
   'RiskAssessment': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15081,7 +15081,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rationale': const FhirField(false, 'FhirString'),
   },
   'RiskAssessmentBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15125,7 +15125,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'rationale': const FhirField(false, 'FhirStringBuilder'),
   },
   'Schedule': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15143,7 +15143,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirString'),
   },
   'ScheduleBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15161,7 +15161,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirStringBuilder'),
   },
   'SearchParameter': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15204,7 +15204,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirString'),
   },
   'SearchParameterBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15247,7 +15247,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'expression': const FhirField(false, 'FhirStringBuilder'),
   },
   'ServiceRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15298,7 +15298,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'relevantHistory': const FhirField(true, 'Reference'),
   },
   'ServiceRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15349,7 +15349,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'relevantHistory': const FhirField(true, 'ReferenceBuilder'),
   },
   'Slot': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15370,7 +15370,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirString'),
   },
   'SlotBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15391,7 +15391,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'comment': const FhirField(false, 'FhirStringBuilder'),
   },
   'Specimen': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15454,7 +15454,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'additiveReference': const FhirField(false, 'Reference'),
   },
   'SpecimenBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15517,7 +15517,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'additiveReference': const FhirField(false, 'Reference'),
   },
   'SpecimenDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15578,7 +15578,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'instruction': const FhirField(false, 'FhirString'),
   },
   'SpecimenDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15639,7 +15639,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'instruction': const FhirField(false, 'FhirStringBuilder'),
   },
   'StructureDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15704,7 +15704,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'element': const FhirField(true, 'ElementDefinition'),
   },
   'StructureDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -15770,7 +15770,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'element': const FhirField(true, 'ElementDefinitionBuilder'),
   },
   'StructureMap': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -15937,7 +15937,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'variable': const FhirField(true, 'FhirString'),
   },
   'StructureMapBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16104,7 +16104,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'variable': const FhirField(true, 'FhirStringBuilder'),
   },
   'Subscription': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16130,7 +16130,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'header': const FhirField(true, 'FhirString'),
   },
   'SubscriptionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16156,7 +16156,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'header': const FhirField(true, 'FhirStringBuilder'),
   },
   'SubscriptionStatus': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16183,7 +16183,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'additionalContext': const FhirField(true, 'Reference'),
   },
   'SubscriptionStatusBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16210,7 +16210,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'additionalContext': const FhirField(true, 'ReferenceBuilder'),
   },
   'SubscriptionTopic': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16290,7 +16290,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'revInclude': const FhirField(true, 'FhirString'),
   },
   'SubscriptionTopicBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16372,7 +16372,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'revInclude': const FhirField(true, 'FhirStringBuilder'),
   },
   'Substance': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16406,7 +16406,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'substanceReference': const FhirField(false, 'Reference'),
   },
   'SubstanceBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16440,7 +16440,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'substanceReference': const FhirField(false, 'Reference'),
   },
   'SubstanceDefinition': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16592,7 +16592,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'countryOfOrigin': const FhirField(true, 'CodeableConcept'),
   },
   'SubstanceDefinitionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16745,7 +16745,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'countryOfOrigin': const FhirField(true, 'CodeableConceptBuilder'),
   },
   'SupplyDelivery': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16778,7 +16778,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'itemReference': const FhirField(false, 'Reference'),
   },
   'SupplyDeliveryBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16811,7 +16811,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'itemReference': const FhirField(false, 'Reference'),
   },
   'SupplyRequest': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -16852,7 +16852,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBoolean': const FhirField(false, 'Boolean'),
   },
   'SupplyRequestBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -16893,7 +16893,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueBoolean': const FhirField(false, 'Boolean'),
   },
   'Task': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -17056,7 +17056,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueMeta': const FhirField(false, 'Meta'),
   },
   'TaskBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -17219,7 +17219,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'valueMeta': const FhirField(false, 'Meta'),
   },
   'TerminologyCapabilities': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -17330,7 +17330,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'translation': const FhirField(false, 'FhirBoolean'),
   },
   'TerminologyCapabilitiesBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -17446,7 +17446,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'translation': const FhirField(false, 'FhirBooleanBuilder'),
   },
   'TestReport': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -17532,7 +17532,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'operation': const FhirField(false, 'TestReportOperation'),
   },
   'TestReportBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -17618,7 +17618,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'operation': const FhirField(false, 'TestReportOperationBuilder'),
   },
   'TestScript': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -17809,7 +17809,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'operation': const FhirField(false, 'TestScriptOperation'),
   },
   'TestScriptBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -18000,7 +18000,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'operation': const FhirField(false, 'TestScriptOperationBuilder'),
   },
   'ValueSet': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -18109,7 +18109,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contains': const FhirField(true, 'ValueSetContains'),
   },
   'ValueSetBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -18218,7 +18218,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'contains': const FhirField(true, 'ValueSetContainsBuilder'),
   },
   'VerificationResult': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -18275,7 +18275,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'attestationSignature': const FhirField(false, 'Signature'),
   },
   'VerificationResultBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -18334,7 +18334,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'attestationSignature': const FhirField(false, 'SignatureBuilder'),
   },
   'VisionPrescription': <String, FhirField>{
-    'id': const FhirField(false, 'FhirString'),
+    'id': const FhirField(false, 'FhirId'),
     'meta': const FhirField(false, 'FhirMeta'),
     'implicitRules': const FhirField(false, 'FhirUri'),
     'language': const FhirField(false, 'FhirCodeEnum'),
@@ -18379,7 +18379,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
     'base': const FhirField(false, 'FhirCodeEnum'),
   },
   'VisionPrescriptionBuilder': <String, FhirField>{
-    'id': const FhirField(false, 'FhirStringBuilder'),
+    'id': const FhirField(false, 'FhirIdBuilder'),
     'meta': const FhirField(false, 'FhirMetaBuilder'),
     'implicitRules': const FhirField(false, 'FhirUriBuilder'),
     'language': const FhirField(false, 'FhirCodeEnumBuilder'),
@@ -19465,7 +19465,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
   'FhirExtension': <String, FhirField>{
     'id': const FhirField(false, 'FhirString'),
     'extension': const FhirField(true, 'FhirExtension'),
-    'url': const FhirField(false, 'FhirString'),
+    'url': const FhirField(false, 'FhirUri'),
     'value': const FhirField(false, 'X'),
     'valueBase64Binary': const FhirField(false, 'Base64Binary'),
     'valueBoolean': const FhirField(false, 'Boolean'),
@@ -19522,7 +19522,7 @@ final Map<String, Map<String, FhirField>> fhirFieldMap =
   'FhirExtensionBuilder': <String, FhirField>{
     'id': const FhirField(false, 'FhirStringBuilder'),
     'extension': const FhirField(true, 'FhirExtensionBuilder'),
-    'url': const FhirField(false, 'FhirStringBuilder'),
+    'url': const FhirField(false, 'FhirUriBuilder'),
     'value': const FhirField(false, 'X'),
     'valueBase64Binary': const FhirField(false, 'Base64Binary'),
     'valueBoolean': const FhirField(false, 'Boolean'),

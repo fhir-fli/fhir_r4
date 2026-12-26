@@ -35,7 +35,7 @@ abstract class ResourceBuilder extends FhirBaseBuilder {
   R4ResourceType resourceType;
 
   /// The logical id of the resource, as used in the URL for the resource.
-  FhirStringBuilder? id;
+  FhirIdBuilder? id;
 
   /// The metadata about the resource. This is content that is maintained by the
   /// infrastructure. Changes to the content might not always be associated with
@@ -134,7 +134,7 @@ abstract class ResourceBuilder extends FhirBaseBuilder {
 
   @override
   ResourceBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     CommonLanguagesBuilder? language,
