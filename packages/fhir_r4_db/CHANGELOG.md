@@ -1,5 +1,20 @@
 # fhir_r4_db
 
+## [0.20.0]
+
+- **Requires fhir_db 0.17.1. Breaking for code that reads history rows with
+  its own SQL:** the `Resource` and `ResourcesHistoryData` rows this package
+  re-exports gain a required `stamp`, so a raw SELECT mapped through
+  `resourcesHistory.map` must select it.
+- **History keeps save order inside one millisecond** (fhir_db 0.17.0):
+  versions saved in the same millisecond were ordered by version id as
+  text, so version 9 listed above version 10 and `_at` could return 9 as
+  current. Each version now carries `stamp`, its save time in
+  microseconds, and history orders by it. `_at` cuts at the microsecond,
+  and a history entry's `lastUpdated` is its save time to the microsecond
+  (fhir_db 0.17.1), so `_at` an entry's own time gives that entry. No
+  code change here.
+
 ## [0.19.0]
 
 - Requires fhir_r4 0.19.0: backbone fields use the class of their own path (see the fhir_r4 changelog).
